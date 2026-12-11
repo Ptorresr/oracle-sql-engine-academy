@@ -1,5 +1,8 @@
 # Master Release — validación integral
 
+
+**Cierre publicado:**PR #14 MERGED, squash `652b36f178e24680c6b57ee4120d2f60847f9203`.65/65 suites locales postmerge y CI de main correctos. Pages del squash y150 runtime HTTP200/SHA idéntico verificados. Chrome público:22 capítulos,69 rutas nuevas,19 Presentation,7+12 lifecycle,28 challenges, seisJOIN/A-B,610 posiciones/error0,42 viewport-temas y reduced motion nativo. Cero errores de aplicación registrados. [Registro público completo](MASTER_RELEASE_PUBLICATION_AUDIT.md#verificación-pública-posterior-al-squash). Las secciones siguientes conservan las mediciones locales de preparación y sus límites.
+
 Fecha: 11-12-2026, America/Mexico_City. Rama `feature/academy-master-release`, base S9 publicada `b4c0ce811c32673e84ad4137411a2aef303e6c34`. Pruebas locales en Chrome de escritorio/macOS y Node; CSS viewport emulado mediante iframes reales del mismo sitio. No son pruebas en dispositivos móviles físicos ni tiempos Oracle. Ver [modelos/límites](MASTER_RELEASE_MODELS.md) y [auditoría](MASTER_RELEASE_PUBLICATION_AUDIT.md).
 
 ## Automatización
@@ -67,7 +70,7 @@ Resource Timing registró14 cargas gráficas locales con duraciones3,5–1.808 m
 
 ## Límites de validación
 
-No se ejecutó SQL en Oracle, no CBO/AWR/SQL Monitor, no benchmark de producción. Sin dispositivos móviles físicos, auditoría WCAG completa, arranque frío offline garantizado, perfil de memoria de larga duración ni comprobación pública del Master antes de merge. La versión pública sigue siendo S9. Revisión visual final y merge quedan en manos del usuario.
+No se ejecutó SQL en Oracle, no CBO/AWR/SQL Monitor, no benchmark de producción. Sin dispositivos móviles físicos, auditoría WCAG completa, arranque frío offline garantizado, perfil de memoria de larga duración ni una comprobación pública antes de que se integrase el Master; la prueba pública se hizo después. La solicitud posterior autorizó revisión final y merge:Master está publicado y verificado con el alcance de la nota de cierre.
 
 
-Revisión final: interiores semánticos diferenciados y límites de clave verificados por una suite nueva;192JS+2inline. Las8.118 posiciones originales se preservan como evidencia de aquel corte. La repetición previa al merge sobre configuraciones por defecto midió8.093 posiciones (incluye22tracks Tuning),todas con error0;el total cambia según parámetros y estado de los tracks, no por la geometría. Retención y Resume PX documentados en la auditoría. No hay nuevos binarios, dependencias o motores.
+Revisión final: interiores semánticos diferenciados y límites de clave verificados por una suite nueva; 192 JS+2 inline. Las8.118 posiciones originales se preservan como evidencia de aquel corte. La repetición previa al merge sobre configuraciones por defecto midió8.093 posiciones (incluye22tracks Tuning), todas con error0; el total cambia según parámetros y estado de los tracks, no por la geometría. Retención y Resume PX documentados en la auditoría. No hay nuevos binarios, dependencias o motores.

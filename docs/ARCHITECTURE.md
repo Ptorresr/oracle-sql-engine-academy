@@ -1,6 +1,6 @@
 # Arquitectura técnica
 
-**Versión en revisión: Master Release, 22 capítulos.** Conserva los motores y recursos premium S9. La auditoría y los límites vigentes están en [MASTER_RELEASE_PUBLICATION_AUDIT.md](MASTER_RELEASE_PUBLICATION_AUDIT.md); las secciones de Sprint 9 siguientes describen la base publicada.
+**Versión publicada: Master Release, 22 capítulos.** PR #14/squash652b36f; Pages y runtime público verificados. Conserva los motores y recursos premium S9. La auditoría y los límites vigentes están en [MASTER_RELEASE_PUBLICATION_AUDIT.md](MASTER_RELEASE_PUBLICATION_AUDIT.md); las secciones de Sprint 9 siguientes describen la base publicada.
 
 ## Master Release — integración incremental
 

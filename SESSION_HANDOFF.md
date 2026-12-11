@@ -1,6 +1,17 @@
 # Session Handoff — Oracle SQL & AI Database Engine Academy
 
 
+## Master Release — cierre publicado vigente (11-12-2026)
+
+**PUBLICADO CON CONDICIONES DOCUMENTADAS.** [PR#14](https://github.com/Ptorresr/oracle-sql-engine-academy/pull/14) MERGED por squash `652b36f178e24680c6b57ee4120d2f60847f9203`.52 archivos integrados. Rama feature conservada; main actualizado localmente por fast-forward limpio. GitHub Pages built/success del squash; validación real en la web pública, no inferida solo del workflow.
+
+- 65/65 suites postmerge y CI.192 JS+2 inline,148referencias locales, secretos/marcadores/diff check correctos.31motores S9/PNG protegidos sin cambios de hash.
+- 22 capítulos,62 variantes nuevas,69 rutas nuevas,19 Presentation. Web pública:69 rutas,7 lifecycle/Presentation nuevos,12S9, lógica A/B, seisJOIN y28 challenges; 0errores de aplicación registrados.150 archivos runtime HTTP200 idénticos por SHA-256 al squash.
+- MR-V01 resuelto con interiores semánticos derivados de snapshots; sin motores ni rutas nuevos. Geometría histórica8.118 preservada; repetición local8.093 con parámetros por defecto/error0. Capturas públicas y pruebas finales se registran en la auditoría; medios fuera de Git.
+- Retención en4recorridos calientes:35.259nodos/66 SVG/listeners observados estables, fuentes detenidas. No se reprodujo fuga de DOM/listeners; no es perfil exhaustivo. Mantener pausas ocasionales, Chrome memoria alta, mediciones locales, sin móvil físico/WCAG exhaustiva/offline frío garantizado.
+- Cierre documental en rama/PR independiente `feature/master-release-publication-record`, sin cambios runtime. Siguiente actividad: disfrutar/revisar la academia publicada; no iniciar módulos nuevos. Las restricciones de no merge de checkpoints inferiores fueron sustituidas por la autorización de publicación posterior.
+
+
 ## Revisión final/publicación Master — continuación vigente
 
 La solicitud del11-12-2026 autoriza corregir inconsistencias importantes, integrar PR#14 por squash y verificar Pages, sin aprobación intermedia. MR-V01 corrige interiores gráficos y límites de clave conservando motores/rutas.65/65 suites;52archivos en alcance. Revalidación local:65/65,7+12lifecycle,7Presentation,28challenges,42viewport-temas,reduced nativo y0errores de aplicación. Retención estable en4recorridos;cadencia no garantizada. Merge/despliegue se registran en MASTER_RELEASE_PUBLICATION_AUDIT.md. No iniciar módulos nuevos. Esta sección y el cierre publicado posterior sustituyen las restricciones históricas de no merge de los checkpoints inferiores.
