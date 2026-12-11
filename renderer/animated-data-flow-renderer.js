@@ -2,6 +2,7 @@
   "use strict";
 
   const EVENT_CONTRACT = Object.freeze(["step", "type", "source", "target", "rowIds", "blockIds", "label", "illustrativeMetrics"]);
+  let overlaySequence = 0;
   const anchors = Object.freeze({
     hash: Object.freeze({
       datafile: [12, 54], buffer: [31, 54], engine: [51, 54], workarea: [73, 54], temp: [72, 84], result: [90, 54],
@@ -83,6 +84,21 @@
     })
   });
 
+  const semanticRoutes = Object.freeze({
+    "buffer-cache": Object.freeze([
+      Object.freeze({
+        id: "datafile-to-buffer-cache",
+        sourceNode: "datafiles",
+        targetNode: "buffer-cache",
+        d: "M 240 340 H 330 Q 375 340 375 295 V 280 Q 375 235 420 235 H 455 Q 500 235 500 280 V 345 Q 500 390 545 390 H 640 C 692 390 692 260 744 260 H 780",
+        direction: "forward",
+        eventTypes: Object.freeze(["CACHE_MISS"]),
+        objectType: "data-block",
+        transportField: "blockIds"
+      })
+    ])
+  });
+
   const escape = (value) => String(value ?? "").replace(/[&<>"']/g, (character) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[character]);
   const clamp = (value, min, max) => Math.max(min, Math.min(Number(value) || 0, max));
   const text = (value) => String(value ?? "").toLowerCase();
@@ -118,13 +134,13 @@
 
   function createOverlay(figure, kind, label) {
     const image = figure.querySelector("img");
-    if (!image) return null;
+    if (!image && kind !== "buffer-cache") return null;
     let stage = figure.querySelector(".animated-flow-stage");
     if (!stage) {
       stage = document.createElement("div");
       stage.className = "animated-flow-stage";
-      image.parentNode.insertBefore(stage, image);
-      stage.append(image);
+      if (image) { image.parentNode.insertBefore(stage, image); stage.append(image); }
+      else figure.prepend(stage);
     }
     let overlay = stage.querySelector(".animated-flow-overlay");
     if (!overlay) {
@@ -135,6 +151,9 @@
       overlay.setAttribute("role", "img");
       stage.append(overlay);
     }
+    if (!overlay.dataset.flowInstanceId) overlay.dataset.flowInstanceId = `animated-flow-${++overlaySequence}`;
+    overlay.setAttribute("viewBox", kind === "buffer-cache" ? "0 0 1280 650" : "0 0 100 100");
+    overlay.setAttribute("preserveAspectRatio", "xMidYMid meet");
     let componentNav = figure.querySelector(".animated-flow-components");
     if (!componentNav) {
       componentNav = document.createElement("div");
@@ -154,6 +173,117 @@
     return { stage, overlay, componentNav, status, label };
   }
 
+  function semanticRoute(kind, event) {
+    if (!event) return null;
+    const route = (semanticRoutes[kind] || []).find((candidate) => candidate.eventTypes.includes(event.type));
+    if (!route) return null;
+    if (kind !== "buffer-cache") return route;
+    const slot = Math.max(0, Math.min(3, event.cacheState?.residentBlockIds?.indexOf(event.blockIds?.[0]) ?? 0));
+    const y = 260 + slot * 56;
+    return Object.freeze({ ...route, slot, d: route.d.replace("C 692 390 692 260 744 260 H 780", `C 692 390 692 ${y} 744 ${y} H 780`) });
+  }
+
+  function routePoint(path, progress, direction = "forward") {
+    const length = path.getTotalLength(), reverse = direction === "reverse";
+    const distance = length * (reverse ? 1 - clamp(progress, 0, 1) : clamp(progress, 0, 1));
+    const point = path.getPointAtLength(distance);
+    const before = path.getPointAtLength(Math.max(0, distance - 0.5));
+    const after = path.getPointAtLength(Math.min(length, distance + 0.5));
+    const angle = Math.atan2(after.y - before.y, after.x - before.x) * 180 / Math.PI + (reverse ? 180 : 0);
+    return { x: point.x, y: point.y, angle, length };
+  }
+
+  function drawSemanticBufferCache(figure, events, index, options = {}) {
+    const scene = globalThis.OracleBufferCacheScene;
+    const surface = createOverlay(figure, "buffer-cache", options.label || "Buffer Cache & I/O");
+    if (!surface || !scene) return null;
+    const event = events?.[clamp(index, 0, Math.max(0, events.length - 1))];
+    const route = semanticRoute("buffer-cache", event);
+    const blockId = event?.blockIds?.[0] || "";
+    const residents = options.residentBlockIds || event?.cacheState?.residentBlockIds || [];
+    const capacity = event?.cacheState?.capacityBlocks || 3;
+    surface.stage.setAttribute("tabindex", "0");
+    surface.stage.setAttribute("role", "region");
+    surface.stage.setAttribute("aria-label", "Arquitectura de Buffer Cache. En móvil, use las flechas para desplazar. Play sigue el bloque activo.");
+    const followBlock = (x) => {
+      if (surface.stage.clientWidth < surface.overlay.clientWidth) {
+        surface.stage.scrollLeft = Math.max(0, x / 1280 * surface.overlay.clientWidth - surface.stage.clientWidth / 2);
+      }
+    };
+    const id = surface.overlay.dataset.flowInstanceId;
+    const activeSlot = event?.cacheState?.residentBlockIds?.indexOf(blockId) ?? -1;
+    const catalogIds = (globalThis.oraclePerformanceScenarios || []).flatMap((scenario) => scenario.blockLayout.map((block) => block.blockId));
+    const palette = scene.createBlockPalette([...catalogIds, ...events.flatMap((candidate) => candidate.blockIds || []), ...residents]);
+    const reducedMotion = globalThis.matchMedia?.("(prefers-reduced-motion: reduce)").matches || false;
+    surface.overlay.setAttribute("role", "group");
+    surface.overlay.setAttribute("aria-label", `Arquitectura interactiva de Buffer Cache. ${event?.type || ""}. Bloque ${blockId}.`);
+    surface.overlay.innerHTML = `<title>Buffer Cache · recorrido educativo del bloque</title><desc>Datafile metálico, tubo transparente y memoria compartida. Cada bloque conserva su color e identidad. El giro ilustrativo de los discos sigue la lectura y se detiene con Pause; no representa RPM observadas. Seleccione un componente para inspeccionarlo.</desc>${scene.definitions(id, palette)}${scene.scene(id, event, residents, capacity, options.selection, events[Math.max(0, index - 1)]?.cacheState?.residentBlockIds || [], palette)}`;
+    // The route itself is the only geometry source for all tube layers and block positions.
+    const visibleRoute = route || semanticRoute("buffer-cache", { type: "CACHE_MISS", blockIds: [blockId], cacheState: event?.cacheState });
+    surface.overlay.querySelector("[data-pipelines]").innerHTML = scene.pipeline(id, visibleRoute, false, "", {
+      diameter: 40, material: "reinforced-glass", color: "#ffc857", intensity: route ? 0.72 : 0.48,
+      direction: visibleRoute.direction, state: "IDLE"
+    });
+    const path = surface.overlay.querySelector("[data-route-path]");
+    // Structural glass couplings use the same sampled centerline as the data cube.
+    const connectorRoot = surface.overlay.querySelector("[data-pipeline-reflections]");
+    connectorRoot.innerHTML = scene.reflections(id, visibleRoute, [0, .32, .62, 1].map((p) => routePoint(path, p, visibleRoute.direction)), id, {
+      color: "#ffc857", intensity: route ? 0.72 : 0.48, direction: visibleRoute.direction, couplings: true
+    });
+    const pipelineGroup = surface.overlay.querySelector(".buffer-data-pipeline");
+    const residentLayer = surface.overlay.querySelector("[data-resident-blocks]");
+    const memory = route ? residents.filter((resident) => resident !== blockId) : residents;
+    residentLayer.innerHTML = memory.map((resident) => {
+      const slot = residents.indexOf(resident);
+      return `${scene.dataBlock(id, resident, resident === blockId ? "is-selected" : "", `transform="translate(780 ${scene.slotY(slot)})"`, palette)}<text x="815" y="${scene.slotY(slot) + 5}" style="fill:${palette[resident].edge}" class="buffer-resident-label">${escape(resident)}</text>`;
+    }).join("");
+    const objectLayer = surface.overlay.querySelector("[data-traveling-block]");
+    if (route) objectLayer.innerHTML = scene.dataBlock(id, blockId, "animated-flow-object", 'data-object-type="data-block"', palette);
+    else if (event?.type === "READ_BLOCK" && !residents.includes(blockId)) objectLayer.innerHTML = scene.dataBlock(id, blockId, "buffer-source-block", 'transform="translate(240 340)"', palette);
+    if (event?.type === "CACHE_HIT" && activeSlot >= 0) {
+      surface.overlay.querySelector(`[data-memory-slot="${activeSlot}"]`).classList.add("is-hit");
+    }
+    surface.componentNav.hidden = true;
+    surface.status.removeAttribute("aria-live");
+    const rotors = [...surface.overlay.querySelectorAll("[data-disk-rotor]")];
+    const setProgress = (value) => {
+      const progress = clamp(value, 0, 1);
+      figure.dataset.animatedFlowProgress = String(progress);
+      const diskAngle = scene.diskRotation(events, index, progress, reducedMotion);
+      rotors.forEach((rotor, disk) => rotor.setAttribute("transform", `rotate(${diskAngle + (reducedMotion ? 0 : disk * 37)})`));
+      surface.overlay.querySelector(".buffer-disk-spin").dataset.diskAngle = String(diskAngle);
+      surface.status.textContent = `${event?.step || 0} · ${event?.type || ""} · ${blockId}${route ? ` · ${Math.round(progress * 100)} %` : ""}. ${event?.explanation?.what || ""}`;
+      if (!route) {
+        scene.updatePipeline(pipelineGroup, { state: "IDLE", progress: 0, intensity: 0.48, connectors: connectorRoot });
+        followBlock(event?.type === "READ_BLOCK" ? 240 : 900); return null;
+      }
+      const state = progress <= 0 ? "REQUEST" : progress < 0.12 ? "ACTIVE" : progress < 1 ? "TRANSFERRING" : "ARRIVED";
+      const point = routePoint(path, progress, visibleRoute.direction);
+      scene.updatePipeline(pipelineGroup, { state, progress, point, intensity: 0.95, connectors: connectorRoot });
+      followBlock(point.x);
+      const object = objectLayer.querySelector(".animated-flow-object");
+      object.setAttribute("transform", `translate(${point.x} ${point.y}) rotate(${point.angle})`);
+      object.classList.toggle("is-delivered", progress >= 1);
+      surface.overlay.querySelector("[data-storage-aura]").style.opacity = String(progress < 1 ? .8 : .25);
+      surface.overlay.querySelector("[data-cache-led] rect").setAttribute("fill", progress >= 1 ? "#59e4b6" : "#f08072");
+      surface.overlay.querySelector(".buffer-cache-rim").style.stroke = progress >= 1 ? "#59e4b6" : "#4fd7eb";
+      surface.overlay.querySelector("[data-transfer-phase]").textContent = progress === 0 ? "Bloque identificado en Datafile" : progress < .14 ? "Salida del almacenamiento" : progress < .9 ? "En tránsito por el tubo" : progress < 1 ? "Entrada en la celda de memoria" : `Recibido en celda 0${route.slot + 1}`;
+      surface.overlay.querySelector("[data-cache-label]").textContent = `${progress >= 1 ? event.cacheState.residentBlockIds.length : residents.length} / ${capacity} celdas · FIFO educativo`;
+      const slot = surface.overlay.querySelector(`[data-memory-slot="${route.slot}"]`);
+      slot?.classList.toggle("is-receiving", progress > .9);
+      slot?.classList.toggle("is-occupied", progress >= 1 || Boolean(residents[route.slot]));
+      let label = surface.overlay.querySelector("[data-arrived-label]");
+      if (progress >= 1 && !label) {
+        residentLayer.insertAdjacentHTML("beforeend", `<text data-arrived-label style="fill:${palette[blockId].edge}" x="815" y="${scene.slotY(route.slot) + 5}" class="buffer-resident-label">${escape(blockId)}</text>`);
+      } else if (progress < 1) label?.remove();
+      return point;
+    };
+    figure.dataset.animatedFlow = "buffer-cache";
+    figure.dataset.animatedFlowStep = String(event?.step || 0);
+    setProgress(options.progress ?? 1);
+    return Object.freeze({ route, path: route ? path : null, setProgress });
+  }
+
   function draw(figure, kind, events, index, onSelect, label) {
     const surface = createOverlay(figure, kind, label);
     if (!surface) return;
@@ -164,7 +294,8 @@
     const route = eventRoute(kind, event);
     const stepLabel = event ? `Paso ${event.step} · ${event.type.replaceAll("_", " ")}` : "Sin evento seleccionado";
     surface.overlay.setAttribute("aria-label", `${label}. ${stepLabel}. La ruta es conceptual y las métricas son ilustrativas.`);
-    surface.overlay.innerHTML = `<title>${escape(label)}</title><desc>${escape(event?.label || "Seleccione un evento desde el timeline para activar el flujo.")}</desc>${route ? `<path class="animated-flow-route" d="${route.path}" pathLength="1"></path><circle class="animated-flow-anchor" cx="${route.start[0]}" cy="${route.start[1]}" r="2.5"></circle><circle class="animated-flow-anchor" cx="${route.end[0]}" cy="${route.end[1]}" r="2.5"></circle><circle class="animated-flow-particle" cx="${route.start[0]}" cy="${route.start[1]}" r="2.2"><animateMotion dur="1.2s" repeatCount="1" path="${route.path}"></animateMotion></circle>` : ""}${event ? `<g class="animated-flow-step-marker"><circle cx="10" cy="12" r="7"></circle><text x="10" y="14.5" text-anchor="middle">${escape(event.step)}</text></g>` : ""}`;
+    surface.overlay.innerHTML=`<title>${escape(label)}</title><desc>${escape(event?.label||'Seleccione un evento.')}</desc>`;
+
     surface.componentNav.innerHTML = config.components.map((component) => {
       const active = event && componentEventIndex(kind, [event], component) === 0;
       return `<button type="button" class="animated-flow-component${active ? " is-active" : ""}" data-animated-component="${escape(component)}" aria-pressed="${active}">${escape(component)}</button>`;
@@ -182,6 +313,8 @@
   function mount(figure, options = {}) {
     if (!figure || !options.kind) return null;
     const events = Array.isArray(options.events) ? options.events : options.timeline?.events || [];
+    if (options.kind === "buffer-cache") return drawSemanticBufferCache(figure, events, options.index, options);
+    if(globalThis.OraclePremiumEventRenderer){figure.innerHTML='<div class="premium-stage" tabindex="0" role="region" aria-label="Flujo del evento existente"></div>';return globalThis.OraclePremiumEventRenderer.mount(figure.firstElementChild,events,options.index,options.progress??1,options.label,options.onSelect);}
     draw(figure, options.kind, events, options.index, options.onSelect, options.label || "Flujo de datos educativo");
     return Object.freeze({ update: (next = {}) => draw(figure, next.kind || options.kind, next.events || events, next.index ?? options.index, next.onSelect || options.onSelect, next.label || options.label || "Flujo de datos educativo") });
   }
@@ -199,5 +332,56 @@
     return Object.freeze({ events: Object.freeze(events) });
   }
 
-  globalThis.OracleAnimatedDataFlow = Object.freeze({ EVENT_CONTRACT, anchors, eventRoute, mount, planTimeline });
+  function createMotionController(onProgress = () => {}, scheduler = {}) {
+    const requestFrame = scheduler.requestAnimationFrame || globalThis.requestAnimationFrame?.bind(globalThis) || ((callback) => globalThis.setTimeout(() => callback(Date.now()), 16));
+    const cancelFrame = scheduler.cancelAnimationFrame || globalThis.cancelAnimationFrame?.bind(globalThis) || globalThis.clearTimeout?.bind(globalThis);
+    const now = scheduler.now || (() => globalThis.performance?.now?.() ?? Date.now());
+    let frameId = null;
+    let playing = false;
+    let progress = 0;
+    let duration = 1100;
+    let startedAt = null;
+    let startProgress = 0;
+    let generation = 0;
+    let onComplete = () => {};
+    const cancel = () => { generation += 1; if (frameId !== null) cancelFrame?.(frameId); frameId = null; };
+    const queue = () => { const token = generation; frameId = requestFrame(timestamp => tick(timestamp, token)); };
+    const tick = (timestamp, token) => {
+      if (!playing || token !== generation) return;
+      if (scheduler.isActive && !scheduler.isActive()) { pause(); return; }
+      frameId = null;
+      if (startedAt === null) startedAt = Number.isFinite(timestamp) ? timestamp : now();
+      progress = Math.min(1, startProgress + Math.max(0, (timestamp - startedAt) / duration));
+      onProgress(progress);
+      if (!playing || token !== generation) return;
+      if (progress >= 1) {
+        playing = false;
+        frameId = null;
+        onComplete();
+        return;
+      }
+      queue();
+    };
+    const play = (options = {}) => {
+      if (options.onComplete) onComplete = options.onComplete;
+      if (Number.isFinite(options.durationMs)) duration = Math.max(1, options.durationMs);
+      if (Number.isFinite(options.progress)) progress = clamp(options.progress, 0, 1);
+      if (playing || progress >= 1) return;
+      playing = true;
+      startProgress = progress;
+      startedAt = null;
+      queue();
+    };
+    const pause = () => { playing = false; cancel(); };
+    const setDuration = (durationMs) => {
+      if (!Number.isFinite(durationMs)) return;
+      duration = Math.max(1, durationMs);
+      if (playing) { startProgress = progress; startedAt = null; cancel(); queue(); }
+    };
+    const setProgress = (next) => { pause(); progress = clamp(next, 0, 1); onProgress(progress); };
+    const reset = () => { pause(); progress = 0; startProgress = 0; startedAt = null; onProgress(progress); };
+    return Object.freeze({ play, pause, resume: () => play(), setDuration, setProgress, reset, get progress() { return progress; }, get playing() { return playing; } });
+  }
+
+  globalThis.OracleAnimatedDataFlow = Object.freeze({ EVENT_CONTRACT, anchors, semanticRoutes, semanticRoute, eventRoute, mount, planTimeline, createMotionController, routePoint });
 })();

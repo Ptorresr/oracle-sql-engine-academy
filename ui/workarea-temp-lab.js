@@ -30,7 +30,21 @@
   let index = 0;
   let selection = { kind: "event", id: 0 };
   let sqlVisible = false;
-  let timer = null;
+  let progress = 1, playback = null, visual = null, premiumStage = null, delivered = true;
+  const project = p => globalThis.OraclePremiumWorkareaRenderer?.project(scenario, timeline, index, p);
+  const controller = () => playback ||= globalThis.OraclePremiumTimelinePlayback.create({context:'workarea-temp',
+    getIndex:()=>index, getEvents:()=>timeline.events, getProgress:()=>progress,
+    getSpeed:()=>Number(byId("workareaSpeed").value)||1, durationMs:()=>4200,
+    onIndex:(i,p)=>move(i,p), onPlaying:playing=>{byId("workareaPause").disabled=!playing;byId("workareaPlay").setAttribute("aria-pressed",String(playing));byId("workareaPlay").textContent=!playing&&progress<1?"▶ Resume":"▶ Play";},
+    onProgress:p=>{progress=p;globalThis.OraclePresentationMode?.refresh("workarea-temp");const v=visual?.setProgress(p);if(v){byId("workareaEventExplain").textContent=v.phase;if(delivered!==v.arrived){delivered=v.arrived;render();}}}
+  });
+  function upgrade(){
+    if(premiumStage||!globalThis.OraclePremiumWorkareaRenderer)return;
+    root.classList.add("premium-lab");
+    const figure=document.createElement("figure");figure.className="premium-architecture";figure.innerHTML='<div class="premium-stage" tabindex="0" role="region" aria-label="PGA Workarea y TEMP; desplazar con flechas en móvil"></div><figcaption>Conductos compartidos para ida y retorno. Los lotes TEMP conservan la identidad del evento; unidades y fases ilustrativas.</figcaption>';
+    root.querySelector('.workarea-controls').after(figure);premiumStage=figure.firstElementChild;
+    visual=globalThis.OraclePremiumExecutionScene.mount(premiumStage,project,{progress,onSelect:entity=>{const kind=entity.type==='data-block'?'block':entity.type==='data-row'?'row':entity.type==='component'?'operator':'visual';select(kind,entity.id);}});render();
+  }
 
   const components = Object.freeze({
     "SQL Operation": "Representa el operador SQL educativo. HASH JOIN y SORT son entradas visibles del modelo, no decisiones del optimizador real.",
@@ -65,8 +79,7 @@
   }
 
   function stop() {
-    if (timer) window.clearInterval(timer);
-    timer = null;
+    playback?.pause();
     byId("workareaPause").disabled = true;
     byId("workareaPlay").setAttribute("aria-pressed", "false");
   }
@@ -129,7 +142,8 @@
   }
 
   function render() {
-    const state = engine.stateAt(timeline, index);
+    const view = project(progress);
+    const state = { ...(view?.state || engine.stateAt(timeline, index)), current:timeline.events[index] };
     const event = state.current;
     const parameters = timeline.parameters;
     byId("workareaPurpose").textContent = `¿Qué es? ${scenario.definition} ¿Cómo funciona? ${scenario.mechanism} ¿Para qué sirve? ${scenario.purpose} Developer: ${scenario.developerFocus} DBA: ${scenario.dbaFocus}`;
@@ -138,9 +152,10 @@
     byId("workareaClassification").innerHTML = `<strong>${parameters.classificationLabel}</strong><span>Trabajo estimado*: ${parameters.estimatedWorkUnits} · presupuesto*: ${parameters.memoryBudgetUnits} · fases temporales*: ${parameters.temporaryPasses}</span><small>Regla educativa visible: ${parameters.formula}. No reproduce la clasificación interna de Oracle.</small>`;
     byId("workareaDeveloperView").innerHTML = renderer.renderDeveloper(scenario, state, selection);
     byId("workareaPlanView").innerHTML = renderer.renderPlan(state, selection);
-    byId("workareaInternalsView").innerHTML = renderer.renderInternals(state, selection);
-    byId("workareaResultsView").innerHTML = renderer.renderResults(state, selection);
-    globalThis.OracleAnimatedDataFlow?.mount(byId("workareaInternalsView").querySelector(".workarea-illustration"), { kind: "workarea-temp", events: timeline.events, index, label: "PGA, Work Areas & TEMP · flujo conceptual", onSelect: (next) => { stop(); move(next); } });
+    byId("workareaInternalsView").innerHTML = view ? `<p>PGA / Workarea: ${state.workareaState.workareaUsedUnits} unidades en uso*. Fase ${state.workareaState.currentPhase}. TEMP: ${state.metrics.tempWriteEvents} escrituras* y ${state.metrics.tempReadEvents} lecturas*. ${view.arrived ? "Recepción aplicada." : "Transferencia en curso; recepción pendiente."}</p>` : renderer.renderInternals(state, selection);
+    byId("workareaResultsView").innerHTML = renderer.renderResults(view?.state||state, selection);
+    // OracleAnimatedDataFlow supplies the single shared rAF clock and path sampler.
+    visual?.setProgress(progress);
     byId("workareaEventLabel").textContent = `${event.step}/${timeline.events.length} · ${event.type} · ${event.label}`;
     byId("workareaEventExplain").textContent = event.explanation.what;
     byId("workareaMetrics").textContent = `Filas procesadas*: ${state.metrics.rowsProcessed} · presupuesto*: ${state.metrics.memoryBudgetUnits} · trabajo estimado*: ${state.metrics.estimatedWorkUnits} · eventos TEMP*: ${state.metrics.tempEvents} · pasadas temporales*: ${state.metrics.temporaryPasses}`;
@@ -153,7 +168,8 @@
     globalThis.OraclePresentationMode?.refresh("workarea-temp");
   }
 
-  function move(nextIndex) {
+  function move(nextIndex, nextProgress = 1) {
+    progress=nextProgress;delivered=progress>=.82;
     index = Math.max(0, Math.min(nextIndex, timeline.events.length - 1));
     selection = { kind: "event", id: index };
     render();
@@ -171,29 +187,14 @@
   function rebuild() {
     stop();
     buildTimeline();
-    index = 0;
+    index = 0;progress=1;
     selection = { kind: "event", id: 0 };
     sqlVisible = false;
     render();
   }
 
-  function start() {
-    if (prefersReducedMotion() || timer) return;
-    if (index === timeline.events.length - 1) index = 0;
-    const speed = Number(byId("workareaSpeed").value);
-    byId("workareaPause").disabled = false;
-    byId("workareaPlay").setAttribute("aria-pressed", "true");
-    timer = window.setInterval(() => {
-      if (index === timeline.events.length - 1) stop();
-      else move(index + 1);
-    }, Math.round(1200 / speed));
-  }
-
-  function setSpeed(value) {
-    byId("workareaSpeed").value = String(value);
-    if (timer) { stop(); start(); }
-    render();
-  }
+  function start() { if(!prefersReducedMotion())controller().play(); }
+  function setSpeed(value) { byId("workareaSpeed").value=String([1,2,4].includes(Number(value))?Number(value):1); playback?.setSpeed();render(); }
 
   byId("workareaScenario").innerHTML = scenarios.map((candidate) => `<option value="${candidate.id}">${candidate.label}</option>`).join("");
   byId("workareaScenario").addEventListener("change", (event) => { scenario = scenarios.find((candidate) => candidate.id === event.target.value) || scenarios[0]; applyScenarioDefaults(); rebuild(); reportActivity("workarea-case-compared"); });
@@ -233,16 +234,19 @@
     byId("workareaPlay").disabled = true;
     byId("workareaPlay").title = "Reproducción automática desactivada por preferencia de movimiento reducido";
   }
-  window.matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", () => { if (prefersReducedMotion()) stop(); render(); });
+  window.matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", () => { if (prefersReducedMotion()) {stop();} render(); });
   applyScenarioDefaults();
   buildTimeline();
   render();
   byId("workareaScenario").dataset.performanceFocus = "true";
   const getState = () => {
     const state = engine.stateAt(timeline, index);
-    return Object.freeze({ events: timeline.events, index, event: state.current, speed: Number(byId("workareaSpeed").value) || 1, playing: Boolean(timer), supportsPlayback: !prefersReducedMotion(), component: state.current?.target || "PGA / Work Area", subtitle: scenario.label });
+    return Object.freeze({ scenario, events: timeline.events, index, event: state.current, speed: Number(byId("workareaSpeed").value) || 1, progress, view:project(progress), state:project(progress)?.state||state, playing: Boolean(playback?.playing), supportsPlayback: !prefersReducedMotion(), component: state.current?.target || "PGA / Work Area", subtitle: scenario.label });
   };
   const actions = Object.freeze({ play: start, pause: stop, previous: () => { stop(); move(index - 1); }, next: () => { stop(); move(index + 1); }, reset: () => { stop(); move(0); }, setSpeed, select: (next) => { stop(); move(next); } });
-  globalThis.OracleWorkareaTempLab = Object.freeze({ getTimeline: () => timeline, getState, move, rebuild, ...actions });
-  globalThis.OraclePresentationMode?.register({ id: "workarea-temp", root, kind: "workarea-temp", title: "PGA, Work Areas & TEMP", image: "assets/illustrations/workarea-temp-tech.svg", getState, actions });
+  globalThis.OracleWorkareaTempLab = Object.freeze({ getTimeline: () => timeline, getState, move, rebuild, upgrade,
+    setVisualProgress:p=>{stop();progress=Math.max(0,Math.min(1,Number(p)||0));delivered=progress>=.82;render();},
+    setScenario:id=>{scenario=scenarios.find(s=>s.id===id)||scenarios[0];byId("workareaScenario").value=scenario.id;applyScenarioDefaults();rebuild();},
+    setParameters:values=>{for(const [key,id] of Object.entries({operation:'workareaOperation',rows:'workareaRows',rowUnits:'workareaRowUnits',memoryBudgetUnits:'workareaBudget',distribution:'workareaDistribution'}))if(key in values)byId(id).value=String(values[key]);rebuild();}, ...actions });
+  globalThis.OraclePresentationMode?.register({ id: "workarea-temp", root, kind: "workarea-temp", title: "PGA, Work Areas & TEMP", image: "assets/illustrations/workarea-temp-tech.svg", getState, actions, createPremiumScene:target=>globalThis.OraclePremiumExecutionScene.mount(target,project,{progress,follow:false}) });
 })();

@@ -30,9 +30,8 @@ assert.ok(plan.includes("Flujo conceptual"));
 assert.ok(plan.includes("No es un plan"));
 
 const internals = renderer.renderInternals(state, { kind: "component", id: "Database Buffer Cache" });
-assert.ok(internals.includes("assets/illustrations/buffer-cache-tech.svg"));
-assert.ok(internals.includes("data-buffer-component=\"Database Buffer Cache\""));
-assert.ok(internals.includes("role=\"img\""));
+assert.ok(internals.includes("animated-flow-stage"));
+assert.ok(!internals.includes("<img"), "the architecture is rendered as interactive SVG rather than an image");
 assert.ok(internals.includes("FIFO"));
 
 const index = fs.readFileSync(path.join(__dirname, "..", "index.html"), "utf8");

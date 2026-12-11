@@ -1,0 +1,2414 @@
+{
+  "date": "2026-12-10",
+  "branch": "feature/visual-data-flow",
+  "head": "92572b6",
+  "publication": "not committed or published",
+  "node": {
+    "command": "node --test tests/*.test.js",
+    "testFiles": 48,
+    "passed": 48,
+    "failed": 0
+  },
+  "modelPreservation": {
+    "branch": "feature/visual-data-flow",
+    "head": "92572b6",
+    "baselineFiles": 134,
+    "modelAndContentFiles": 40,
+    "changedExistingModelsAndContent": [],
+    "bufferScenePreserved": true,
+    "nestedRendererPreserved": true
+  },
+  "checks": {
+    "javascriptFiles": 148,
+    "inlineScripts": 2,
+    "syntaxErrors": [],
+    "indexNonEmpty": true,
+    "scannedTextFiles": 210,
+    "mergeMarkers": [],
+    "secretCandidates": [],
+    "diffCheck": {
+      "exitCode": 0,
+      "output": ""
+    }
+  },
+  "browser": {
+    "sort": {
+      "scenarios": [
+        {
+          "id": "retail",
+          "output": 3,
+          "pairs": [
+            "c1:p101",
+            "c1:p102",
+            "c2:p103"
+          ],
+          "expected": [
+            "c1:p101",
+            "c1:p102",
+            "c2:p103"
+          ]
+        },
+        {
+          "id": "finance",
+          "output": 3,
+          "pairs": [
+            "l1:b1",
+            "l2:b2",
+            "l2:b3"
+          ],
+          "expected": [
+            "l1:b1",
+            "l2:b2",
+            "l2:b3"
+          ]
+        },
+        {
+          "id": "warehouse",
+          "output": 5,
+          "pairs": [
+            "d1:f1",
+            "d2:f2",
+            "d2:f3",
+            "d3:f4",
+            "d4:f5"
+          ],
+          "expected": [
+            "d1:f1",
+            "d2:f2",
+            "d2:f3",
+            "d3:f4",
+            "d4:f5"
+          ]
+        }
+      ],
+      "controls": {
+        "pause": true,
+        "resume": true,
+        "speed": true,
+        "previous": true,
+        "next": true,
+        "selection": true,
+        "reset": true
+      },
+      "responsive": [
+        {
+          "width": 375,
+          "document": 375,
+          "theme": "dark",
+          "stage": 341,
+          "pan": 1000
+        },
+        {
+          "width": 375,
+          "document": 375,
+          "theme": "light",
+          "stage": 341,
+          "pan": 1000
+        },
+        {
+          "width": 768,
+          "document": 768,
+          "theme": "dark",
+          "stage": 720,
+          "pan": 720
+        },
+        {
+          "width": 768,
+          "document": 768,
+          "theme": "light",
+          "stage": 720,
+          "pan": 720
+        },
+        {
+          "width": 1440,
+          "document": 1440,
+          "theme": "dark",
+          "stage": 1117,
+          "pan": 1117
+        },
+        {
+          "width": 1440,
+          "document": 1440,
+          "theme": "light",
+          "stage": 1117,
+          "pan": 1117
+        }
+      ],
+      "reduced": {
+        "matches": true,
+        "disabled": true,
+        "next": true,
+        "animations": 0
+      },
+      "geometrySummary": {
+        "samples": 135,
+        "maximumCenterError": 0
+      }
+    },
+    "comparison": {
+      "results": [
+        {
+          "scenario": "retail",
+          "methods": [
+            "hash",
+            "nested"
+          ],
+          "outputs": {
+            "left": [
+              {
+                "leftId": "c1",
+                "rightId": "p101"
+              },
+              {
+                "leftId": "c1",
+                "rightId": "p102"
+              },
+              {
+                "leftId": "c2",
+                "rightId": "p103"
+              }
+            ],
+            "right": [
+              {
+                "leftId": "c1",
+                "rightId": "p101"
+              },
+              {
+                "leftId": "c1",
+                "rightId": "p102"
+              },
+              {
+                "leftId": "c2",
+                "rightId": "p103"
+              }
+            ]
+          }
+        },
+        {
+          "scenario": "retail",
+          "methods": [
+            "nested",
+            "merge"
+          ],
+          "outputs": {
+            "left": [
+              {
+                "leftId": "c1",
+                "rightId": "p101"
+              },
+              {
+                "leftId": "c1",
+                "rightId": "p102"
+              },
+              {
+                "leftId": "c2",
+                "rightId": "p103"
+              }
+            ],
+            "right": [
+              {
+                "leftId": "c1",
+                "rightId": "p101"
+              },
+              {
+                "leftId": "c1",
+                "rightId": "p102"
+              },
+              {
+                "leftId": "c2",
+                "rightId": "p103"
+              }
+            ]
+          }
+        },
+        {
+          "scenario": "retail",
+          "methods": [
+            "hash",
+            "merge"
+          ],
+          "outputs": {
+            "left": [
+              {
+                "leftId": "c1",
+                "rightId": "p101"
+              },
+              {
+                "leftId": "c1",
+                "rightId": "p102"
+              },
+              {
+                "leftId": "c2",
+                "rightId": "p103"
+              }
+            ],
+            "right": [
+              {
+                "leftId": "c1",
+                "rightId": "p101"
+              },
+              {
+                "leftId": "c1",
+                "rightId": "p102"
+              },
+              {
+                "leftId": "c2",
+                "rightId": "p103"
+              }
+            ]
+          }
+        },
+        {
+          "scenario": "finance",
+          "methods": [
+            "hash",
+            "nested"
+          ],
+          "outputs": {
+            "left": [
+              {
+                "leftId": "l1",
+                "rightId": "b1"
+              },
+              {
+                "leftId": "l2",
+                "rightId": "b2"
+              },
+              {
+                "leftId": "l2",
+                "rightId": "b3"
+              }
+            ],
+            "right": [
+              {
+                "leftId": "l1",
+                "rightId": "b1"
+              },
+              {
+                "leftId": "l2",
+                "rightId": "b2"
+              },
+              {
+                "leftId": "l2",
+                "rightId": "b3"
+              }
+            ]
+          }
+        },
+        {
+          "scenario": "finance",
+          "methods": [
+            "nested",
+            "merge"
+          ],
+          "outputs": {
+            "left": [
+              {
+                "leftId": "l1",
+                "rightId": "b1"
+              },
+              {
+                "leftId": "l2",
+                "rightId": "b2"
+              },
+              {
+                "leftId": "l2",
+                "rightId": "b3"
+              }
+            ],
+            "right": [
+              {
+                "leftId": "l1",
+                "rightId": "b1"
+              },
+              {
+                "leftId": "l2",
+                "rightId": "b2"
+              },
+              {
+                "leftId": "l2",
+                "rightId": "b3"
+              }
+            ]
+          }
+        },
+        {
+          "scenario": "finance",
+          "methods": [
+            "hash",
+            "merge"
+          ],
+          "outputs": {
+            "left": [
+              {
+                "leftId": "l1",
+                "rightId": "b1"
+              },
+              {
+                "leftId": "l2",
+                "rightId": "b2"
+              },
+              {
+                "leftId": "l2",
+                "rightId": "b3"
+              }
+            ],
+            "right": [
+              {
+                "leftId": "l1",
+                "rightId": "b1"
+              },
+              {
+                "leftId": "l2",
+                "rightId": "b2"
+              },
+              {
+                "leftId": "l2",
+                "rightId": "b3"
+              }
+            ]
+          }
+        },
+        {
+          "scenario": "warehouse",
+          "methods": [
+            "hash",
+            "nested"
+          ],
+          "outputs": {
+            "left": [
+              {
+                "leftId": "d1",
+                "rightId": "f1"
+              },
+              {
+                "leftId": "d2",
+                "rightId": "f2"
+              },
+              {
+                "leftId": "d2",
+                "rightId": "f3"
+              },
+              {
+                "leftId": "d3",
+                "rightId": "f4"
+              },
+              {
+                "leftId": "d4",
+                "rightId": "f5"
+              }
+            ],
+            "right": [
+              {
+                "leftId": "d1",
+                "rightId": "f1"
+              },
+              {
+                "leftId": "d2",
+                "rightId": "f2"
+              },
+              {
+                "leftId": "d2",
+                "rightId": "f3"
+              },
+              {
+                "leftId": "d3",
+                "rightId": "f4"
+              },
+              {
+                "leftId": "d4",
+                "rightId": "f5"
+              }
+            ]
+          }
+        },
+        {
+          "scenario": "warehouse",
+          "methods": [
+            "nested",
+            "merge"
+          ],
+          "outputs": {
+            "left": [
+              {
+                "leftId": "d1",
+                "rightId": "f1"
+              },
+              {
+                "leftId": "d2",
+                "rightId": "f2"
+              },
+              {
+                "leftId": "d2",
+                "rightId": "f3"
+              },
+              {
+                "leftId": "d3",
+                "rightId": "f4"
+              },
+              {
+                "leftId": "d4",
+                "rightId": "f5"
+              }
+            ],
+            "right": [
+              {
+                "leftId": "d1",
+                "rightId": "f1"
+              },
+              {
+                "leftId": "d2",
+                "rightId": "f2"
+              },
+              {
+                "leftId": "d2",
+                "rightId": "f3"
+              },
+              {
+                "leftId": "d3",
+                "rightId": "f4"
+              },
+              {
+                "leftId": "d4",
+                "rightId": "f5"
+              }
+            ]
+          }
+        },
+        {
+          "scenario": "warehouse",
+          "methods": [
+            "hash",
+            "merge"
+          ],
+          "outputs": {
+            "left": [
+              {
+                "leftId": "d1",
+                "rightId": "f1"
+              },
+              {
+                "leftId": "d2",
+                "rightId": "f2"
+              },
+              {
+                "leftId": "d2",
+                "rightId": "f3"
+              },
+              {
+                "leftId": "d3",
+                "rightId": "f4"
+              },
+              {
+                "leftId": "d4",
+                "rightId": "f5"
+              }
+            ],
+            "right": [
+              {
+                "leftId": "d1",
+                "rightId": "f1"
+              },
+              {
+                "leftId": "d2",
+                "rightId": "f2"
+              },
+              {
+                "leftId": "d2",
+                "rightId": "f3"
+              },
+              {
+                "leftId": "d3",
+                "rightId": "f4"
+              },
+              {
+                "leftId": "d4",
+                "rightId": "f5"
+              }
+            ]
+          }
+        }
+      ],
+      "controls": {
+        "independent": true,
+        "pause": true,
+        "resume": true,
+        "speed": true,
+        "sync": true,
+        "previous": true,
+        "reset": true
+      },
+      "geometrySummary": {
+        "samples": 65,
+        "maximumCenterError": 0
+      }
+    },
+    "workarea": {
+      "scenarios": [
+        {
+          "id": "retail-order-fulfillment",
+          "output": [
+            "ORD-01",
+            "ORD-02",
+            "ORD-03",
+            "ITEM-01"
+          ]
+        },
+        {
+          "id": "finance-settlement-reconciliation",
+          "output": [
+            "LEDGER-01",
+            "LEDGER-02",
+            "LEDGER-03",
+            "SETTLE-01",
+            "SETTLE-02",
+            "SETTLE-03"
+          ]
+        },
+        {
+          "id": "warehouse-sales-aggregation",
+          "output": [
+            "FACT-01",
+            "FACT-02",
+            "FACT-03",
+            "FACT-04",
+            "DIM-01",
+            "DIM-02",
+            "DIM-03"
+          ]
+        }
+      ],
+      "controls": {
+        "pause": true,
+        "resume": true,
+        "speed": true,
+        "next": true,
+        "reset": true
+      },
+      "geometrySummary": {
+        "samples": 80,
+        "maximumCenterError": 0
+      }
+    },
+    "optimizer": {
+      "scenarios": [
+        {
+          "id": "retail-order-fulfillment",
+          "output": [
+            "ORD-01/ITEM-01/PROD-01",
+            "ORD-02/ITEM-02/PROD-01"
+          ]
+        },
+        {
+          "id": "finance-settlement-reconciliation",
+          "output": [
+            "LEDGER-01/SETTLE-01",
+            "LEDGER-02/SETTLE-02",
+            "LEDGER-02/SETTLE-03"
+          ]
+        },
+        {
+          "id": "warehouse-sales-aggregation",
+          "output": [
+            "FACT-01/DIM-01",
+            "FACT-02/DIM-02",
+            "FACT-03/DIM-02"
+          ]
+        }
+      ],
+      "controls": {
+        "pause": true,
+        "resume": true,
+        "speed": true,
+        "next": true,
+        "reset": true
+      },
+      "responsive": [
+        {
+          "width": 375,
+          "document": 375,
+          "theme": "dark"
+        },
+        {
+          "width": 375,
+          "document": 375,
+          "theme": "light"
+        },
+        {
+          "width": 768,
+          "document": 768,
+          "theme": "dark"
+        },
+        {
+          "width": 768,
+          "document": 768,
+          "theme": "light"
+        },
+        {
+          "width": 1440,
+          "document": 1440,
+          "theme": "dark"
+        },
+        {
+          "width": 1440,
+          "document": 1440,
+          "theme": "light"
+        }
+      ],
+      "reduced": {
+        "matches": true,
+        "disabled": true,
+        "index": 1,
+        "animations": 0
+      },
+      "geometrySummary": {
+        "samples": 55,
+        "maximumCenterError": 0
+      }
+    },
+    "diagnostics": {
+      "scenarios": [
+        {
+          "id": "retail",
+          "output": []
+        },
+        {
+          "id": "finance",
+          "output": []
+        },
+        {
+          "id": "warehouse",
+          "output": []
+        }
+      ],
+      "controls": {
+        "pause": true,
+        "resume": true,
+        "speed": true,
+        "next": true,
+        "reset": true
+      },
+      "responsive": [
+        {
+          "width": 375,
+          "inner": 375,
+          "document": 375,
+          "theme": "dark"
+        },
+        {
+          "width": 375,
+          "inner": 375,
+          "document": 375,
+          "theme": "light"
+        },
+        {
+          "width": 375,
+          "inner": 375,
+          "document": 375,
+          "theme": "dark"
+        },
+        {
+          "width": 375,
+          "inner": 375,
+          "document": 375,
+          "theme": "light"
+        },
+        {
+          "width": 768,
+          "inner": 768,
+          "document": 768,
+          "theme": "dark"
+        },
+        {
+          "width": 768,
+          "inner": 768,
+          "document": 768,
+          "theme": "light"
+        },
+        {
+          "width": 1440,
+          "inner": 1440,
+          "document": 1440,
+          "theme": "dark"
+        },
+        {
+          "width": 1440,
+          "inner": 1440,
+          "document": 1440,
+          "theme": "light"
+        }
+      ],
+      "reduced": {
+        "matches": true,
+        "disabled": true,
+        "index": 1,
+        "animations": 0
+      }
+    },
+    "whatif": {
+      "results": [
+        {
+          "scenario": "retail-order-fulfillment",
+          "track": "A",
+          "output": [
+            "ORD-01",
+            "ORD-02",
+            "ORD-03",
+            "ITEM-01"
+          ],
+          "classification": "OPTIMAL"
+        },
+        {
+          "scenario": "retail-order-fulfillment",
+          "track": "B",
+          "output": [
+            "ORD-01",
+            "ORD-02",
+            "ORD-03",
+            "ITEM-01"
+          ],
+          "classification": "ONE_PASS"
+        },
+        {
+          "scenario": "finance-settlement-reconciliation",
+          "track": "A",
+          "output": [
+            "LEDGER-01",
+            "LEDGER-02",
+            "LEDGER-03",
+            "SETTLE-01",
+            "SETTLE-02",
+            "SETTLE-03"
+          ],
+          "classification": "ONE_PASS"
+        },
+        {
+          "scenario": "finance-settlement-reconciliation",
+          "track": "B",
+          "output": [
+            "LEDGER-01",
+            "LEDGER-02",
+            "LEDGER-03",
+            "SETTLE-01",
+            "SETTLE-02",
+            "SETTLE-03"
+          ],
+          "classification": "MULTI_PASS"
+        },
+        {
+          "scenario": "warehouse-sales-aggregation",
+          "track": "A",
+          "output": [
+            "FACT-01",
+            "FACT-02",
+            "FACT-03",
+            "FACT-04",
+            "DIM-01",
+            "DIM-02",
+            "DIM-03"
+          ],
+          "classification": "MULTI_PASS"
+        },
+        {
+          "scenario": "warehouse-sales-aggregation",
+          "track": "B",
+          "output": [
+            "FACT-01",
+            "FACT-02",
+            "FACT-03",
+            "FACT-04",
+            "DIM-01",
+            "DIM-02",
+            "DIM-03"
+          ],
+          "classification": "MULTI_PASS"
+        }
+      ],
+      "controls": {
+        "independent": true,
+        "pause": true,
+        "resume": true,
+        "speed": true,
+        "parameterIndependence": true,
+        "comparability": true,
+        "sync": true,
+        "previous": true,
+        "reset": true
+      },
+      "geometrySummary": {
+        "samples": 395,
+        "maximumCenterError": 0
+      }
+    },
+    "ai": {
+      "scenarios": [
+        {
+          "id": "retail-vectors",
+          "output": [
+            "retail-1",
+            "retail-4"
+          ]
+        }
+      ],
+      "controls": {
+        "pause": true,
+        "resume": true,
+        "speed": true,
+        "next": true,
+        "reset": true
+      },
+      "labs": [
+        {
+          "id": "ai-vector-search",
+          "events": 10,
+          "outputs": [
+            "retail-1",
+            "retail-4"
+          ]
+        },
+        {
+          "id": "hybrid-vector-search",
+          "events": 4,
+          "outputs": [
+            "hy-retail-1",
+            "hy-retail-2"
+          ]
+        },
+        {
+          "id": "select-ai-flow",
+          "events": 5,
+          "outputs": []
+        },
+        {
+          "id": "rag-architecture",
+          "events": 8,
+          "outputs": []
+        },
+        {
+          "id": "agentic-workflows",
+          "events": 4,
+          "outputs": []
+        }
+      ],
+      "responsive": [
+        {
+          "width": 375,
+          "inner": 375,
+          "document": 375,
+          "theme": "dark"
+        },
+        {
+          "width": 375,
+          "inner": 375,
+          "document": 375,
+          "theme": "light"
+        },
+        {
+          "width": 768,
+          "inner": 768,
+          "document": 768,
+          "theme": "dark"
+        },
+        {
+          "width": 768,
+          "inner": 768,
+          "document": 768,
+          "theme": "light"
+        },
+        {
+          "width": 1440,
+          "inner": 1440,
+          "document": 1440,
+          "theme": "dark"
+        },
+        {
+          "width": 1440,
+          "inner": 1440,
+          "document": 1440,
+          "theme": "light"
+        }
+      ],
+      "reduced": {
+        "matches": true,
+        "disabled": true,
+        "index": 1,
+        "animations": 0
+      },
+      "geometrySummary": {
+        "samples": 50,
+        "maximumCenterError": 0
+      }
+    },
+    "architecture": {
+      "scenarios": [
+        {
+          "id": "retail-recommendations",
+          "output": []
+        },
+        {
+          "id": "finance-rag",
+          "output": []
+        },
+        {
+          "id": "operations-agent",
+          "output": []
+        }
+      ],
+      "controls": {
+        "pause": true,
+        "resume": true,
+        "speed": true,
+        "next": true,
+        "reset": true
+      },
+      "responsive": [
+        {
+          "width": 375,
+          "inner": 375,
+          "document": 375,
+          "theme": "dark"
+        },
+        {
+          "width": 375,
+          "inner": 375,
+          "document": 375,
+          "theme": "light"
+        },
+        {
+          "width": 768,
+          "inner": 768,
+          "document": 768,
+          "theme": "dark"
+        },
+        {
+          "width": 768,
+          "inner": 768,
+          "document": 768,
+          "theme": "light"
+        },
+        {
+          "width": 1440,
+          "inner": 1440,
+          "document": 1440,
+          "theme": "dark"
+        },
+        {
+          "width": 1440,
+          "inner": 1440,
+          "document": 1440,
+          "theme": "light"
+        }
+      ],
+      "reduced": {
+        "matches": true,
+        "disabled": true,
+        "index": 1,
+        "animations": 0
+      }
+    },
+    "legacyHash": {
+      "scenarios": [
+        {
+          "id": "retail",
+          "output": [
+            {
+              "buildId": "c1",
+              "probeId": "p101"
+            },
+            {
+              "buildId": "c1",
+              "probeId": "p102"
+            },
+            {
+              "buildId": "c2",
+              "probeId": "p103"
+            }
+          ]
+        },
+        {
+          "id": "finance",
+          "output": [
+            {
+              "buildId": "l1",
+              "probeId": "b1"
+            },
+            {
+              "buildId": "l2",
+              "probeId": "b2"
+            },
+            {
+              "buildId": "l2",
+              "probeId": "b3"
+            }
+          ]
+        },
+        {
+          "id": "warehouse",
+          "output": [
+            {
+              "buildId": "d1",
+              "probeId": "f1"
+            },
+            {
+              "buildId": "d2",
+              "probeId": "f2"
+            },
+            {
+              "buildId": "d2",
+              "probeId": "f3"
+            },
+            {
+              "buildId": "d3",
+              "probeId": "f4"
+            },
+            {
+              "buildId": "d4",
+              "probeId": "f5"
+            }
+          ]
+        }
+      ],
+      "controls": {
+        "pause": true,
+        "resume": true,
+        "speed": true,
+        "next": true,
+        "reset": true
+      },
+      "responsive": [
+        {
+          "width": 375,
+          "inner": 375,
+          "document": 375,
+          "theme": "dark"
+        },
+        {
+          "width": 375,
+          "inner": 375,
+          "document": 375,
+          "theme": "light"
+        },
+        {
+          "width": 768,
+          "inner": 768,
+          "document": 768,
+          "theme": "dark"
+        },
+        {
+          "width": 768,
+          "inner": 768,
+          "document": 768,
+          "theme": "light"
+        },
+        {
+          "width": 1440,
+          "inner": 1440,
+          "document": 1440,
+          "theme": "dark"
+        },
+        {
+          "width": 1440,
+          "inner": 1440,
+          "document": 1440,
+          "theme": "light"
+        }
+      ],
+      "reduced": {
+        "matches": true,
+        "disabled": true,
+        "index": 1,
+        "animations": 0
+      },
+      "geometrySummary": {
+        "samples": 175,
+        "maximumCenterError": 0
+      }
+    },
+    "legacy": {
+      "results": [
+        {
+          "type": "INNER",
+          "rows": 3,
+          "nullRows": 0
+        },
+        {
+          "type": "LEFT",
+          "rows": 4,
+          "nullRows": 1
+        },
+        {
+          "type": "RIGHT",
+          "rows": 4,
+          "nullRows": 1
+        },
+        {
+          "type": "FULL",
+          "rows": 5,
+          "nullRows": 2
+        },
+        {
+          "type": "CROSS",
+          "rows": 12,
+          "nullRows": 0
+        },
+        {
+          "type": "SELF",
+          "rows": 3,
+          "nullRows": 1
+        }
+      ],
+      "controls": {
+        "joinPause": true,
+        "joinResume": true,
+        "joinReset": true,
+        "enginePause": true,
+        "engineResume": true,
+        "engineSpeed": true,
+        "engineReset": true,
+        "noGenericObject": true
+      }
+    },
+    "presentation": {
+      "labs": [
+        {
+          "id": "buffer-cache",
+          "sourceIndex": 1,
+          "progress": 0.32147619047619325,
+          "geometry": 2,
+          "maxError": 0
+        },
+        {
+          "id": "nested-loops",
+          "sourceIndex": 5,
+          "progress": 0.29463076923077014,
+          "geometry": 2,
+          "maxError": 0
+        },
+        {
+          "id": "premium-hash",
+          "sourceIndex": 3,
+          "progress": 0.31979069767442,
+          "geometry": 2,
+          "maxError": 0
+        },
+        {
+          "id": "sort-merge-join",
+          "sourceIndex": 8,
+          "progress": 0.31245833333333395,
+          "geometry": 2,
+          "maxError": 0
+        },
+        {
+          "id": "comparison",
+          "sourceIndex": 4,
+          "progress": 0.3528437500000018,
+          "geometry": 2,
+          "maxError": 0
+        },
+        {
+          "id": "workarea-temp",
+          "sourceIndex": 1,
+          "progress": 0.32149999999999723,
+          "geometry": 2,
+          "maxError": 0
+        },
+        {
+          "id": "optimizer-cardinality",
+          "sourceIndex": 2,
+          "progress": 0.3214047619047605,
+          "geometry": 2,
+          "maxError": 0
+        },
+        {
+          "id": "intelligence",
+          "sourceIndex": 0,
+          "progress": 0.42166666666666663,
+          "geometry": 0,
+          "maxError": 0
+        },
+        {
+          "id": "performance-what-if",
+          "sourceIndex": 2,
+          "progress": 0.3307861904761895,
+          "geometry": 2,
+          "maxError": 0
+        },
+        {
+          "id": "ai-internals",
+          "sourceIndex": 1,
+          "progress": 0.3440937500000018,
+          "geometry": 2,
+          "maxError": 0
+        },
+        {
+          "id": "architecture",
+          "sourceIndex": 3,
+          "progress": 0.37529166666666547,
+          "geometry": 0,
+          "maxError": 0
+        },
+        {
+          "id": "hash",
+          "sourceIndex": 3,
+          "progress": 0.3102,
+          "geometry": 2,
+          "maxError": 0
+        }
+      ]
+    },
+    "integration": {
+      "routes": [
+        {
+          "route": "que",
+          "chapter": "que"
+        },
+        {
+          "route": "como",
+          "chapter": "como"
+        },
+        {
+          "route": "simulador",
+          "chapter": "simulador"
+        },
+        {
+          "route": "hashjoin",
+          "chapter": "hashjoin"
+        },
+        {
+          "route": "comparison",
+          "chapter": "comparison"
+        },
+        {
+          "route": "casos",
+          "chapter": "casos"
+        },
+        {
+          "route": "dba",
+          "chapter": "dba"
+        },
+        {
+          "route": "internals",
+          "chapter": "internals"
+        },
+        {
+          "route": "intelligence",
+          "chapter": "intelligence"
+        },
+        {
+          "route": "ai",
+          "chapter": "ai"
+        },
+        {
+          "route": "reto",
+          "chapter": "reto"
+        },
+        {
+          "route": "ai-internals",
+          "chapter": "ai-internals"
+        },
+        {
+          "route": "architecture-explorer",
+          "chapter": "architecture-explorer"
+        },
+        {
+          "route": "architecture-challenges",
+          "chapter": "architecture-challenges"
+        },
+        {
+          "route": "database-performance",
+          "chapter": "database-performance"
+        },
+        {
+          "route": "buffer-cache-io",
+          "chapter": "database-performance"
+        },
+        {
+          "route": "nested-loops-join",
+          "chapter": "comparison"
+        },
+        {
+          "route": "hash-join-premium",
+          "chapter": "hashjoin"
+        },
+        {
+          "route": "sort-merge-join",
+          "chapter": "comparison"
+        },
+        {
+          "route": "comparison",
+          "chapter": "comparison"
+        },
+        {
+          "route": "pga-workareas-temp",
+          "chapter": "database-performance"
+        },
+        {
+          "route": "optimizer-cardinality",
+          "chapter": "database-performance"
+        },
+        {
+          "route": "intelligence",
+          "chapter": "intelligence"
+        },
+        {
+          "route": "performance-what-if",
+          "chapter": "database-performance"
+        },
+        {
+          "route": "ai-vector-search",
+          "chapter": "ai-internals"
+        },
+        {
+          "route": "hybrid-vector-search",
+          "chapter": "ai-internals"
+        },
+        {
+          "route": "select-ai-flow",
+          "chapter": "ai-internals"
+        },
+        {
+          "route": "rag-architecture",
+          "chapter": "ai-internals"
+        },
+        {
+          "route": "agentic-workflows",
+          "chapter": "ai-internals"
+        },
+        {
+          "route": "architecture-explorer",
+          "chapter": "architecture-explorer"
+        }
+      ],
+      "resources": [
+        {
+          "path": "/assets/portal.css",
+          "status": 200
+        },
+        {
+          "path": "/assets/hash-join-visualizer.css",
+          "status": 200
+        },
+        {
+          "path": "/assets/join-comparison.css",
+          "status": 200
+        },
+        {
+          "path": "/assets/animated-data-flow.css",
+          "status": 200
+        },
+        {
+          "path": "/assets/presentation-mode.css",
+          "status": 200
+        },
+        {
+          "path": "/content/module-catalog.js",
+          "status": 200
+        },
+        {
+          "path": "/content/hash-join-scenarios.js",
+          "status": 200
+        },
+        {
+          "path": "/content/execution-comparison-scenarios.js",
+          "status": 200
+        },
+        {
+          "path": "/simulation/join-comparison-engine.js",
+          "status": 200
+        },
+        {
+          "path": "/simulation/hash-join-engine.js",
+          "status": 200
+        },
+        {
+          "path": "/renderer/hash-join-renderer.js",
+          "status": 200
+        },
+        {
+          "path": "/renderer/join-comparison-renderer.js",
+          "status": 200
+        },
+        {
+          "path": "/renderer/presentation-renderer.js",
+          "status": 200
+        },
+        {
+          "path": "/ui/hash-join-visualizer.js",
+          "status": 200
+        },
+        {
+          "path": "/ui/join-comparison-lab.js",
+          "status": 200
+        },
+        {
+          "path": "/renderer/animated-data-flow-renderer.js",
+          "status": 200
+        },
+        {
+          "path": "/assets/portal.js",
+          "status": 200
+        },
+        {
+          "path": "/ui/presentation-mode.js",
+          "status": 200
+        },
+        {
+          "path": "/assets/tech-illustrations.css",
+          "status": 200
+        },
+        {
+          "path": "/assets/oci-runbook-design-system.css",
+          "status": 200
+        },
+        {
+          "path": "/content/runbook-chapters.js",
+          "status": 200
+        },
+        {
+          "path": "/assets/sql-intelligence.css",
+          "status": 200
+        },
+        {
+          "path": "/assets/buffer-cache-lab.css",
+          "status": 200
+        },
+        {
+          "path": "/assets/nested-loops-lab.css",
+          "status": 200
+        },
+        {
+          "path": "/assets/hash-join-premium.css",
+          "status": 200
+        },
+        {
+          "path": "/assets/premium-execution.css",
+          "status": 200
+        },
+        {
+          "path": "/assets/oracle-ai-internals.css",
+          "status": 200
+        },
+        {
+          "path": "/assets/architecture-explorer.css",
+          "status": 200
+        },
+        {
+          "path": "/content/performance-scenarios.js",
+          "status": 200
+        },
+        {
+          "path": "/content/ai-vector-scenarios.js",
+          "status": 200
+        },
+        {
+          "path": "/content/oci-architecture-components.js",
+          "status": 200
+        },
+        {
+          "path": "/simulation/performance-event-adapter.js",
+          "status": 200
+        },
+        {
+          "path": "/content/hybrid-search-scenarios.js",
+          "status": 200
+        },
+        {
+          "path": "/content/oci-reference-architectures.js",
+          "status": 200
+        },
+        {
+          "path": "/content/oracle-plan-operator-catalog.js",
+          "status": 200
+        },
+        {
+          "path": "/simulation/buffer-cache-engine.js",
+          "status": 200
+        },
+        {
+          "path": "/content/select-ai-scenarios.js",
+          "status": 200
+        },
+        {
+          "path": "/content/architecture-learning-content.js",
+          "status": 200
+        },
+        {
+          "path": "/content/sql-intelligence-examples.js",
+          "status": 200
+        },
+        {
+          "path": "/renderer/buffer-cache-renderer.js",
+          "status": 200
+        },
+        {
+          "path": "/content/rag-scenarios.js",
+          "status": 200
+        },
+        {
+          "path": "/simulation/architecture-graph-engine.js",
+          "status": 200
+        },
+        {
+          "path": "/simulation/oracle-plan-parser.js",
+          "status": 200
+        },
+        {
+          "path": "/renderer/buffer-cache-scene.js",
+          "status": 200
+        },
+        {
+          "path": "/content/agentic-scenarios.js",
+          "status": 200
+        },
+        {
+          "path": "/simulation/architecture-flow-engine.js",
+          "status": 200
+        },
+        {
+          "path": "/simulation/oracle-plan-analyzer.js",
+          "status": 200
+        },
+        {
+          "path": "/ui/buffer-cache-lab.js",
+          "status": 200
+        },
+        {
+          "path": "/simulation/vector-distance-engine.js",
+          "status": 200
+        },
+        {
+          "path": "/simulation/architecture-security-engine.js",
+          "status": 200
+        },
+        {
+          "path": "/simulation/plan-diagnostics-timeline.js",
+          "status": 200
+        },
+        {
+          "path": "/assets/illustrations/buffer-datafile-premium-v2.png",
+          "status": 200
+        },
+        {
+          "path": "/assets/workarea-temp-lab.css",
+          "status": 200
+        },
+        {
+          "path": "/ui/premium-timeline-playback.js",
+          "status": 200
+        },
+        {
+          "path": "/simulation/vector-search-engine.js",
+          "status": 200
+        },
+        {
+          "path": "/simulation/architecture-what-if-engine.js",
+          "status": 200
+        },
+        {
+          "path": "/simulation/oracle-sql-analyzer.js",
+          "status": 200
+        },
+        {
+          "path": "/simulation/workarea-temp-engine.js",
+          "status": 200
+        },
+        {
+          "path": "/simulation/hybrid-search-engine.js",
+          "status": 200
+        },
+        {
+          "path": "/simulation/architecture-deployment-guide.js",
+          "status": 200
+        },
+        {
+          "path": "/simulation/sql-what-if-engine.js",
+          "status": 200
+        },
+        {
+          "path": "/renderer/workarea-temp-renderer.js",
+          "status": 200
+        },
+        {
+          "path": "/simulation/select-ai-flow-engine.js",
+          "status": 200
+        },
+        {
+          "path": "/renderer/architecture-canvas-renderer.js",
+          "status": 200
+        },
+        {
+          "path": "/renderer/execution-plan-renderer.js",
+          "status": 200
+        },
+        {
+          "path": "/ui/workarea-temp-lab.js",
+          "status": 200
+        },
+        {
+          "path": "/simulation/rag-pipeline-engine.js",
+          "status": 200
+        },
+        {
+          "path": "/renderer/architecture-flow-renderer.js",
+          "status": 200
+        },
+        {
+          "path": "/renderer/sql-intelligence-renderer.js",
+          "status": 200
+        },
+        {
+          "path": "/assets/optimizer-cardinality-lab.css",
+          "status": 200
+        },
+        {
+          "path": "/simulation/optimizer-cardinality-engine.js",
+          "status": 200
+        },
+        {
+          "path": "/simulation/agentic-workflow-engine.js",
+          "status": 200
+        },
+        {
+          "path": "/renderer/architecture-inspector-renderer.js",
+          "status": 200
+        },
+        {
+          "path": "/ui/sql-intelligence-bootstrap.js",
+          "status": 200
+        },
+        {
+          "path": "/renderer/optimizer-cardinality-renderer.js",
+          "status": 200
+        },
+        {
+          "path": "/renderer/ai-data-flow-renderer.js",
+          "status": 200
+        },
+        {
+          "path": "/ui/architecture-explorer.js",
+          "status": 200
+        },
+        {
+          "path": "/ui/sql-intelligence-lab.js",
+          "status": 200
+        },
+        {
+          "path": "/ui/optimizer-cardinality-lab.js",
+          "status": 200
+        },
+        {
+          "path": "/renderer/vector-search-renderer.js",
+          "status": 200
+        },
+        {
+          "path": "/content/architecture-challenges.js",
+          "status": 200
+        },
+        {
+          "path": "/assets/performance-what-if-lab.css",
+          "status": 200
+        },
+        {
+          "path": "/simulation/performance-what-if-engine.js",
+          "status": 200
+        },
+        {
+          "path": "/renderer/hybrid-search-renderer.js",
+          "status": 200
+        },
+        {
+          "path": "/simulation/architecture-challenge-evaluator.js",
+          "status": 200
+        },
+        {
+          "path": "/renderer/performance-what-if-renderer.js",
+          "status": 200
+        },
+        {
+          "path": "/renderer/rag-renderer.js",
+          "status": 200
+        },
+        {
+          "path": "/renderer/challenge-feedback-renderer.js",
+          "status": 200
+        },
+        {
+          "path": "/ui/performance-what-if-lab.js",
+          "status": 200
+        },
+        {
+          "path": "/renderer/agentic-renderer.js",
+          "status": 200
+        },
+        {
+          "path": "/ui/architecture-challenges.js",
+          "status": 200
+        },
+        {
+          "path": "/renderer/nested-loops-renderer.js",
+          "status": 200
+        },
+        {
+          "path": "/renderer/hash-join-premium-renderer.js",
+          "status": 200
+        },
+        {
+          "path": "/ui/oracle-ai-internals-lab.js",
+          "status": 200
+        },
+        {
+          "path": "/ui/nested-loops-lab.js",
+          "status": 200
+        },
+        {
+          "path": "/ui/hash-join-premium-lab.js",
+          "status": 200
+        },
+        {
+          "path": "/assets/illustrations/nested-table-premium-v1.png",
+          "status": 200
+        },
+        {
+          "path": "/renderer/premium-graphics-components.js",
+          "status": 200
+        },
+        {
+          "path": "/renderer/premium-execution-scene.js",
+          "status": 200
+        },
+        {
+          "path": "/renderer/premium-event-renderer.js",
+          "status": 200
+        },
+        {
+          "path": "/renderer/plan-premium-renderer.js",
+          "status": 200
+        },
+        {
+          "path": "/renderer/workarea-premium-renderer.js",
+          "status": 200
+        },
+        {
+          "path": "/renderer/optimizer-premium-renderer.js",
+          "status": 200
+        },
+        {
+          "path": "/renderer/performance-premium-renderer.js",
+          "status": 200
+        },
+        {
+          "path": "/renderer/sort-merge-premium-renderer.js",
+          "status": 200
+        },
+        {
+          "path": "/ui/premium-lab-runtime.js",
+          "status": 200
+        },
+        {
+          "path": "/ui/sort-merge-premium-lab.js",
+          "status": 200
+        },
+        {
+          "path": "/ui/premium-pair-controller.js",
+          "status": 200
+        },
+        {
+          "path": "/assets/illustrations/hash-join-tech.png",
+          "status": 200
+        },
+        {
+          "path": "/ui/premium-join-comparison.js",
+          "status": 200
+        },
+        {
+          "path": "/renderer/legacy-premium-renderer.js",
+          "status": 200
+        },
+        {
+          "path": "/ui/premium-legacy-views.js",
+          "status": 200
+        },
+        {
+          "path": "/assets/illustrations/sql-intelligence-tech.png",
+          "status": 200
+        },
+        {
+          "path": "/ui/visual-execution-inspector.js",
+          "status": 200
+        },
+        {
+          "path": "/ui/premium-integration.js",
+          "status": 200
+        },
+        {
+          "path": "/assets/illustrations/ai-internals-tech.png",
+          "status": 200
+        },
+        {
+          "path": "/content/premium-lab-catalog.js",
+          "status": 200
+        },
+        {
+          "path": "/ui/premium-catalog.js",
+          "status": 200
+        },
+        {
+          "path": "/assets/favicon.svg",
+          "status": 200
+        },
+        {
+          "path": "/tests/browser-premium-capture.js",
+          "status": 200
+        },
+        {
+          "path": "/tests/browser-premium-evidence.js",
+          "status": 200
+        },
+        {
+          "path": "/tests/browser-premium-qa.js",
+          "status": 200
+        },
+        {
+          "path": "/tests/browser-premium-integration-qa.js",
+          "status": 200
+        },
+        {
+          "path": "/assets/illustrations/workarea-temp-tech.svg",
+          "status": 200
+        },
+        {
+          "path": "/assets/illustrations/optimizer-cardinality-tech.svg",
+          "status": 200
+        },
+        {
+          "path": "/assets/illustrations/architecture-explorer-tech.png",
+          "status": 200
+        }
+      ],
+      "errors": [],
+      "responsive": [
+        {
+          "width": 375,
+          "scroll": 375,
+          "theme": "dark"
+        },
+        {
+          "width": 375,
+          "scroll": 375,
+          "theme": "light"
+        },
+        {
+          "width": 768,
+          "scroll": 768,
+          "theme": "dark"
+        },
+        {
+          "width": 768,
+          "scroll": 768,
+          "theme": "light"
+        },
+        {
+          "width": 1440,
+          "scroll": 1440,
+          "theme": "dark"
+        },
+        {
+          "width": 1440,
+          "scroll": 1440,
+          "theme": "light"
+        }
+      ],
+      "presentationKeyboard": [
+        {
+          "lab": "sort-merge-join",
+          "nativeTabTrap": true,
+          "nativeArrowRight": true,
+          "nativeEscapeFocusRestored": true
+        },
+        {
+          "lab": "architecture",
+          "nativeArrowRight": true,
+          "nativeEscapeFocusRestored": true,
+          "buttonRecreated": true
+        }
+      ],
+      "backForward": true,
+      "duplicateIds": [],
+      "missingAriaReferences": [],
+      "scriptCounts": {
+        "/content/module-catalog.js": 1,
+        "/content/hash-join-scenarios.js": 1,
+        "/content/execution-comparison-scenarios.js": 1,
+        "/simulation/hash-join-engine.js": 1,
+        "/simulation/join-comparison-engine.js": 1,
+        "/renderer/hash-join-renderer.js": 1,
+        "/renderer/join-comparison-renderer.js": 1,
+        "/renderer/animated-data-flow-renderer.js": 1,
+        "/renderer/presentation-renderer.js": 1,
+        "/ui/presentation-mode.js": 1,
+        "/assets/portal.js": 1,
+        "/ui/hash-join-visualizer.js": 1,
+        "/ui/join-comparison-lab.js": 1,
+        "/content/runbook-chapters.js": 1,
+        "/content/performance-scenarios.js": 1,
+        "/content/ai-vector-scenarios.js": 1,
+        "/content/oci-architecture-components.js": 1,
+        "/simulation/performance-event-adapter.js": 1,
+        "/content/hybrid-search-scenarios.js": 1,
+        "/content/oci-reference-architectures.js": 1,
+        "/content/oracle-plan-operator-catalog.js": 1,
+        "/simulation/buffer-cache-engine.js": 1,
+        "/content/select-ai-scenarios.js": 1,
+        "/content/architecture-learning-content.js": 1,
+        "/content/sql-intelligence-examples.js": 1,
+        "/renderer/buffer-cache-renderer.js": 1,
+        "/content/rag-scenarios.js": 1,
+        "/simulation/architecture-graph-engine.js": 1,
+        "/simulation/oracle-plan-parser.js": 1,
+        "/renderer/buffer-cache-scene.js": 1,
+        "/content/agentic-scenarios.js": 1,
+        "/simulation/architecture-flow-engine.js": 1,
+        "/simulation/oracle-plan-analyzer.js": 1,
+        "/ui/buffer-cache-lab.js": 1,
+        "/simulation/vector-distance-engine.js": 1,
+        "/simulation/architecture-security-engine.js": 1,
+        "/simulation/plan-diagnostics-timeline.js": 1,
+        "/ui/premium-timeline-playback.js": 1,
+        "/simulation/vector-search-engine.js": 1,
+        "/simulation/architecture-what-if-engine.js": 1,
+        "/simulation/oracle-sql-analyzer.js": 1,
+        "/simulation/workarea-temp-engine.js": 1,
+        "/simulation/hybrid-search-engine.js": 1,
+        "/simulation/architecture-deployment-guide.js": 1,
+        "/simulation/sql-what-if-engine.js": 1,
+        "/renderer/workarea-temp-renderer.js": 1,
+        "/simulation/select-ai-flow-engine.js": 1,
+        "/renderer/architecture-canvas-renderer.js": 1,
+        "/renderer/execution-plan-renderer.js": 1,
+        "/ui/workarea-temp-lab.js": 1,
+        "/simulation/rag-pipeline-engine.js": 1,
+        "/renderer/architecture-flow-renderer.js": 1,
+        "/renderer/sql-intelligence-renderer.js": 1,
+        "/simulation/optimizer-cardinality-engine.js": 1,
+        "/simulation/agentic-workflow-engine.js": 1,
+        "/renderer/architecture-inspector-renderer.js": 1,
+        "/ui/sql-intelligence-bootstrap.js": 1,
+        "/renderer/optimizer-cardinality-renderer.js": 1,
+        "/renderer/ai-data-flow-renderer.js": 1,
+        "/ui/architecture-explorer.js": 1,
+        "/ui/sql-intelligence-lab.js": 1,
+        "/ui/optimizer-cardinality-lab.js": 1,
+        "/renderer/vector-search-renderer.js": 1,
+        "/content/architecture-challenges.js": 1,
+        "/simulation/performance-what-if-engine.js": 1,
+        "/renderer/hybrid-search-renderer.js": 1,
+        "/simulation/architecture-challenge-evaluator.js": 1,
+        "/renderer/performance-what-if-renderer.js": 1,
+        "/renderer/rag-renderer.js": 1,
+        "/renderer/challenge-feedback-renderer.js": 1,
+        "/ui/performance-what-if-lab.js": 1,
+        "/renderer/agentic-renderer.js": 1,
+        "/ui/architecture-challenges.js": 1,
+        "/renderer/nested-loops-renderer.js": 1,
+        "/renderer/hash-join-premium-renderer.js": 1,
+        "/ui/oracle-ai-internals-lab.js": 1,
+        "/ui/nested-loops-lab.js": 1,
+        "/ui/hash-join-premium-lab.js": 1,
+        "/renderer/premium-graphics-components.js": 1,
+        "/renderer/premium-execution-scene.js": 1,
+        "/renderer/premium-event-renderer.js": 1,
+        "/renderer/plan-premium-renderer.js": 1,
+        "/renderer/workarea-premium-renderer.js": 1,
+        "/renderer/optimizer-premium-renderer.js": 1,
+        "/renderer/performance-premium-renderer.js": 1,
+        "/renderer/sort-merge-premium-renderer.js": 1,
+        "/ui/premium-lab-runtime.js": 1,
+        "/ui/sort-merge-premium-lab.js": 1,
+        "/ui/premium-pair-controller.js": 1,
+        "/ui/premium-join-comparison.js": 1,
+        "/renderer/legacy-premium-renderer.js": 1,
+        "/ui/premium-legacy-views.js": 1,
+        "/ui/visual-execution-inspector.js": 1,
+        "/ui/premium-integration.js": 1,
+        "/content/premium-lab-catalog.js": 1,
+        "/ui/premium-catalog.js": 1
+      },
+      "genericFlowDots": 0,
+      "chapterCount": 15,
+      "progressInBounds": true,
+      "allPaused": true,
+      "progressRestored": true,
+      "finalPass": true,
+      "reduced": {
+        "matches": true,
+        "controls": {
+          "bufferPlay": true,
+          "nestedPlay": true,
+          "premiumHashPlay": true,
+          "workareaPlay": true,
+          "optimizerPlay": true,
+          "diagnosticsPlay": true,
+          "whatifPlay": true,
+          "aiPlay": true,
+          "hashPlay": true,
+          "autoPlay": true,
+          "enginePlay": true
+        },
+        "sortDisabled": true,
+        "comparisonDisabled": true,
+        "architectureDisabled": true,
+        "runningAnimations": 0,
+        "manual": {
+          "OracleBufferCacheLab": true,
+          "OracleNestedLoopsLab": true,
+          "OraclePremiumHashJoinLab": true,
+          "OraclePremiumSortMergeLab": true,
+          "OracleJoinComparisonLab": true,
+          "OracleWorkareaTempLab": true,
+          "OracleOptimizerCardinalityLab": true,
+          "OraclePlanDiagnosticsLab": true,
+          "OraclePerformanceWhatIfLab": true,
+          "OracleAiInternalsLab": true,
+          "OracleArchitectureExplorer": true,
+          "OracleHashJoinLab": true
+        },
+        "presentationPlayDisabled": true
+      },
+      "frameCadence": {
+        "sampleMs": 1200,
+        "frames": 121,
+        "medianMs": 10,
+        "p95Ms": 11,
+        "over50ms": 0,
+        "logicalIndex": 8
+      }
+    }
+  },
+  "evidence": {
+    "recordings": [
+      {
+        "name": "buffer-cache-1x.mp4",
+        "bytes": 2121211,
+        "durationSeconds": 28.397,
+        "width": 1492,
+        "height": 1080,
+        "fps": "2000/1",
+        "frames": "64",
+        "codec": "h264",
+        "audioStreams": 0,
+        "decodePassed": true,
+        "speed": 1,
+        "pauseExact": true,
+        "allEventsVisited": true,
+        "sha256": "20c52cecc2f3838517805e58038a863bd9031f65ed5ab78bc8b01b0b2801a885"
+      },
+      {
+        "name": "nested-loops-1x.mp4",
+        "bytes": 1720848,
+        "durationSeconds": 38.567,
+        "width": 1492,
+        "height": 1080,
+        "fps": "2000/1",
+        "frames": "998",
+        "codec": "h264",
+        "audioStreams": 0,
+        "decodePassed": true,
+        "speed": 1,
+        "pauseExact": true,
+        "allEventsVisited": true,
+        "sha256": "b3b2a91f366676d12ffef4f7cb662197e4338de80ff47ab88f0f5a48e97b4251"
+      },
+      {
+        "name": "hash-join-1x.mp4",
+        "bytes": 2101219,
+        "durationSeconds": 47.801,
+        "width": 1492,
+        "height": 1080,
+        "fps": "2000/1",
+        "frames": "1243",
+        "codec": "h264",
+        "audioStreams": 0,
+        "decodePassed": true,
+        "speed": 1,
+        "pauseExact": true,
+        "allEventsVisited": true,
+        "sha256": "56a2571659441c8249e3e633cba167c5bc626a4a18235000dcb32a2897b5f095"
+      },
+      {
+        "name": "sort-merge-1x.mp4",
+        "bytes": 1778358,
+        "durationSeconds": 39.162,
+        "width": 1492,
+        "height": 1080,
+        "fps": "2000/1",
+        "frames": "1134",
+        "codec": "h264",
+        "audioStreams": 0,
+        "decodePassed": true,
+        "speed": 1,
+        "pauseExact": true,
+        "allEventsVisited": true,
+        "sha256": "9bc3130d0bfa124828b0bfe27b2b80bb154adaeb19268fa09456df3633b20dcc"
+      },
+      {
+        "name": "join-comparison-1x.mp4",
+        "bytes": 1703012,
+        "durationSeconds": 55.582,
+        "width": 1492,
+        "height": 1080,
+        "fps": "2000/1",
+        "frames": "1621",
+        "codec": "h264",
+        "audioStreams": 0,
+        "decodePassed": true,
+        "speed": 1,
+        "pauseExact": true,
+        "allEventsVisited": true,
+        "sha256": "a818bcbb6b23965a196e303e5e220cee106c8df420eab49930570f1bfb84eb2b"
+      },
+      {
+        "name": "workarea-temp-1x.mp4",
+        "bytes": 950679,
+        "durationSeconds": 22.617,
+        "width": 1492,
+        "height": 1080,
+        "fps": "2000/1",
+        "frames": "616",
+        "codec": "h264",
+        "audioStreams": 0,
+        "decodePassed": true,
+        "speed": 1,
+        "pauseExact": true,
+        "allEventsVisited": true,
+        "sha256": "22f56021819769e1ebf982d43079bf3bf6f662c1ad47a4e9fd2b97146c9b9bc7"
+      },
+      {
+        "name": "optimizer-1x.mp4",
+        "bytes": 797764,
+        "durationSeconds": 18.426,
+        "width": 1492,
+        "height": 1080,
+        "fps": "2000/1",
+        "frames": "509",
+        "codec": "h264",
+        "audioStreams": 0,
+        "decodePassed": true,
+        "speed": 1,
+        "pauseExact": true,
+        "allEventsVisited": true,
+        "sha256": "dc9e6e802be1eb05dea2b3cdc94cca82121e2d462ed914eafc250b4139bcd4b6"
+      },
+      {
+        "name": "plan-diagnostics-1x.mp4",
+        "bytes": 910410,
+        "durationSeconds": 17.865,
+        "width": 1492,
+        "height": 1080,
+        "fps": "2000/1",
+        "frames": "442",
+        "codec": "h264",
+        "audioStreams": 0,
+        "decodePassed": true,
+        "speed": 1,
+        "pauseExact": true,
+        "allEventsVisited": true,
+        "sha256": "a206735246a7e9ad03b8099ef3d740b938e6e00516a1a19e9c9a538dd270a91d"
+      },
+      {
+        "name": "performance-whatif-1x.mp4",
+        "bytes": 4728606,
+        "durationSeconds": 121.385,
+        "width": 1492,
+        "height": 1080,
+        "fps": "2000/1",
+        "frames": "3584",
+        "codec": "h264",
+        "audioStreams": 0,
+        "decodePassed": true,
+        "speed": 1,
+        "pauseExact": true,
+        "allEventsVisited": true,
+        "sha256": "b134b3ccebda7ec97255fe72ef785aaf6c7cae2212b5f3ac1e35520311f93113"
+      },
+      {
+        "name": "ai-vector-1x.mp4",
+        "bytes": 337533,
+        "durationSeconds": 30.0,
+        "width": 1492,
+        "height": 1080,
+        "fps": "2000/1",
+        "frames": "53",
+        "codec": "h264",
+        "audioStreams": 0,
+        "decodePassed": true,
+        "speed": 1,
+        "pauseExact": true,
+        "allEventsVisited": true,
+        "sha256": "aee659bf8ee06af79cdeed93719bdc9b17c650a62c480f46a04bce8a7e524b78"
+      },
+      {
+        "name": "rag-1x.mp4",
+        "bytes": 316030,
+        "durationSeconds": 23.528,
+        "width": 1492,
+        "height": 1080,
+        "fps": "3/1",
+        "frames": "39",
+        "codec": "h264",
+        "audioStreams": 0,
+        "decodePassed": true,
+        "speed": 1,
+        "pauseExact": true,
+        "allEventsVisited": true,
+        "sha256": "89f729780aa9aa96cca1a77d419981e8fa18f8b601709debdb7139a00c667e7d"
+      },
+      {
+        "name": "agentic-denied-1x.mp4",
+        "bytes": 202790,
+        "durationSeconds": 10.706,
+        "width": 1492,
+        "height": 1080,
+        "fps": "41/3",
+        "frames": "18",
+        "codec": "h264",
+        "audioStreams": 0,
+        "decodePassed": true,
+        "speed": 1,
+        "pauseExact": true,
+        "allEventsVisited": true,
+        "sha256": "0ff28ecc6b50aee9bc03d44881622bf27bc94fa73bb751d4e70d4cf239376a6e"
+      },
+      {
+        "name": "architecture-1x.mp4",
+        "bytes": 657805,
+        "durationSeconds": 14.72,
+        "width": 1492,
+        "height": 1080,
+        "fps": "2000/1",
+        "frames": "32",
+        "codec": "h264",
+        "audioStreams": 0,
+        "decodePassed": true,
+        "speed": 1,
+        "pauseExact": true,
+        "allEventsVisited": true,
+        "sha256": "9552147a1faeab3bf8e0c74adf4dd4dd53eecf34d18945cd195c69e15ec6c919"
+      }
+    ],
+    "captures": 32,
+    "geometrySamples": 27,
+    "maxGeometryError": 0,
+    "released": true,
+    "source": {
+      "origin": "http://127.0.0.1:8765",
+      "displaySurface": "browser",
+      "audioTracks": 0,
+      "verifiedOwnTab": true,
+      "handleVerified": true,
+      "method": "Browser video frames and MediaRecorder; no external transmission"
+    },
+    "directory": "/tmp/academy-sprint9-complete/final-evidence",
+    "currentExtraScreenshot": "workarea-received-final.png",
+    "initialRecordingsPrecedeFinalResidentLayerFix": true,
+    "replacementCapture": "blocked by automatic approval review; specific authorization requested; original videos retained",
+    "noTransmission": true
+  },
+  "limitations": [
+    "B-Tree / Unique Scan / Range Scan / ROWID: no accepted native model; documented gap",
+    "No Oracle Database or SQL execution, backend, LLM or external dependency",
+    "Technical QA does not imply user visual approval of newly migrated laboratories",
+    "Updated TEMP/What-If video capture requires specific authorization after automatic approval rejection",
+    "No Safari/Firefox or deployed Pages test"
+  ],
+  "ready": {
+    "hash": "#premium-tour",
+    "states": {
+      "OracleBufferCacheLab": {
+        "index": 0,
+        "speed": 1,
+        "playing": false,
+        "progress": 1
+      },
+      "OracleNestedLoopsLab": {
+        "index": 0,
+        "speed": 1,
+        "playing": false,
+        "progress": 1
+      },
+      "OraclePremiumHashJoinLab": {
+        "index": 0,
+        "speed": 1,
+        "playing": false,
+        "progress": 1
+      },
+      "OraclePremiumSortMergeLab": {
+        "index": 0,
+        "speed": 1,
+        "playing": false,
+        "progress": 1
+      },
+      "OracleJoinComparisonLab": {
+        "index": 0,
+        "speed": 1,
+        "playing": false,
+        "progress": 1
+      },
+      "OracleWorkareaTempLab": {
+        "index": 0,
+        "speed": 1,
+        "playing": false,
+        "progress": 1
+      },
+      "OracleOptimizerCardinalityLab": {
+        "index": 0,
+        "speed": 1,
+        "playing": false,
+        "progress": 1
+      },
+      "OraclePlanDiagnosticsLab": {
+        "index": 0,
+        "speed": 1,
+        "playing": false,
+        "progress": 1
+      },
+      "OraclePerformanceWhatIfLab": {
+        "index": 0,
+        "speed": 1,
+        "playing": false,
+        "progress": 1
+      },
+      "OracleAiInternalsLab": {
+        "index": 0,
+        "speed": 1,
+        "playing": false,
+        "progress": 1
+      },
+      "OracleArchitectureExplorer": {
+        "index": 0,
+        "speed": 1,
+        "playing": false,
+        "progress": 1
+      },
+      "OracleHashJoinLab": {
+        "index": 0,
+        "speed": 1,
+        "playing": false,
+        "progress": 1
+      }
+    },
+    "reduced": false,
+    "videos": 0,
+    "helpers": false,
+    "heapBytes": 17810695,
+    "domNodes": 13467,
+    "renderedCatalog": 15
+  },
+  "git": {
+    "branch": "feature/visual-data-flow",
+    "head": "92572b6",
+    "modifiedTracked": 31,
+    "untrackedEntries": 56,
+    "preservedDirtyWorktree": true,
+    "commitPushPrMergePerformed": false
+  }
+}

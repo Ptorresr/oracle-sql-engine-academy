@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-labelledby="title desc">
   <title id="title">Flujo conceptual Buffer Cache e I/O</title>
-  <desc id="desc">Ilustración isométrica de bloques de datos, una caché de memoria y un motor SQL conectados por circuitos luminosos. Es un apoyo visual; el diagrama técnico interactivo conserva el detalle educativo.</desc>
+  <desc id="desc">Ilustración isométrica de bloques de datos, una caché de memoria y un motor SQL. Las conexiones animadas se dibujan en una capa SVG semántica sincronizada con el timeline.</desc>
   <defs>
     <linearGradient id="background" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#160e0c"/><stop offset="0.55" stop-color="#2b1714"/><stop offset="1" stop-color="#090f19"/></linearGradient>
     <linearGradient id="redwood" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4b8ad"/><stop offset="0.45" stop-color="#c74634"/><stop offset="1" stop-color="#5f2b24"/></linearGradient>
@@ -12,10 +12,6 @@
   <rect width="1280" height="720" fill="url(#background)"/>
   <rect width="1280" height="720" fill="url(#grid)"/>
   <ellipse cx="657" cy="610" rx="510" ry="68" fill="#060a10" opacity=".55"/>
-  <g fill="none" stroke="#58c9d1" stroke-linecap="round" filter="url(#glow)">
-    <path d="M160 514H312V426H512" stroke-width="5"/><path d="M160 560H270V594H618" stroke-width="3"/><path d="M802 342H1014V250H1126" stroke-width="5"/><path d="M796 474H928V560H1110" stroke-width="3"/>
-    <circle cx="312" cy="426" r="8" fill="#d8fbff"/><circle cx="1014" cy="250" r="8" fill="#d8fbff"/><circle cx="928" cy="560" r="8" fill="#d8fbff"/>
-  </g>
   <g transform="translate(134 246)">
     <path d="M0 88L122 18L244 88V232L122 302L0 232Z" fill="#0d1925" stroke="#58c9d1" stroke-width="3"/>
     <path d="M0 88L122 158L244 88" fill="none" stroke="#58c9d1" stroke-width="3"/>
@@ -41,6 +37,5 @@
     <path d="M84 151H152M118 117V185M94 127L142 175M142 127L94 175" stroke="#d8fbff" stroke-width="4" stroke-linecap="round"/>
     <text x="118" y="11" fill="#d8fbff" font-family="system-ui, sans-serif" font-weight="700" font-size="25" text-anchor="middle">SQL ENGINE</text>
   </g>
-  <g fill="#f4b8ad" opacity=".9"><circle cx="321" cy="426" r="5"/><circle cx="512" cy="426" r="5"/><circle cx="802" cy="342" r="5"/><circle cx="1014" cy="250" r="5"/></g>
-  <text x="640" y="674" fill="#f7e8e4" font-family="system-ui, sans-serif" font-size="20" text-anchor="middle">Conceptual data flow · interactive timeline provides the technical explanation</text>
+  <text x="640" y="674" fill="#f7e8e4" font-family="system-ui, sans-serif" font-size="20" text-anchor="middle">Buffer Cache &amp; I/O · el timeline activa las rutas semánticas del escenario</text>
 </svg>

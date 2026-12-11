@@ -1,0 +1,11 @@
+# Chasis de tabla premium · recurso local
+
+- Archivo: `nested-table-premium-v1.png`, 1448 × 1086, PNG con alpha original conservado.
+- Generación: herramienta integrada `image_gen`, 10 de diciembre de 2026, para Sprint 9.2.1.
+- Original generado para este proyecto; sin recursos, código o dependencias de terceros.
+- Uso: carcasa estática reutilizada en Outer Table e Inner Table. Filas, claves, selección, rutas, acoplamientos, paquetes y estados son SVG funcional. La imagen no contiene filas ni información educativa.
+- Se sirve desde el mismo origen con ruta relativa; el original permanece en el directorio de imágenes generadas y la copia final está en este repositorio.
+
+## Prompt
+
+Use case: premium interactive web simulator component, transparent cutout asset, NOT an infographic and NOT a full scene. Create ONE exquisite technological table-source chassis, a compact wide server appliance viewed orthographically from elevated front-right three-quarter angle. Landscape 4:3 framing. Silver brushed titanium, deep cobalt blue anodized metal, cyan glass rim light, precision screws, machined beveled edges, large polished cooling fins on the right side, circuit board detail under smoked glass. The dominant front face is a wide unobstructed DARK NAVY BLACK rectangular recessed GLASS DISPLAY, completely blank inside, suitable for overlaying live rows and labels later in SVG. Front display fills approximately x=12% to 76%, y=25% to 80% of the object; show top and right side depth. No text, no symbols, no letters, no rows, no cubes, no data, no charts, no logo, no pipe. A small blue metallic cylindrical connector socket faces right at mid-height, integrated on the right edge; no conduit attached. Strong but tasteful cool white specular highlights, cyan reflections on metallic edges, realistic occlusion and contact shadow immediately under the object. PBR product rendering quality comparable to a premium 3D database storage tower. Tight framing with small transparent padding, the whole appliance visible; true transparent alpha background, no floor or backdrop. This static housing will be reused for Outer Table and Inner Table, while every data row, key, highlight, connector and animation remains live SVG.

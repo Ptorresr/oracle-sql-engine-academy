@@ -1,6 +1,8 @@
 # Project Context — Oracle SQL & AI Database Engine Academy
 
-**Estado:** Sprints 0–8, Visual Design System 2.0 y Animated 3D Data Flow están integrados en `main`. Sprint 8 se incorporó mediante el PR #10 (**MERGED**) y el squash commit `9926ba4`; el capítulo 15 y sus cinco actividades educativas están disponibles en GitHub Pages.
+**Estado vigente: READY para publicación de Sprint 9.** 54/54 suites correctas; A01/A02 preservados y A03/A04 cerrados con seis paneles Comparison premium, operador activo por evento, optimización acotada y CI de todas las suites. El usuario autoriza commit, push y PR desde `feature/visual-data-flow`; no merge, main directo ni Sprint 10. La [auditoría definitiva](docs/SPRINT9_PUBLICATION_AUDIT.md) distingue validación local y checks remotos, y documenta tareas largas y límites heredados. B-Tree/ROWID, Index Unique/Range Scan, subconsultas, CTEs y ventanas dedicados siguen pendientes.
+
+**Base publicada:** Sprints 0–8, Visual Design System 2.0 y Animated 3D Data Flow están integrados en `main`. Sprint 8 se incorporó mediante el PR #10 (**MERGED**) y el squash commit `9926ba4`; el capítulo 15 y sus cinco actividades educativas están disponibles en GitHub Pages.
 **Runtime objetivo:** GitHub Pages, totalmente estático y sin secretos.
 **Audiencia:** desarrolladores Oracle SQL, DBAs, arquitectos y estudiantes técnicos.
 
@@ -186,3 +188,32 @@ La información adopta navegación documental inspirada en OCI PoC RunBook: índ
 La Skill de proyecto está en `skills/oracle-sql-academy-builder` y se expone para Codex a través de `.agents/skills/oracle-sql-academy-builder`. Skills auxiliares se usan solo tras confirmar que están disponibles. Anatomy se evalúa en `docs/ANATOMY_EVALUATION.md`; aún no es dependencia del producto.
 
 La fuente de verdad de la documentación es este repositorio en `/Users/pedrotor/Documents/CODEX/oracle-sql-engine-academy`. Como usa Markdown estándar, es indexable desde el vault global `/Users/pedrotor/Documents/VAULT` sin copiar ni mover el proyecto.
+
+
+## Sprint 9.1 y Sprint 9.2.1 — Estándar premium
+
+Sprint 9.1 fue aprobado definitivamente como estándar visual. `docs/PREMIUM_VISUAL_CONTRACT.md` rige nuevas visualizaciones y migraciones. Buffer Cache conserva sus materiales, activo generado local, geometría compartida, identidad, timeline e inspector.
+
+Sprint 9.2.1 autoriza únicamente Premium Nested Loops, disponible en `#nested-loops-join` dentro del capítulo Comparar operadores. Reutiliza escenarios de `content/execution-comparison-scenarios.js`, el algoritmo `nested` de `OracleJoinComparisonEngine`, `OraclePremiumGraphics` y `OracleAnimatedDataFlow.createMotionController`. Un único timeline del laboratorio alimenta Developer, SQL, plan conceptual, Internals, Results e inspector. El evento INDEX_LOOKUP agrupa búsqueda y coincidencias; la escena no inventa candidatos ni eventos individuales de comparación. Hash Join, Sort Merge y el laboratorio Comparison anterior conservan código y motores. La implementación premium queda pendiente de revisión visual, sin acciones Git autorizadas.
+
+## Sprint 9.2.2 — Premium Hash Join
+
+La autorización posterior incorpora `#hash-join-premium` dentro de HASH JOIN Engine. `renderer/hash-join-premium-renderer.js` y `ui/hash-join-premium-lab.js` utilizan los tres escenarios y eventos de OracleHashJoinEngine, sin cambiar el motor ni el laboratorio clásico. OraclePremiumGraphics conserva sus bytes aprobados; el nuevo laboratorio reutiliza sus materiales, tubos, conectores, símbolos y fondo, además del chasis image_gen local de Nested Loops.
+
+Los buckets son las claves no nulas del Map educativo. La escena no inventa función hash, colisiones ni candidatos fallidos. HASH_PROBE transporta únicamente su fila Probe; las comparaciones referencian IDs `matches` que permanecen en memoria. HASH_BUILD y EMIT_ROW confirman el snapshot al llegar; las fases de presentación subdividen el evento actual y no generan otro timeline. SPILL_TEMP conserva únicamente su marca y explicación, sin I/O animado. Se mantienen colores cian, ámbar, esmeralda, coral y gris, navegación manual, reproducción y reduced motion. El resultado queda para revisión visual; Sort Merge no se migra y las acciones Git siguen sin autorizarse.
+
+
+## Sprint 9 — Consolidación integral local
+
+La autorización posterior abarca todos los incrementos compatibles. Sort Merge, JOIN Comparison, Workarea/TEMP, Optimizer, Diagnostics y What-If utilizan escenas premium funcionales. Se mantienen motores, escenarios, tipos de evento y resultados. Los 40 archivos existentes de `simulation/` y `content/` comparados con el checkpoint inicial mantienen sus hashes. El catálogo premium es contenido nuevo, sin modificar datasets educativos.
+
+La biblioteca gráfica se amplía mediante `premium-graphics-components.js` y `premium-execution-scene.js`; se conservan los bytes de la escena base aprobada de Buffer y del renderer Nested Loops. El inspector reutiliza identidad/evento; Presentation delega en el controlador original. Los cinco flujos AI y relaciones de arquitectura conservan políticas y alcance simulado; los snapshots narrativos originales no se convierten en transferencias físicas. No se incorporaron dependencias ni nuevos bitmaps: se reutilizan los recursos image_gen aprobados.
+
+Validación del checkpoint anterior: 48 suites; tras la unificación fueron 50. La corrección de ciclo de vida añadió tres regresiones (53/53). El cierre definitivo añade conservación de escenas Comparison (54/54), resuelve A03/A04 y repite geometría, controles, resultados, A/B, 12 fuentes Presentation, 30 rutas, tres anchos, ambos temas y reduced motion. `docs/SPRINT9_PUBLICATION_AUDIT.md` registra READY para publicar la rama/PR; no autoriza merge. Los checkpoints históricos no sustituyen los resultados actuales.
+
+
+## Transformación visual transversal — continuación Sprint 9
+
+Los 15 capítulos comparten ahora materiales y componentes premium también en explicaciones y tarjetas. La guía JOIN tiene seis demostraciones manuales basadas en `dataset(type)`, procedencia de filas, NULL y resultados completos. La anatomía, tres casos y tres métodos DBA usan gráficos SVG reutilizables; los conjuntos son secundarios. Arquitectura/Challenges conservan grafo, evaluación, Builder, selección, posiciones y foco, con rutas que evitan componentes.
+
+La biblioteca base y los tres laboratorios aprobados permanecen preservados. Se agregan compositores conceptuales y una capa de superficies con exclusiones explícitas; sin motores, dependencias, backend o eventos nuevos. Los temas sin modelo no se presentan como implementados. 50 archivos de prueba correctos y comparativas reales por capítulo; ver `docs/SPRINT9_VISUAL_UNIFICATION.md`. Rama `feature/visual-data-flow`, sin commit/push/PR/merge.

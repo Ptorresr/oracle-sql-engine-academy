@@ -25,3 +25,6 @@ assert.ok(context.globalThis.OracleArchitectureFlowRenderer.render(flow, 1).incl
 assert.ok(context.globalThis.OracleArchitectureFlowRenderer.inspector(event).includes("métricas ilustrativas"));
 assert.ok(context.globalThis.OracleArchitectureInspectorRenderer.component({ label: "DB", zone: "PRIVATE_DATA" }, { responsibility: "Stores", security: "IAM", deployable: true, capabilities: [], related: [], limitations: "Local" }, "#ai-vector-search").includes("#ai-vector-search"));
 console.log("architecture-renderer: ok");
+const nextCanvas=context.globalThis.OracleArchitectureCanvasRenderer.render(architecture);
+const ids=markup=>Array.from(markup.matchAll(/\bid="([^"]+)"/g),m=>m[1]);
+assert.ok(ids(canvas).every(id=>!ids(nextCanvas).includes(id)), 'Architecture/Challenge SVG instances have isolated title/description/marker IDs');

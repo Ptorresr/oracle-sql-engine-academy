@@ -9,3 +9,14 @@ jobs:
         run: test -s index.html
       - name: Check for merge markers
         run: '! grep -nE "^(<<<<<<<|=======|>>>>>>>)" index.html'
+  node-tests:
+    name: Node regression suites
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Show runner Node version
+        run: node --version
+      - name: Check JavaScript syntax
+        run: git ls-files -z '*.js' | xargs -0 -n 1 node --check
+      - name: Run all Node suites
+        run: node --test tests/*.test.js

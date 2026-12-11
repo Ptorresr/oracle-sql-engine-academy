@@ -29,7 +29,21 @@
   let index = 0;
   let selection = { kind: "event", id: 0 };
   let sqlVisible = false;
-  let timer = null;
+let progress = 1, playback = null, visual = null, premiumStage = null, delivered = true;
+  const project = p => globalThis.OraclePremiumOptimizerRenderer?.project(scenario, timeline, index, p);
+  const controller = () => playback ||= globalThis.OraclePremiumTimelinePlayback.create({context:'optimizer-cardinality',
+    getIndex:()=>index, getEvents:()=>timeline.events, getProgress:()=>progress,
+    getSpeed:()=>Number(byId("optimizerSpeed").value)||1, durationMs:()=>4200,
+    onIndex:(i,p)=>move(i,p), onPlaying:playing=>{byId("optimizerPause").disabled=!playing;byId("optimizerPlay").setAttribute("aria-pressed",String(playing));byId("optimizerPlay").textContent=!playing&&progress<1?"▶ Resume":"▶ Play";},
+    onProgress:p=>{progress=p;globalThis.OraclePresentationMode?.refresh("optimizer-cardinality");const v=visual?.setProgress(p);if(v){byId("optimizerEventExplain").textContent=v.phase;if(delivered!==v.arrived){delivered=v.arrived;render();}}}
+  });
+  function upgrade(){
+    if(premiumStage||!globalThis.OraclePremiumOptimizerRenderer)return;
+    root.classList.add("premium-lab");
+    const figure=document.createElement("figure");figure.className="premium-architecture";figure.innerHTML='<div class="premium-stage" tabindex="0" role="region" aria-label="Optimizer y cardinalidad; desplazar con flechas en móvil"></div><figcaption>Dependencias de cálculo y flujo lógico de filas. Estimación, muestra declarada y observación conservan su alcance.</figcaption>';
+    root.querySelector('.optimizer-controls').after(figure);premiumStage=figure.firstElementChild;
+    visual=globalThis.OraclePremiumExecutionScene.mount(premiumStage,project,{progress,onSelect:entity=>{const kind=entity.type==='data-block'?'block':entity.type==='data-row'?'row':entity.type==='component'?'operator':'visual';select(kind,entity.id);}});render();
+  }
 
   const components = Object.freeze({
     "Statistics & Predicate Inputs": "Representa filas, selectividad, calidad de estadísticas, índice y distribución declarados como entradas del modelo.",
@@ -60,8 +74,7 @@
   }
 
   function stop() {
-    if (timer) window.clearInterval(timer);
-    timer = null;
+    playback?.pause();
     byId("optimizerPause").disabled = true;
     byId("optimizerPlay").setAttribute("aria-pressed", "false");
   }
@@ -128,8 +141,9 @@
   }
 
   function render() {
-    const state = engine.stateAt(timeline, index);
-    const event = state.current;
+    const view=project(progress);
+    const state={...(view?.state||engine.stateAt(timeline,index)),current:timeline.events[index]};
+    const event=state.current;
     const parameters = timeline.parameters;
     const observation = parameters.observationRows === null ? "Observación ausente" : `${parameters.observationRows} fila(s) declarada(s)`;
     byId("optimizerPurpose").textContent = `¿Qué es? ${scenario.definition} ¿Cómo funciona? ${scenario.mechanism} ¿Para qué sirve? ${scenario.purpose} Developer: ${scenario.developerFocus} DBA: ${scenario.dbaFocus}`;
@@ -138,9 +152,10 @@
     byId("optimizerSummary").dataset.statistics = parameters.statisticsStatus;
     byId("optimizerDeveloperView").innerHTML = renderer.renderDeveloper(scenario, state, selection);
     byId("optimizerPlanView").innerHTML = renderer.renderPlan(state, selection);
-    byId("optimizerInternalsView").innerHTML = renderer.renderInternals(scenario, state, selection);
-    byId("optimizerResultsView").innerHTML = renderer.renderResults(scenario, state, selection);
-    globalThis.OracleAnimatedDataFlow?.mount(byId("optimizerInternalsView").querySelector(".optimizer-illustration"), { kind: "optimizer-cardinality", events: timeline.events, index, label: "Optimizer & Cardinality · flujo conceptual", onSelect: (next) => { stop(); move(next); } });
+    byId("optimizerInternalsView").innerHTML = view ? `<p>Entradas declaradas: ${parameters.baseRows} filas × ${parameters.declaredSelectivity}. Estimación derivada: ${parameters.estimatedRows}. Observación: ${observation}. Las dependencias de cálculo superiores no transportan filas. Los paquetes inferiores son exclusivamente la muestra declarada por los eventos.</p>` : renderer.renderInternals(scenario,state,selection);
+    byId("optimizerResultsView").innerHTML=renderer.renderResults(scenario,view?.state||state,selection);
+    // OracleAnimatedDataFlow supplies the shared native path sampler and rAF.
+    visual?.setProgress(progress);
     byId("optimizerEventLabel").textContent = `${event.step}/${timeline.events.length} · ${event.type} · ${event.label}`;
     byId("optimizerEventExplain").textContent = event.explanation.what;
     byId("optimizerMetrics").textContent = `Filas base*: ${state.metrics.baseRows} · selectividad*: ${Math.round(state.metrics.declaredSelectivity * 100)}% · estimación*: ${state.metrics.estimatedRows} · observación declarada: ${state.metrics.declaredObservationRows ?? "ausente"} · alternativa JOIN*: ${state.metrics.joinAlternative}`;
@@ -153,7 +168,8 @@
     globalThis.OraclePresentationMode?.refresh("optimizer-cardinality");
   }
 
-  function move(nextIndex) {
+  function move(nextIndex,nextProgress=1) {
+    progress=nextProgress;delivered=progress>=.82;
     index = Math.max(0, Math.min(nextIndex, timeline.events.length - 1));
     selection = { kind: "event", id: index };
     render();
@@ -172,29 +188,14 @@
   function rebuild() {
     stop();
     buildTimeline();
-    index = 0;
+    index=0;progress=1;
     selection = { kind: "event", id: 0 };
     sqlVisible = false;
     render();
   }
 
-  function start() {
-    if (prefersReducedMotion() || timer) return;
-    if (index === timeline.events.length - 1) index = 0;
-    const speed = Number(byId("optimizerSpeed").value);
-    byId("optimizerPause").disabled = false;
-    byId("optimizerPlay").setAttribute("aria-pressed", "true");
-    timer = window.setInterval(() => {
-      if (index === timeline.events.length - 1) stop();
-      else move(index + 1);
-    }, Math.round(1200 / speed));
-  }
-
-  function setSpeed(value) {
-    byId("optimizerSpeed").value = String(value);
-    if (timer) { stop(); start(); }
-    render();
-  }
+  function start(){if(!prefersReducedMotion())controller().play();}
+  function setSpeed(value){byId("optimizerSpeed").value=String([1,2,4].includes(Number(value))?Number(value):1);playback?.setSpeed();render();}
 
   byId("optimizerScenario").innerHTML = scenarios.map((candidate) => `<option value="${candidate.id}">${candidate.label}</option>`).join("");
   byId("optimizerScenario").addEventListener("change", (event) => { scenario = scenarios.find((candidate) => candidate.id === event.target.value) || scenarios[0]; applyScenarioDefaults(); rebuild(); });
@@ -232,16 +233,19 @@
     byId("optimizerPlay").disabled = true;
     byId("optimizerPlay").title = "Reproducción automática desactivada por preferencia de movimiento reducido";
   }
-  window.matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", () => { if (prefersReducedMotion()) stop(); render(); });
+  window.matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", () => { if (prefersReducedMotion()){stop();} render(); });
   applyScenarioDefaults();
   buildTimeline();
   render();
   byId("optimizerScenario").dataset.performanceFocus = "true";
   const getState = () => {
     const state = engine.stateAt(timeline, index);
-    return Object.freeze({ events: timeline.events, index, event: state.current, speed: Number(byId("optimizerSpeed").value) || 1, playing: Boolean(timer), supportsPlayback: !prefersReducedMotion(), component: state.current?.target || "Cardinality estimator", subtitle: scenario.label });
+    return Object.freeze({ scenario, events: timeline.events, index, event: state.current, speed: Number(byId("optimizerSpeed").value) || 1, progress,view:project(progress),state:project(progress)?.state||state,playing:Boolean(playback?.playing), supportsPlayback: !prefersReducedMotion(), component: state.current?.target || "Cardinality estimator", subtitle: scenario.label });
   };
   const actions = Object.freeze({ play: start, pause: stop, previous: () => { stop(); move(index - 1); }, next: () => { stop(); move(index + 1); }, reset: () => { stop(); move(0); }, setSpeed, select: (next) => { stop(); move(next); } });
-  globalThis.OracleOptimizerCardinalityLab = Object.freeze({ getTimeline: () => timeline, getState, move, rebuild, ...actions });
-  globalThis.OraclePresentationMode?.register({ id: "optimizer-cardinality", root, kind: "optimizer-cardinality", title: "Optimizer & Cardinality", image: "assets/illustrations/optimizer-cardinality-tech.svg", getState, actions });
+  globalThis.OracleOptimizerCardinalityLab = Object.freeze({ getTimeline:()=>timeline,getState,move,rebuild,upgrade,
+    setVisualProgress:p=>{stop();progress=Math.max(0,Math.min(1,Number(p)||0));delivered=progress>=.82;render();},
+    setScenario:id=>{scenario=scenarios.find(s=>s.id===id)||scenarios[0];byId("optimizerScenario").value=scenario.id;applyScenarioDefaults();rebuild();},
+    setParameters:values=>{for(const [key,id] of Object.entries({baseRows:'optimizerBaseRows',selectivity:'optimizerSelectivity',statisticsStatus:'optimizerStatistics',indexAvailable:'optimizerIndex',distribution:'optimizerDistribution'}))if(key in values)byId(id).value=String(values[key]);rebuild();},...actions });
+  globalThis.OraclePresentationMode?.register({ id: "optimizer-cardinality", root, kind: "optimizer-cardinality", title: "Optimizer & Cardinality", image: "assets/illustrations/optimizer-cardinality-tech.svg",getState,actions,createPremiumScene:target=>globalThis.OraclePremiumExecutionScene.mount(target,project,{progress,follow:false}) });
 })();

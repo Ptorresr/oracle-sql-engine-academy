@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  const runtimeAssetVersion = "12";
+  const runtimeAssetVersion = "17";
 
   if (!document.querySelector('link[data-tech-illustrations]')) {
     const techStylesheet = document.createElement("link");
@@ -88,8 +88,10 @@
 
   setupThemeToggle();
 
+  const runtimeScriptPromises = new Map();
   function loadScript(source) {
-    return new Promise((resolve, reject) => {
+    if (runtimeScriptPromises.has(source)) return runtimeScriptPromises.get(source);
+    const request = new Promise((resolve, reject) => {
       const script = document.createElement("script");
       script.src = `${source}${source.includes("?") ? "&" : "?"}v=${runtimeAssetVersion}`;
       script.async = false;
@@ -97,6 +99,8 @@
       script.onerror = reject;
       document.head.append(script);
     });
+    runtimeScriptPromises.set(source, request);
+    return request;
   }
 
   function startPortal(runbook) {
@@ -113,6 +117,7 @@
   let performanceReady = false;
   let chapterObserver = null;
   let stickyHeaderObserver = null;
+  let navigationRevision = 0;
   const performanceRouteTargets = Object.freeze({
     "buffer-cache-io": Object.freeze({ targetId: "buffer-cache-preview", requiresPerformance: true }),
     "pga-workareas-temp": Object.freeze({ targetId: "workarea-temp-preview", requiresPerformance: true }),
@@ -124,6 +129,11 @@
   function resolveRoute(routeId) {
     const chapter = runbook.getChapter(routeId);
     if (chapter) return Object.freeze({ id: routeId, chapterId: chapter.id, targetId: chapter.id, internal: false, requiresPerformance: false });
+    if (routeId === "nested-loops-join") return Object.freeze({ id: routeId, chapterId: "comparison", targetId: "nested-loops-join", internal: true, requiresPerformance: false });
+    if (routeId === "hash-join-premium") return Object.freeze({ id: routeId, chapterId: "hashjoin", targetId: "hash-join-premium", internal: true, requiresPerformance: false });
+    if (routeId === "sort-merge-join") return Object.freeze({ id: routeId, chapterId: "comparison", targetId: routeId, internal: true, requiresPerformance: false });
+    if(['ai-vector-search','hybrid-vector-search','select-ai-flow','rag-architecture','agentic-workflows'].includes(routeId))return Object.freeze({id:routeId,chapterId:'ai-internals',targetId:'ai-internals',internal:true,requiresPerformance:false});
+    if(['architecture-retail','architecture-finance','architecture-operations'].includes(routeId))return Object.freeze({id:routeId,chapterId:'architecture-explorer',targetId:'architecture-explorer',internal:true,requiresPerformance:false});
     const target = performanceRouteTargets[routeId];
     if (!target) return null;
     return Object.freeze({ id: routeId, chapterId: "database-performance", targetId: target.targetId, internal: true, requiresPerformance: target.requiresPerformance });
@@ -142,10 +152,11 @@
     if (overlap > 0) window.scrollBy({ top: -overlap, behavior: "auto" });
   }
 
-  function settleTargetPosition(target) {
+  function settleTargetPosition(target, revision) {
     window.requestAnimationFrame(() => {
+      if (revision !== navigationRevision) return;
       syncStickyHeaderOffset();
-      window.requestAnimationFrame(() => keepTargetBelowStickyHeader(target));
+      window.requestAnimationFrame(() => { if (revision === navigationRevision) keepTargetBelowStickyHeader(target); });
     });
   }
 
@@ -260,6 +271,8 @@
   }
 
   function scrollTo(targetId, historyMode = "push", restoreFocus = false) {
+    const revision = ++navigationRevision;
+    const previousHash = window.location.hash;
     const route = resolveRoute(targetId);
     if (route?.requiresPerformance && !performanceReady) {
       pendingRouteId = route.id;
@@ -276,9 +289,12 @@
     const chapter = route ? runbook.getChapter(route.chapterId) : runbook.getChapter(targetId);
     const routeHash = route ? `#${route.id}` : null;
     if (chapter && historyMode === "push" && routeHash && window.location.hash !== routeHash) window.history.pushState({ chapterId: chapter.id, routeId: route.id }, "", routeHash);
+    if(!chapter&&historyMode==='push'&&location.hash!==`#${targetId}`)history.pushState({routeId:targetId},'',`#${targetId}`);
+    if (previousHash !== window.location.hash) window.dispatchEvent(new CustomEvent('academy:route-change', { detail: { portal: true } }));
+    if(['dashboard','premium-tour'].includes(targetId))document.title='Oracle SQL Engine Academy · Catálogo Premium';
     syncStickyHeaderOffset();
     target.scrollIntoView({ block: "start", behavior: reduceMotion || historyMode === "none" ? "auto" : "smooth" });
-    settleTargetPosition(target);
+    settleTargetPosition(target, revision);
     if (chapter) {
       markVisited(chapter.id);
       setActiveChapter(runbook.getIndex(chapter.id));
@@ -286,7 +302,7 @@
     if (restoreFocus) {
       const focusTarget = target.querySelector("[data-performance-focus], button, select, [tabindex='0']") || target;
       if (focusTarget === target && !target.hasAttribute("tabindex")) target.tabIndex = -1;
-      window.requestAnimationFrame(() => focusTarget.focus({ preventScroll: true }));
+      window.requestAnimationFrame(() => { if (revision === navigationRevision) focusTarget.focus({ preventScroll: true }); });
     }
   }
 
@@ -310,7 +326,7 @@
     previous.textContent = previousChapter ? `← ${previousChapter.label}` : "← Volver al catálogo";
     next.href = nextChapter ? `#${nextChapter.id}` : `#${chapters.at(-1).id}`;
     next.textContent = nextChapter ? `${nextChapter.label} →` : "Finalizar recorrido ✓";
-    document.title = `${chapter.title} · Oracle SQL Academy`;
+    document.title = `${window.location.hash === "#sort-merge-join" ? "Premium Sort Merge Join" : window.location.hash === "#hash-join-premium" && chapter.id === "hashjoin" ? "Premium Hash Join" : window.location.hash === "#nested-loops-join" && chapter.id === "comparison" ? "Premium Nested Loops Join" : chapter.title} · Oracle SQL Academy`;
   }
 
   function bindChapterNavigation() {
@@ -335,9 +351,13 @@
       const visible = entries.filter((entry) => entry.isIntersecting).sort((left, right) => right.intersectionRatio - left.intersectionRatio)[0];
       if (!visible) return;
       const routeId = window.location.hash.replace(/^#/, "");
+      if (resolveRoute(routeId)&&visible.target.id!==resolveRoute(routeId).chapterId)return;
       if (architectureRoutes?.has(routeId) && visible.target.id !== "architecture-explorer") return;
       const resolvedRoute = resolveRoute(routeId);
       if (resolvedRoute?.chapterId === "database-performance" && visible.target.id !== "database-performance") return;
+      if (resolvedRoute?.id === "nested-loops-join" && visible.target.id !== "comparison") return;
+      if (resolvedRoute?.id === "hash-join-premium" && visible.target.id !== "hashjoin") return;
+      if (resolvedRoute?.id === "sort-merge-join" && visible.target.id !== "comparison") return;
       const index = chapters.findIndex((chapter) => chapter.id === visible.target.id);
       if (index >= 0) {
         markVisited(visible.target.id);
@@ -350,14 +370,28 @@
     });
     const routeFromHash = () => {
       const routeId = window.location.hash.replace(/^#/, "");
-      if (resolveRoute(routeId)) scrollTo(routeId, "none", Boolean(resolveRoute(routeId)?.internal));
+      if (resolveRoute(routeId)||byId(routeId)) scrollTo(routeId,"none",Boolean(resolveRoute(routeId)?.internal));
     };
+    window.addEventListener("academy:premium-catalog-ready",()=>{if(location.hash==="#premium-tour")scrollTo("premium-tour","none");});
     window.addEventListener("hashchange", routeFromHash);
     window.addEventListener("popstate", routeFromHash);
+    window.addEventListener('academy:route-change', event => { if (!event.detail?.portal) routeFromHash(); });
     window.addEventListener("academy:intelligence-ready", () => {
       const section = byId("intelligence");
       if (section) chapterObserver.observe(section);
       if (pendingChapterId === "intelligence" || window.location.hash === "#intelligence") scrollTo("intelligence", "none");
+    });
+    window.addEventListener("academy:nested-loops-ready", () => {
+      if (window.location.hash === "#nested-loops-join") scrollTo("nested-loops-join", "none", true);
+    });
+    window.addEventListener("academy:premium-hash-ready", () => {
+      if (window.location.hash === "#hash-join-premium") scrollTo("hash-join-premium", "none", true);
+    });
+    window.addEventListener("academy:premium-sort-ready", () => {
+      if (window.location.hash === "#sort-merge-join") scrollTo("sort-merge-join", "none", true);
+    });
+    window.addEventListener("academy:premium-comparison-ready", () => {
+      if (window.location.hash === "#comparison") scrollTo("comparison", "none", true);
     });
     window.addEventListener("academy:performance-ready", () => {
       performanceReady = true;
@@ -375,6 +409,7 @@
       if (!activateInternals && !activateLearning) return;
       const chapterId = activateInternals ? "ai-internals" : (routeId === "intelligence" || pendingChapterId === "intelligence" ? "intelligence" : "ai");
       window.setTimeout(() => {
+        if (window.location.hash.replace(/^#/, '') !== routeId) return;
         const section = document.getElementById(chapterId);
         if (section) {
           chapterObserver.observe(section);
@@ -393,6 +428,7 @@
       const routeId = window.location.hash.replace(/^#/, "");
       if (routeId !== "architecture-explorer" && !architectureRoutes.has(routeId) && pendingChapterId !== "architecture-explorer") return;
       window.setTimeout(() => {
+        if (window.location.hash.replace(/^#/, '') !== routeId) return;
         const section = byId("architecture-explorer");
         if (!section) return;
         chapterObserver.observe(section);
@@ -407,7 +443,7 @@
       const section = byId("architecture-challenges");
       if (!section) return;
       chapterObserver.observe(section);
-      if (window.location.hash === "#architecture-challenges" || pendingChapterId === "architecture-challenges") window.setTimeout(() => scrollTo("architecture-challenges", "none"), 250);
+      if (window.location.hash === "#architecture-challenges" || pendingChapterId === "architecture-challenges") window.setTimeout(() => { if (location.hash === '#architecture-challenges') scrollTo("architecture-challenges", "none"); }, 250);
     });
   }
 
@@ -533,7 +569,7 @@
     });
   }
 
-  loadSqlIntelligenceLab();
+  loadSqlIntelligenceLab().then(() => window.OraclePlanDiagnosticsLab?.upgrade());
   function loadBufferCacheLab() {
     if (window.OracleBufferCacheLab) return Promise.resolve();
     if (!byId("bufferCacheLab")) return Promise.reject(new Error("No se encontró el montaje de Buffer Cache & I/O."));
@@ -541,6 +577,7 @@
     const files = [
       "simulation/buffer-cache-engine.js",
       "renderer/buffer-cache-renderer.js",
+      "renderer/buffer-cache-scene.js",
       "ui/buffer-cache-lab.js"
     ];
     return loadPerformanceFoundation().then(() => files.reduce((chain, source) => chain.then(() => loadScript(source)), Promise.resolve())).catch(() => {
@@ -552,6 +589,7 @@
     if (window.OracleWorkareaTempLab) return Promise.resolve();
     ensureStylesheet("assets/workarea-temp-lab.css", "workarea-temp-lab");
     const files = [
+      "ui/premium-timeline-playback.js",
       "simulation/workarea-temp-engine.js",
       "renderer/workarea-temp-renderer.js",
       "ui/workarea-temp-lab.js"
@@ -607,6 +645,44 @@
     return performanceLabsPromise;
   }
   loadPerformanceLabs().catch(() => {});
+  // A dedicated presentation of the existing nested algorithm; other JOIN labs stay intact.
+  function loadPremiumNestedLoops() {
+    ensureStylesheet("assets/nested-loops-lab.css", "nested-loops-lab");
+    return loadPerformanceLabs().then(() => [
+      "renderer/nested-loops-renderer.js", "ui/nested-loops-lab.js"
+    ].reduce((chain, source) => chain.then(() => loadScript(source)), Promise.resolve())).catch(() => {
+      byId("portalFeedback").textContent = "No se pudo cargar Premium Nested Loops localmente.";
+    });
+  }
+  loadPremiumNestedLoops();
+  function loadPremiumHashJoin() {
+    ensureStylesheet("assets/hash-join-premium.css", "hash-join-premium");
+    return loadPerformanceLabs().then(() => [
+      "renderer/hash-join-premium-renderer.js", "ui/hash-join-premium-lab.js"
+    ].reduce((chain, source) => chain.then(() => loadScript(source)), Promise.resolve())).catch(() => {
+      byId("portalFeedback").textContent = "No se pudo cargar Premium Hash Join localmente.";
+    });
+  }
+  loadPremiumHashJoin();
+  function loadPremiumSprint9() {
+    ensureStylesheet("assets/premium-execution.css", "premium-execution");
+    ensureStylesheet("assets/premium-visual-unification.css", "premium-visual-unification");
+    return Promise.all([loadPerformanceLabs(), loadPremiumNestedLoops(), loadPremiumHashJoin()]).then(() => [
+      "renderer/premium-graphics-components.js", "renderer/premium-execution-scene.js",
+      "renderer/premium-event-renderer.js", "renderer/plan-premium-renderer.js", "renderer/workarea-premium-renderer.js", "renderer/optimizer-premium-renderer.js", "renderer/performance-premium-renderer.js",
+      "renderer/sort-merge-premium-renderer.js", "ui/premium-lab-runtime.js", "ui/sort-merge-premium-lab.js",
+      "renderer/nested-loops-renderer.js", "renderer/hash-join-premium-renderer.js",
+      "ui/premium-pair-controller.js", "ui/premium-join-comparison.js",
+      "renderer/legacy-premium-renderer.js", "ui/premium-legacy-views.js",
+      "ui/visual-execution-inspector.js", "ui/premium-integration.js",
+      "content/premium-lab-catalog.js", "ui/premium-catalog.js",
+      "renderer/premium-concept-graphics.js", "renderer/premium-architecture-graphics.js", "ui/premium-visual-focus.js",
+      "ui/premium-concept-guide.js", "ui/premium-visual-unification.js"
+    ].reduce((chain, source) => chain.then(() => loadScript(source)), Promise.resolve())).catch(() => {
+      byId("portalFeedback").textContent = "No se pudieron cargar los laboratorios premium de Sprint 9.";
+    });
+  }
+  loadPremiumSprint9().then(() => {window.OracleWorkareaTempLab?.upgrade();window.OracleOptimizerCardinalityLab?.upgrade();window.OraclePlanDiagnosticsLab?.upgrade();window.OraclePerformanceWhatIfLab?.upgrade();window.OracleAiInternalsLab?.upgrade();window.OracleHashJoinLab?.upgrade();window.OracleArchitectureExplorer?.upgrade();window.OraclePremiumIntegration?.connect();});
   function loadOracleAiInternalsLab() {
     const stylesheet = document.createElement("link");
     stylesheet.rel = "stylesheet";
@@ -641,6 +717,7 @@
     });
   }
   loadOracleAiInternalsLab();
+  window.addEventListener('academy:oracle-ai-ready',()=>{window.OracleAiInternalsLab?.upgrade();window.OraclePremiumIntegration?.connect();});
   function loadArchitectureExplorer() {
     const stylesheet = document.createElement("link");
     stylesheet.rel = "stylesheet";
@@ -669,6 +746,7 @@
     });
   }
   loadArchitectureExplorer();
+  window.addEventListener('academy:architecture-ready',()=>{window.OracleArchitectureExplorer?.upgrade();window.OraclePremiumIntegration?.connect();});
   globalThis.OracleRunbookNavigation = Object.freeze({ chapters, navigate: (chapterId) => scrollTo(chapterId), getActiveChapter: () => chapters[activeChapter]?.id, getProgress: () => JSON.parse(JSON.stringify(progress)), recordActivity });
   }
 

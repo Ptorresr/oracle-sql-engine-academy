@@ -1,5 +1,19 @@
 # Arquitectura técnica
 
+**Auditoría vigente: READY para publicar la rama.** 54 suites correctas. A01/A02 preservados; A03/A04 cerrados con superficies Comparison, resaltado por evento y CI Node. Las escenas de Comparison se conservan por timeline/evento; los paneles y textos solo cambian con su estado. Sin nuevo reloj ni modelos. Ver [auditoría definitiva](SPRINT9_PUBLICATION_AUDIT.md). B-Tree/ROWID, Unique/Range Scan, subconsultas, CTEs y ventanas dedicados siguen pendientes.
+
+## Sprint 9 — Capa premium vigente
+
+Implementación incremental sobre el runtime estático. `renderer/buffer-cache-scene.js` conserva sus bytes aprobados y expone los materiales base. `renderer/premium-graphics-components.js` amplía sus primitivas sin reemplazar funciones. `renderer/premium-execution-scene.js` monta módulos, puertos, tubos multicapa y objetos con IDs estables. Cada ruta declara ID, origen/destino, `d`, dirección, eventos y tipo; vidrio, acoplamientos y `getPointAtLength` usan esa geometría.
+
+Los proyectores de Sort Merge, Workarea, Optimizer, Diagnostics, Performance y eventos genéricos separan interpretación educativa de dibujo. No cambian `simulation/` ni escenarios existentes. Los controladores `premium-timeline-playback` y `premium-pair-controller` presentan el evento con progreso normalizado mediante rAF: no calculan resultados. Cada laboratorio conserva su timeline; los comparadores conservan sus tracks originales. Velocidad modifica duración, Pause congela progreso, selección/Previous/Next reconstruyen estado.
+
+`ui/premium-integration.js` aplica los renderers a laboratorios existentes después de su inicialización. `ui/premium-legacy-views.js` conserva los snapshots narrativos originales de JOIN y Motor Interno, sin convertirlos en eventos físicos. AI y arquitectura mantienen sus motores, políticas y grafo; solo se transportan IDs en eventos que lo respaldan. El parser/analyzer y las métricas importadas de Diagnostics siguen siendo evidencia diagnóstica, no una traza de ejecución.
+
+`ui/visual-execution-inspector.js` conecta selección SVG a la explicación del mismo Event Inspector. Su selección de interfaz no altera el evento ni el timeline. Presentation Mode usa fábricas de las escenas reales y delega en el controlador de origen, sin otro reloj; gestiona foco, Tab, Escape, snapshots y progreso. El catálogo premium es `content/premium-lab-catalog.js` + `ui/premium-catalog.js`. El portal carga cada script una vez, resuelve hashes/subrutas y conserva los 15 capítulos y progreso local.
+
+En móvil las escenas permiten panorama interno accesible; no desbordan el documento. Reduced motion deshabilita reproducción automática y conserva pasos manuales. Los recursos siguen siendo locales y relativos para GitHub Pages. Los helpers de captura/QA en `tests/` son manuales, no se cargan por la aplicación. Ver [contrato visual](PREMIUM_VISUAL_CONTRACT.md), [brechas de índices](SPRINT9_INDEX_ACCESS_COVERAGE.md) y [validación final](SPRINT9_FINAL_VALIDATION.md). Las secciones históricas inferiores describen las entregas originales.
+
 ## Runtime
 GitHub Pages (HTML/CSS/JS estáticos). Simulaciones deterministas del navegador, sin claves API ni acceso directo a Oracle Database.
 
@@ -321,3 +335,20 @@ El capítulo `database-performance` conserva la fuente declarativa de RunBook, l
 Cada laboratorio publica una actividad educativa de interfaz sin cambiar el contrato de eventos: `buffer-step-inspected`, `workarea-case-compared`, `cardinality-rule-reviewed`, `plan-diagnostic-inspected` y `performance-comparison-reviewed`. Diagnostics activa la pestaña de plan de AI SQL Intelligence y usa su parser, analyzer y timeline existentes. Buffer Cache añade una vista Results compuesta únicamente desde el estado ya expuesto por su motor; no inventa medidas nuevas.
 
 Los adaptadores de Presentation Mode para Buffer Cache, PGA/TEMP, Optimizer y What-If exponen `getState`, `play`, `pause`, `previous`, `next`, `reset`, `setSpeed` y `select` sobre el mismo timeline local. El gestor común conserva Reduced Motion y no añade temporizadores; What-If presenta el track activo sin eliminar A/B. Esta integración no añade motores, eventos, backend, LLM, SQL ejecutable ni Oracle Database.
+
+
+## Sprint 9 — Capa conceptual y superficies transversales
+
+`premium-concept-graphics` es un compositor puro adicional sobre OraclePremiumGraphics; no reemplaza sus funciones aprobadas. `premium-concept-guide` llama a `dataset(type)` para seis vistas manuales y deriva la procedencia de la fila seleccionada, sin producir eventos o un reloj. `premium-visual-unification` reemplaza las figuras antiguas de anatomía, casos y métodos, y decora superficies por selectores explícitos. Su observador ignora el interior de SVG/escenas de animación y no controla reproducción.
+
+`premium-architecture-graphics` conserva el grafo original, calcula un layout inicial y rutas ortogonales que evitan los cuerpos de componentes. Las posiciones manuales siguen funcionando; si se solapan, la relación permanece seleccionable con explicación. `architecture-canvas-renderer` delega cuando la biblioteca premium está disponible y conserva el fallback. `premium-visual-focus` restaura foco/panorama tras renderizar. No se alteran graph engine, evaluator, motores educativos o contratos de eventos.
+
+La carga se integra al loader idempotente del portal, versión de recursos 15. Los helpers `tests/browser-visual-unification-qa.js` y la galería de capturas son externos al runtime. Inventario y validación: [transformación transversal](SPRINT9_VISUAL_UNIFICATION.md).
+
+## Ciclo de vida de reproducción — corrección de A01/A02
+
+`ui/playback-lifecycle.js` se carga antes de Presentation y las UIs. Mantiene un registro idempotente de 14 contextos: 12 fuentes Presentation y las narrativas JOIN/Motor. Guarda propietario/rutas, no índice, progreso o resultados; no crea RAF, timers o timelines. El hash exacto o la fuente modal autoriza Play. Play explícito de un laboratorio embebido activa su ruta; entrar/volver nunca reproduce automáticamente.
+
+El portal y las variantes AI/arquitectura notifican `academy:route-change` tras pushState/replaceState. Hashchange/popstate duplicados no reinician la simulación. Navegar pausa todas las fuentes y cierra Presentation; visibilitychange/pagehide y reduced motion también pausan, sin reanudación automática. Se conservan pausa y progreso al entrar/salir de Presentation y el controlador original sigue alimentando la escena modal.
+
+El scheduler existente invalida callbacks por generación y verifica actividad antes de dibujar. Buffer invalida además timeouts de avance; los pares conservan sus dos tracks y verifican generación al completar. Explorer usa rutas exactas y conserva el grafo elegido al volver desde Challenges. Los ajustes tardíos de foco/scroll del portal comprueban la revisión de navegación; el decorador visual no reescribe clases/datos iguales en capítulos inactivos. Ni la geometría ni los contratos educativos cambian.

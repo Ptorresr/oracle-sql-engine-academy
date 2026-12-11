@@ -3,3 +3,7 @@
 @media(max-width:430px){.presentation-data,.challenge-brief-columns{grid-template-columns:1fr}.presentation-toolbar{grid-template-columns:1fr}.presentation-step{padding:13px;font-size:1rem}}
 @media(max-width:650px){.dashboard-guide{grid-template-columns:minmax(0,1fr)!important}.dashboard-guide>div{min-width:0}}
 @media(prefers-reduced-motion:reduce){.presentation-mode *,.presentation-mode *::before,.presentation-mode *::after{animation-duration:0s!important;transition-duration:0s!important}.presentation-mode .presentation-stage{min-height:180px}}
+.presentation-figure .premium-stage { max-height:none; }
+.presentation-mode .presentation-inspector { overflow-wrap:anywhere; }
+.presentation-mode .premium-stage:focus-visible { outline:3px solid var(--oci-focus,#ffcf70); outline-offset:3px; }
+@media(max-width:620px){.presentation-mode .premium-stage{height:450px;overflow:auto}.presentation-mode .premium-execution-svg{width:1000px;height:625px}}

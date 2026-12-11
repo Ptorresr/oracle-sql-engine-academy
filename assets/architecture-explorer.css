@@ -83,3 +83,8 @@
 @media (max-width: 900px) { .architecture-layout, .architecture-what-if { grid-template-columns: 1fr; } .architecture-detail-grid, .architecture-perspectives { grid-template-columns: 1fr; } .architecture-what-if .what-if-result { grid-column: auto; } .architecture-canvas { overflow-x: auto; } .architecture-svg, .architecture-edges, .architecture-nodes { min-width: 790px; } .architecture-hero, .architecture-stage-title, .architecture-panel-heading { align-items: start; flex-direction: column; } .architecture-player-controls { justify-content: start; } }
 @media (max-width: 620px) { .architecture-gallery, .guide-columns { grid-template-columns: 1fr; } .architecture-canvas { min-height: 430px; } .architecture-stage, .architecture-side-panel, .architecture-builder, .architecture-flow-panel, .architecture-validation, .architecture-security, .architecture-what-if, .architecture-guide, .architecture-learning, .architecture-hero { padding: .9rem; } .architecture-node { width: 108px; font-size: .78rem; } }
 @media (prefers-reduced-motion: reduce) { .architecture-explorer *, .architecture-explorer *::before, .architecture-explorer *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+/* Keep graph scrolling inside its canvas instead of widening the chapter grid. */
+.architecture-explorer { grid-template-columns:minmax(0,1fr); min-width:0; }
+.architecture-explorer > *, .architecture-layout > *, .architecture-detail-grid > *, .architecture-panel-heading > *, .builder-controls > * { min-width:0; }
+.architecture-explorer :is(p,h2,h3,h4,dd,li) { overflow-wrap:anywhere; }
+.architecture-player-controls { flex-wrap:wrap; }

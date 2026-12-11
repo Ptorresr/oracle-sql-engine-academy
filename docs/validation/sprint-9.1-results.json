@@ -1,0 +1,477 @@
+{
+  "date": "2026-12-10",
+  "branch": "feature/visual-data-flow",
+  "head": "92572b6",
+  "status": "visual approval received; local validation passed; changes uncommitted",
+  "suites": [
+    {
+      "suite": "tests/agentic-workflow-engine.test.js",
+      "passed": true
+    },
+    {
+      "suite": "tests/animated-data-flow.test.js",
+      "passed": true
+    },
+    {
+      "suite": "tests/architecture-challenge-evaluator.test.js",
+      "passed": true
+    },
+    {
+      "suite": "tests/architecture-challenges.test.js",
+      "passed": true
+    },
+    {
+      "suite": "tests/architecture-deployment-guide.test.js",
+      "passed": true
+    },
+    {
+      "suite": "tests/architecture-flow-engine.test.js",
+      "passed": true
+    },
+    {
+      "suite": "tests/architecture-graph-engine.test.js",
+      "passed": true
+    },
+    {
+      "suite": "tests/architecture-renderer.test.js",
+      "passed": true
+    },
+    {
+      "suite": "tests/architecture-security-engine.test.js",
+      "passed": true
+    },
+    {
+      "suite": "tests/architecture-what-if-engine.test.js",
+      "passed": true
+    },
+    {
+      "suite": "tests/buffer-cache-engine.test.js",
+      "passed": true
+    },
+    {
+      "suite": "tests/buffer-cache-renderer.test.js",
+      "passed": true
+    },
+    {
+      "suite": "tests/database-performance-integration.test.js",
+      "passed": true
+    },
+    {
+      "suite": "tests/hash-join-engine.test.js",
+      "passed": true
+    },
+    {
+      "suite": "tests/hash-join-renderer.test.js",
+      "passed": true
+    },
+    {
+      "suite": "tests/hybrid-search-engine.test.js",
+      "passed": true
+    },
+    {
+      "suite": "tests/join-comparison-engine.test.js",
+      "passed": true
+    },
+    {
+      "suite": "tests/join-comparison-renderer.test.js",
+      "passed": true
+    },
+    {
+      "suite": "tests/optimizer-cardinality-engine.test.js",
+      "passed": true
+    },
+    {
+      "suite": "tests/optimizer-cardinality-renderer.test.js",
+      "passed": true
+    },
+    {
+      "suite": "tests/oracle-plan-analyzer.test.js",
+      "passed": true
+    },
+    {
+      "suite": "tests/oracle-plan-parser.test.js",
+      "passed": true
+    },
+    {
+      "suite": "tests/performance-event-contract.test.js",
+      "passed": true
+    },
+    {
+      "suite": "tests/performance-what-if-engine.test.js",
+      "passed": true
+    },
+    {
+      "suite": "tests/performance-what-if-renderer.test.js",
+      "passed": true
+    },
+    {
+      "suite": "tests/plan-diagnostics-timeline.test.js",
+      "passed": true
+    },
+    {
+      "suite": "tests/presentation-mode.test.js",
+      "passed": true
+    },
+    {
+      "suite": "tests/rag-pipeline-engine.test.js",
+      "passed": true
+    },
+    {
+      "suite": "tests/runbook-chapters.test.js",
+      "passed": true
+    },
+    {
+      "suite": "tests/select-ai-flow-engine.test.js",
+      "passed": true
+    },
+    {
+      "suite": "tests/sql-intelligence-renderer.test.js",
+      "passed": true
+    },
+    {
+      "suite": "tests/theme-selection.test.js",
+      "passed": true
+    },
+    {
+      "suite": "tests/vector-distance-engine.test.js",
+      "passed": true
+    },
+    {
+      "suite": "tests/vector-search-engine.test.js",
+      "passed": true
+    },
+    {
+      "suite": "tests/workarea-temp-engine.test.js",
+      "passed": true
+    },
+    {
+      "suite": "tests/workarea-temp-renderer.test.js",
+      "passed": true
+    }
+  ],
+  "staticChecks": [
+    {
+      "check": "syntax assets/portal.js",
+      "passed": true
+    },
+    {
+      "check": "syntax renderer/animated-data-flow-renderer.js",
+      "passed": true
+    },
+    {
+      "check": "syntax renderer/buffer-cache-renderer.js",
+      "passed": true
+    },
+    {
+      "check": "syntax renderer/buffer-cache-scene.js",
+      "passed": true
+    },
+    {
+      "check": "syntax ui/buffer-cache-lab.js",
+      "passed": true
+    },
+    {
+      "check": "test -s index.html",
+      "passed": true
+    },
+    {
+      "check": "git diff --check",
+      "passed": true
+    },
+    {
+      "check": "no merge markers",
+      "passed": true
+    },
+    {
+      "check": "simulation and content unchanged",
+      "passed": true
+    }
+  ],
+  "approvedOutputParity": {
+    "scenes": 864,
+    "changed": 0,
+    "scope": "all three performance scenarios, capacities 1/3/4, cold/warm, eight requests, previous/current residents; definitions and scene SVG exact string hashes before/after library extraction",
+    "premiumPNGUnchanged": true
+  },
+  "browser": {
+    "checks": [
+      {
+        "name": "shared geometry at five positions",
+        "pass": true
+      },
+      {
+        "name": "arrival confirms memory",
+        "pass": true
+      },
+      {
+        "name": "inspector matches event",
+        "pass": true
+      },
+      {
+        "name": "Next",
+        "pass": true
+      },
+      {
+        "name": "Previous reconstructs completed miss",
+        "pass": true
+      },
+      {
+        "name": "direct Cache Hit has no physical transfer",
+        "pass": true
+      },
+      {
+        "name": "Reset",
+        "pass": true
+      },
+      {
+        "name": "Pause exact including disks",
+        "pass": true
+      },
+      {
+        "name": "speed preserves position",
+        "pass": true
+      },
+      {
+        "name": "Resume continues",
+        "pass": true
+      },
+      {
+        "name": "play completes at 4x",
+        "pass": true
+      },
+      {
+        "name": "play completes at 1x",
+        "pass": true
+      },
+      {
+        "name": "speed independent logical result",
+        "pass": true
+      },
+      {
+        "name": "local runtime resources",
+        "pass": true
+      }
+    ],
+    "geometry": [
+      {
+        "p": 0,
+        "x": 240,
+        "y": 340,
+        "error": 0,
+        "shared": true,
+        "residents": []
+      },
+      {
+        "p": 0.25,
+        "x": 378.8946228027344,
+        "y": 257.4181213378906,
+        "error": 0,
+        "shared": true,
+        "residents": []
+      },
+      {
+        "p": 0.5,
+        "x": 500,
+        "y": 323.0815734863281,
+        "error": 0,
+        "shared": true,
+        "residents": []
+      },
+      {
+        "p": 0.75,
+        "x": 650.876953125,
+        "y": 387.9112854003906,
+        "error": 0,
+        "shared": true,
+        "residents": []
+      },
+      {
+        "p": 1,
+        "x": 780,
+        "y": 260,
+        "error": 0,
+        "shared": true,
+        "residents": [
+          "ORDERS-B01"
+        ]
+      }
+    ],
+    "done": true,
+    "responsive": [
+      {
+        "width": 375,
+        "documentWidth": 375,
+        "stageWidth": 341,
+        "stageScrollWidth": 710,
+        "theme": "dark"
+      },
+      {
+        "width": 375,
+        "documentWidth": 375,
+        "stageWidth": 341,
+        "stageScrollWidth": 710,
+        "theme": "light"
+      },
+      {
+        "width": 768,
+        "documentWidth": 768,
+        "stageWidth": 720,
+        "stageScrollWidth": 720,
+        "theme": "light"
+      },
+      {
+        "width": 768,
+        "documentWidth": 768,
+        "stageWidth": 720,
+        "stageScrollWidth": 720,
+        "theme": "dark"
+      },
+      {
+        "width": 1440,
+        "documentWidth": 1440,
+        "stageWidth": 1117,
+        "stageScrollWidth": 1117,
+        "theme": "dark"
+      },
+      {
+        "width": 1440,
+        "documentWidth": 1440,
+        "stageWidth": 1117,
+        "stageScrollWidth": 1117,
+        "theme": "light"
+      }
+    ],
+    "slots": [
+      {
+        "slot": 0,
+        "x": 780,
+        "y": 260
+      },
+      {
+        "slot": 1,
+        "x": 780,
+        "y": 316
+      },
+      {
+        "slot": 2,
+        "x": 780,
+        "y": 372
+      },
+      {
+        "slot": 3,
+        "x": 780,
+        "y": 428
+      }
+    ],
+    "reduced": {
+      "matches": true,
+      "playDisabled": true,
+      "rotors": [
+        "rotate(0)",
+        "rotate(0)",
+        "rotate(0)",
+        "rotate(0)"
+      ],
+      "animations": 0,
+      "manualEvent": "CACHE_MISS"
+    },
+    "smoke": [
+      {
+        "lab": "hash",
+        "nextEnabled": true,
+        "inspector": "2/22 · CACHE_HIT"
+      },
+      {
+        "lab": "comparison",
+        "nextEnabled": true,
+        "inspector": "A · TABLE_ACCESS"
+      },
+      {
+        "lab": "workarea",
+        "nextEnabled": true,
+        "inspector": "2/3 · WORKAREA_PROCESS"
+      },
+      {
+        "lab": "optimizer",
+        "nextEnabled": true,
+        "inspector": "2/5 · ACCESS_PATH_SELECTED"
+      },
+      {
+        "lab": "whatif",
+        "nextEnabled": true,
+        "inspector": "Track A · 2/20 · ACCESS_PATH_SELECTED. Resultado comparable bajo la regla declarada."
+      }
+    ],
+    "duplicateIds": 0,
+    "svgAccessible": true,
+    "reducedRestored": true,
+    "keyboard": {
+      "nextByEnter": true
+    },
+    "localResources": {
+      "count": 90,
+      "sameOriginAndHTTP200": true
+    }
+  },
+  "secretScan": {
+    "scope": "tracked and untracked nonignored worktree text; excludes git history and ignored files",
+    "scannedTextFiles": 160,
+    "skippedBinaryFiles": 6,
+    "findings": [],
+    "rules": [
+      "private-key",
+      "aws-access-key",
+      "github-token",
+      "openai-token",
+      "slack-token",
+      "assigned-secret"
+    ]
+  },
+  "sourceSHA256": {
+    "index.html": "520f1805bd1d3e210d6430efff436336400b9d67d0cd6137324421a34a294a88",
+    "assets/portal.js": "c6de0b478439cea80e39b660f70fd6c44239b0fcef4dfe54ef05052da97b6d0e",
+    "assets/buffer-cache-lab.css": "d6ff60d9ac6b5c9b7120bfc85ed05e3b20f308b00c0f5edde5323ec3a3f43e66",
+    "assets/illustrations/buffer-cache-tech.svg": "b52cd46fec943c6bf50e6b549c40ee9e8eed078eb83a7e3e447d07fa248b8f52",
+    "assets/illustrations/buffer-datafile-premium-v2.png": "09e951203d72d545501d711cd8fd3fdc15a467f9bf23bd72a80b247adb0ae6e4",
+    "renderer/animated-data-flow-renderer.js": "338170fe33fd1aa1879c70bf491d63b7ee3499e603f8d8fd791155e620c14d3e",
+    "renderer/buffer-cache-scene.js": "695cf138085368700db3f0bedeb14dd4c629b6eac77858f583f17705fd3aafb0",
+    "renderer/buffer-cache-renderer.js": "d4b1071291fb392721e4104027a13f5c9ed59c95cb8931c9315e5f56c416a262",
+    "ui/buffer-cache-lab.js": "16d5c333ddf0f20928bda14561b76d5c7cd8da2e756252b1f798dc7e6f05f025",
+    "tests/animated-data-flow.test.js": "1df3be16a73d6cd2d67e7b3b1e3df5f9e4409a7d14147a11a9e6a9bffd62c51f",
+    "tests/buffer-cache-renderer.test.js": "d4c2f41e1e12772f5173d558093dcbafe76611f493ffdac4d1e37cedfb290cd0"
+  },
+  "screenshots": [
+    {
+      "progress": 0.0,
+      "path": "/tmp/academy-sprint9-1-validation/path-000.png",
+      "sha256": "dc3a80168266e53699c7855cfb968bfed75265a0ade511586cebc77e5484f2c6"
+    },
+    {
+      "progress": 0.25,
+      "path": "/tmp/academy-sprint9-1-validation/path-025.png",
+      "sha256": "6bb99ba7de31ed5a6f8feceb0aafe8c85aef4fcdd471da61b04d6b717f3f359e"
+    },
+    {
+      "progress": 0.5,
+      "path": "/tmp/academy-sprint9-1-validation/path-050.png",
+      "sha256": "ae88f3a33811288939ef11c80c9c22f23186a04c005b913c795f3dc443960e92"
+    },
+    {
+      "progress": 0.75,
+      "path": "/tmp/academy-sprint9-1-validation/path-075.png",
+      "sha256": "de933a6b3349bab294787c49191bd60018b680556c70491b6307ec5b4060d85d"
+    },
+    {
+      "progress": 1.0,
+      "path": "/tmp/academy-sprint9-1-validation/path-100.png",
+      "sha256": "ab19ba1a6af4b0e23997c8b1730790b4e5d212b2f579ef157bd9729651611b16"
+    }
+  ],
+  "limitations": [
+    "Local Chrome and static server, not a GitHub Pages deployment test.",
+    "Screenshots and raw browser report are session evidence in /tmp, not runtime assets.",
+    "Secret scan is heuristic and excludes ignored files, binaries and Git history.",
+    "Prior MP4 predates final thin-pipe/colors/disks/nameplate refinements; no new MP4 requested or generated in this consolidation.",
+    "Other labs passed existing suites and selected browser smoke tests; premium migration is proposed only."
+  ]
+}

@@ -24,4 +24,16 @@ const isometric = context.OracleJoinComparisonRenderer.renderIsometricOverview()
 assert.match(isometric, /role="img"/);
 assert.match(isometric, /isométrica conceptual/);
 
+// Native event types select one operator even if the explanation has no operator name.
+for (const s of context.oracleExecutionComparisonScenarios) for (const method of ['hash','nested','merge']) {
+  const t=context.OracleJoinComparisonEngine.createTimeline(s,method);
+  for (let i=0;i<t.events.length;i++) {
+    const state=context.OracleJoinComparisonEngine.stateAt(t,i);
+    const html=context.OracleJoinComparisonRenderer.renderAlgorithmCard(s,'left',t,{...state,current:{...state.current,label:'Explicación independiente del nombre del operador'}},{});
+    assert.equal((html.match(/comparison-operator is-active/g)||[]).length,1,method+' '+state.current.type);
+    assert.equal((html.match(/aria-current="step"/g)||[]).length,1);
+    assert.match(html,new RegExp('aria-label="'+state.current.step+' · '+state.current.type+'"'));
+  }
+}
+
 console.log("join-comparison-renderer: passed");

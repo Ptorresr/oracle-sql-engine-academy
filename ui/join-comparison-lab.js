@@ -1,168 +1,45 @@
 (() => {
-  "use strict";
-
-  const root = document.getElementById("executionComparisonLab");
-  if (!root || !globalThis.OracleJoinComparisonEngine || !globalThis.oracleExecutionComparisonScenarios || !globalThis.OracleJoinComparisonRenderer) return;
-
-  const byId = (id) => document.getElementById(id);
-  const engine = globalThis.OracleJoinComparisonEngine;
-  const renderer = globalThis.OracleJoinComparisonRenderer;
-  const scenarios = globalThis.oracleExecutionComparisonScenarios;
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let scenario = scenarios[0];
-  let tracks = {};
-  let activeTrack = "left";
-  let selection = { kind: "event", track: "left" };
-  let timer = null;
-
-  function createTrack(algorithm) {
-    const timeline = engine.createTimeline(scenario, algorithm);
-    return { algorithm, timeline, index: 0 };
-  }
-
-  function resetTracks() {
-    tracks = { left: createTrack(byId("comparisonLeftAlgorithm").value), right: createTrack(byId("comparisonRightAlgorithm").value) };
-    activeTrack = "left";
-    selection = { kind: "event", track: "left" };
-  }
-
-  function stop() {
-    if (timer) window.clearInterval(timer);
-    timer = null;
-    byId("comparisonPause").disabled = true;
-    byId("comparisonPlay").setAttribute("aria-pressed", "false");
-  }
-
-  function dba(event) {
-    const notes = {
-      HASH_BUILD: "DBA: revisar cardinalidad de la entrada Build y memoria de workarea antes de atribuir ventajas al método.",
-      HASH_PROBE: "DBA: validar distribución de claves y filas reales; los buckets y comparaciones son ilustrativos.",
-      NESTED_OUTER_ROW: "DBA: revisar tamaño de la entrada externa y número de Starts en la ejecución observada.",
-      INDEX_LOOKUP: "DBA: un índice conceptual no garantiza selección; revisar selectividad, clustering factor y acceso a tabla.",
-      SORT_INPUT: "DBA: una ordenación puede requerir memoria o TEMP; este laboratorio no mide workareas reales.",
-      MERGE_ADVANCE: "DBA: entradas ordenadas pueden cambiar costos, pero el método depende de estadísticas y del optimizador.",
-      EMIT_ROW: "DBA: comparar cardinalidad estimada y real; duplicados y NULL explican diferencias lógicas de salida.",
-      TABLE_ACCESS: "DBA: un acceso completo no es bueno ni malo por sí mismo; interpretar selectividad y volumen."
-    };
-    return notes[event.type] || "DBA: las métricas son educativas; confirmar con plan y estadísticas observadas.";
-  }
-
-  function inspectorDetails() {
-    const track = tracks[selection.track];
-    const state = engine.stateAt(track.timeline, track.index);
-    const event = state.current;
-    if (selection.kind === "operator") {
-      const name = engine.ALGORITHMS[selection.algorithm].label;
-      return { title: name, body: engine.ALGORITHMS[selection.algorithm].description, data: `Evento activo: ${event.type} · ${event.rowIds.join(", ") || "sin filas"}`, dba: dba(event) };
+  'use strict';
+  function init(){
+    const root=document.getElementById('executionComparisonLab');if(!root||root.dataset.premiumReady)return;
+    const E=globalThis.OracleJoinComparisonEngine,G=globalThis.OraclePremiumGraphics,scenarios=globalThis.oracleExecutionComparisonScenarios;if(!E||!G?.metalModule||!globalThis.OraclePremiumPairController)return;
+    root.dataset.premiumReady='true';root.classList.add('premium-lab');
+    const byId=id=>document.getElementById(id),reduced=matchMedia('(prefers-reduced-motion: reduce)');
+    let scenario=scenarios[0],tracks={},activeTrack='left',selection={kind:'event',track:'left'},mounts={},views={},speed=1;
+    const make=algorithm=>({algorithm,timeline:E.createTimeline(scenario,algorithm),index:0,progress:1});
+    const grouped=side=>({name:scenario[side].name,key:scenario[side].key,blocks:[...new Set(scenario[side].rows.map(r=>r.block))].map(id=>({id,rows:scenario[side].rows.filter(r=>r.block===id)}))});
+    const hashScenario=()=>({id:scenario.id,build:grouped('left'),probe:grouped('right'),memoryCapacity:Infinity});
+    const stageKey=key=>`premium-comparison-${key}`;
+    function scene(key){const t=tracks[key],stage=byId(stageKey(key)),component=()=>{activeTrack=key;renderInspector();};if(t.algorithm==='nested')return globalThis.OracleNestedLoopsRenderer.mount(stage,scenario,t.timeline,t.index,t.progress,component);if(t.algorithm==='hash')return globalThis.OraclePremiumHashJoinRenderer.mount(stage,hashScenario(),t.timeline,t.index,t.progress,component);return globalThis.OraclePremiumExecutionScene.mount(stage,p=>globalThis.OraclePremiumSortMergeRenderer.project(scenario,t.timeline,t.index,p),{progress:t.progress,follow:false,onSelect:component});}
+    const text=(id,value)=>{const node=byId(id);if(node.textContent!==value)node.textContent=value;};
+    function controls(){const play=byId('comparisonPlay'),pause=byId('comparisonPause'),pressed=String(pair.playing);if(play.disabled!==reduced.matches)play.disabled=reduced.matches;text('comparisonPlay',!pair.playing&&Object.values(tracks).some(t=>t.progress<1)?'▶ Resume':'▶ Play');if(play.getAttribute('aria-pressed')!==pressed)play.setAttribute('aria-pressed',pressed);if(pause.disabled===pair.playing)pause.disabled=!pair.playing;}
+    function renderInspector(){const t=tracks[activeTrack],ev=t.timeline.events[t.index],v=views[activeTrack];text('comparisonInspectorTitle',`${activeTrack==='left'?'A':'B'} · ${ev.type}`);text('comparisonInspectorBody',`${ev.label} ${ev.explanation} ${v?.phase||''}`);text('comparisonInspectorData',`Origen: ${ev.source} → ${ev.target} · filas: ${ev.rowIds.join(', ')||'ninguna'} · bloques: ${ev.blockIds.join(', ')||'ninguno'}`);text('comparisonInspectorDba','Los contadores de cada track son ilustrativos y de su propio método. La duración de la animación no compara tiempo Oracle, coste del CBO ni rendimiento real.');const select=root.querySelector('[data-active-track]');if(select&&select.value!==activeTrack)select.value=activeTrack;}
+    const frameKeys={};
+    function renderCard(key,force=false){const t=tracks[key],v=views[key],k=JSON.stringify([t.index,v?.state?.output,v?.state?.metrics,selection.track]);if(k!==frameKeys[key]||force){frameKeys[key]=k;const raw=v?.state||E.stateAt(t.timeline,t.index),state={...raw,index:t.index,current:t.timeline.events[t.index]};byId(key==='left'?'comparisonLeftView':'comparisonRightView').innerHTML=globalThis.OracleJoinComparisonRenderer.renderAlgorithmCard(scenario,key,t.timeline,state,selection);}if(key===activeTrack)renderInspector();}
+    const sceneVersions={};
+    function render(){
+      text('comparisonQuestion',`${scenario.question} ${scenario.performance}`);text('comparisonSql',scenario.sql);
+      // Keep the panorama, focus and the other track's native paths when only one event changes.
+      if(!mounts.left)byId('comparisonIsometric').innerHTML=`<div class="premium-controls"><strong>Premium JOIN Comparison · avance coordinado, sin benchmark</strong><button class="btn" type="button" data-stack-scenes>Apilar / comparar lado a lado</button><label>Track activo<select data-active-track><option value="left">A</option><option value="right">B</option></select></label></div><div class="premium-comparison-grid" data-comparison-scenes>${['left','right'].map(key=>`<section><h3 id="premium-comparison-title-${key}"></h3><div class="premium-stage" id="${stageKey(key)}" role="region" tabindex="0" aria-label="Escena premium del track ${key==='left'?'A':'B'}"></div></section>`).join('')}</div><p>Dos timelines del modelo comparativo existente. Sincronizado coordina el avance educativo; independiente conserva la posición de cada track. Las escenas muestran filas lógicas, no transporte físico.</p>`;
+      for(const key of ['left','right']){const t=tracks[key],old=sceneVersions[key],changed=!old||old.timeline!==t.timeline||old.index!==t.index;text(`premium-comparison-title-${key}`,`Track ${key==='left'?'A':'B'} · ${E.ALGORITHMS[t.algorithm].label}`);if(changed){mounts[key]=scene(key);sceneVersions[key]={timeline:t.timeline,index:t.index};}views[key]=mounts[key].setProgress(t.progress);renderCard(key,changed);}
+      const same=E.compareLogicalResults(tracks.left.timeline,tracks.right.timeline);text('comparisonResultCheck',same?`✓ Resultados lógicos equivalentes: ${tracks.left.timeline.results.length} pares canónicos en ambos métodos.`:'Resultados no equivalentes: revisar los escenarios.');byId('comparisonResultCheck').className='comparison-result '+(same?'is-valid':'is-invalid');controls();renderInspector();globalThis.OraclePresentationMode?.refresh('comparison');
     }
-    return { title: `${selection.track === "left" ? "A" : "B"} · ${event.type}`, body: `${event.label} ${event.explanation}`, data: `Origen: ${event.source} → ${event.target} · bloques: ${event.blockIds.join(", ") || "ninguno"} · filas: ${event.rowIds.join(", ") || "ninguna"}`, dba: dba(event) };
+    const pair=globalThis.OraclePremiumPairController.create({context:'comparison',motionFactory:globalThis.OracleAnimatedDataFlow.createMotionController,getTracks:()=>tracks,getActive:()=>activeTrack,isSync:()=>byId('comparisonSync').checked,getSpeed:()=>speed,reduced:()=>reduced.matches,duration:e=>['READ_BLOCK','TABLE_ACCESS'].includes(e.type)?650:Math.max(3200,Math.min(8500,1800+e.rowIds.length*900)),onChange:render,onPlaying:()=>{if(Object.keys(tracks).length)controls();},onProgress:(key,p)=>{views[key]=mounts[key]?.setProgress(p);renderCard(key);controls();globalThis.OraclePresentationMode?.refresh('comparison');}});
+    function setAlgorithms(){pair.pause();const left=byId('comparisonLeftAlgorithm').value,right=byId('comparisonRightAlgorithm').value;if(left===right)byId('comparisonRightAlgorithm').value=Object.keys(E.ALGORITHMS).find(k=>k!==left);tracks={left:make(left),right:make(byId('comparisonRightAlgorithm').value)};activeTrack='left';selection={kind:'event',track:'left'};render();}
+    function setScenario(id){pair.pause();scenario=scenarios.find(s=>s.id===id)||scenarios[0];byId('comparisonScenario').value=scenario.id;setAlgorithms();}
+    function setSpeed(value){speed=[1,2,4].includes(Number(value))?Number(value):1;byId('comparisonSpeed').value=String(speed);pair.setSpeed();}
+    byId('comparisonScenario').innerHTML=scenarios.map(s=>`<option value="${G.escape(s.id)}">${G.escape(s.label)}</option>`).join('');for(const id of ['comparisonLeftAlgorithm','comparisonRightAlgorithm'])byId(id).innerHTML=Object.entries(E.ALGORITHMS).map(([k,a])=>`<option value="${k}">${G.escape(a.label)}</option>`).join('');byId('comparisonLeftAlgorithm').value='hash';byId('comparisonRightAlgorithm').value='merge';
+    byId('comparisonScenario').onchange=e=>setScenario(e.target.value);for(const id of ['comparisonLeftAlgorithm','comparisonRightAlgorithm'])byId(id).onchange=setAlgorithms;byId('comparisonSync').onchange=()=>{pair.pause();render();};byId('comparisonPrevious').onclick=()=>pair.move(-1);byId('comparisonNext').onclick=()=>pair.move(1);byId('comparisonReset').onclick=()=>pair.reset();byId('comparisonPlay').onclick=()=>pair.play();byId('comparisonPause').onclick=()=>pair.pause();byId('comparisonSpeed').onchange=e=>setSpeed(e.target.value);
+    root.addEventListener('click',e=>{const event=e.target.closest('[data-comparison-event]'),operator=e.target.closest('[data-comparison-operator]');if(event){activeTrack=event.dataset.comparisonTrack;selection={kind:'event',track:activeTrack};pair.select(activeTrack,event.dataset.comparisonEvent);}else if(operator){pair.pause();activeTrack=operator.dataset.comparisonTrack;selection={kind:'operator',track:activeTrack};renderInspector();}if(e.target.closest('[data-stack-scenes]')){const grid=root.querySelector('[data-comparison-scenes]');grid.classList.toggle('is-stacked');}});
+    root.addEventListener('change',e=>{if(e.target.matches('[data-active-track]')){pair.pause();activeTrack=e.target.value;renderInspector();}});
+    for(const id of ['comparisonWhatRows','comparisonWhatMemory','comparisonWhatIndex'])byId(id).onchange=()=>byId('comparisonWhatIfOutput').textContent='Hipótesis educativa: cardinalidad, memoria y acceso selectivo pueden cambiar el trabajo. Estos controles no predicen planes ni costes Oracle; los datasets y resultados de la comparación permanecen declarados.';
+    reduced.addEventListener('change',()=>{pair.pause();if(reduced.matches){render();}else controls();});
+    setAlgorithms();
+    const actions={play:pair.play,pause:pair.pause,previous:()=>pair.move(-1),next:()=>pair.move(1),reset:pair.reset,setSpeed,select:next=>pair.select(activeTrack,next)};
+    const getState=()=>{const t=tracks[activeTrack];return {events:t.timeline.events,index:t.index,event:t.timeline.events[t.index],progress:t.progress,speed,playing:pair.playing,view:views[activeTrack],component:E.ALGORITHMS[t.algorithm].label,subtitle:scenario.label};};
+    globalThis.OracleJoinComparisonLab=Object.freeze({getTracks:()=>tracks,getScenario:()=>scenario,getState,move:pair.move,...actions,setScenario,setAlgorithms:(a,b)=>{byId('comparisonLeftAlgorithm').value=a;byId('comparisonRightAlgorithm').value=b;setAlgorithms();},setActive:key=>{pair.pause();activeTrack=key==='right'?'right':'left';renderInspector();},setSync:value=>{pair.pause();byId('comparisonSync').checked=Boolean(value);},setVisualProgress:pair.setVisualProgress});
+    globalThis.OraclePresentationMode?.register({id:'comparison',root,kind:'comparison',title:'Premium JOIN Comparison',getState,actions,createPremiumScene:target=>{target.id='premium-comparison-presentation';const t=tracks[activeTrack];if(t.algorithm==='nested')return globalThis.OracleNestedLoopsRenderer.mount(target,scenario,t.timeline,t.index,t.progress);if(t.algorithm==='hash')return globalThis.OraclePremiumHashJoinRenderer.mount(target,hashScenario(),t.timeline,t.index,t.progress);return globalThis.OraclePremiumExecutionScene.mount(target,p=>globalThis.OraclePremiumSortMergeRenderer.project(scenario,t.timeline,t.index,p),{progress:t.progress});}});
+    root.dispatchEvent(new CustomEvent('academy:premium-comparison-ready',{bubbles:true}));
   }
-
-  function renderInspector() {
-    const detail = inspectorDetails();
-    byId("comparisonInspectorTitle").textContent = detail.title;
-    byId("comparisonInspectorBody").textContent = detail.body;
-    byId("comparisonInspectorData").textContent = detail.data;
-    byId("comparisonInspectorDba").textContent = detail.dba;
-  }
-
-  function renderWhatIf() {
-    const rows = byId("comparisonWhatRows").value;
-    const memory = byId("comparisonWhatMemory").value;
-    const index = byId("comparisonWhatIndex").value;
-    const output = [`Hipótesis local: ${rows === "large" ? "más filas pueden amplificar el costo de comparar entradas" : "menos filas pueden reducir el trabajo de los operadores"}.`, memory === "limited" ? "Memoria limitada podría aumentar el riesgo conceptual de ordenación o particionado." : "Memoria amplia podría reducir presión de workarea, sin garantizar un método.", index === "yes" ? "Un acceso selectivo puede hacer más relevante una alternativa con NESTED LOOPS." : "Sin acceso selectivo, el optimizador puede considerar otras rutas.", "No se predice el plan de Oracle; faltan estadísticas, parámetros y ejecución observada."];
-    byId("comparisonWhatIfOutput").textContent = output.join(" ");
-  }
-
-  function render() {
-    const leftState = engine.stateAt(tracks.left.timeline, tracks.left.index);
-    const rightState = engine.stateAt(tracks.right.timeline, tracks.right.index);
-    byId("comparisonQuestion").textContent = `${scenario.question} ${scenario.performance}`;
-    byId("comparisonSql").textContent = scenario.sql;
-    byId("comparisonIsometric").innerHTML = renderer.renderIsometricOverview();
-    globalThis.OracleAnimatedDataFlow?.mount(byId("comparisonIsometric").querySelector(".comparison-illustration"), { kind: "comparison", events: tracks[activeTrack].timeline.events, index: tracks[activeTrack].index, label: "Comparación SQL · flujo conceptual del método seleccionado", onSelect: (next) => { stop(); tracks[activeTrack].index = next; if (byId("comparisonSync").checked) tracks[activeTrack === "left" ? "right" : "left"].index = Math.min(next, tracks[activeTrack === "left" ? "right" : "left"].timeline.events.length - 1); selection = { kind: "event", track: activeTrack }; render(); } });
-    byId("comparisonLeftView").innerHTML = renderer.renderAlgorithmCard(scenario, "left", tracks.left.timeline, leftState, selection);
-    byId("comparisonRightView").innerHTML = renderer.renderAlgorithmCard(scenario, "right", tracks.right.timeline, rightState, selection);
-    const equivalent = engine.compareLogicalResults(tracks.left.timeline, tracks.right.timeline);
-    byId("comparisonResultCheck").textContent = equivalent ? `✓ Resultados lógicos equivalentes: ${tracks.left.timeline.results.length} pares en ambos métodos.` : "! Los resultados lógicos no coinciden; revisa el modelo.";
-    byId("comparisonResultCheck").className = equivalent ? "comparison-result is-valid" : "comparison-result is-invalid";
-    byId("comparisonPrevious").disabled = tracks[activeTrack].index === 0;
-    byId("comparisonNext").disabled = tracks.left.index === tracks.left.timeline.events.length - 1 && tracks.right.index === tracks.right.timeline.events.length - 1;
-    renderInspector();
-    globalThis.OraclePresentationMode?.refresh("comparison");
-  }
-
-  function move(direction) {
-    const sync = byId("comparisonSync").checked;
-    const moveTrack = (track) => { track.index = Math.max(0, Math.min(track.index + direction, track.timeline.events.length - 1)); };
-    if (sync) {
-      moveTrack(tracks.left);
-      moveTrack(tracks.right);
-    } else {
-      moveTrack(tracks[activeTrack]);
-    }
-    selection = { kind: "event", track: activeTrack };
-    render();
-  }
-
-  function play() {
-    if (reduceMotion || timer) return;
-    byId("comparisonPause").disabled = false;
-    byId("comparisonPlay").setAttribute("aria-pressed", "true");
-    const speed = Number(byId("comparisonSpeed").value);
-    timer = window.setInterval(() => {
-      const before = `${tracks.left.index}:${tracks.right.index}`;
-      move(1);
-      if (before === `${tracks.left.index}:${tracks.right.index}` || (tracks.left.index === tracks.left.timeline.events.length - 1 && tracks.right.index === tracks.right.timeline.events.length - 1)) stop();
-    }, Math.round(1100 / speed));
-  }
-
-  function setAlgorithms() {
-    if (byId("comparisonLeftAlgorithm").value === byId("comparisonRightAlgorithm").value) {
-      const alternatives = Object.keys(engine.ALGORITHMS).filter((algorithm) => algorithm !== byId("comparisonLeftAlgorithm").value);
-      byId("comparisonRightAlgorithm").value = alternatives[0];
-    }
-    stop();
-    resetTracks();
-    render();
-  }
-
-  byId("comparisonScenario").innerHTML = scenarios.map((candidate) => `<option value="${candidate.id}">${candidate.label}</option>`).join("");
-  ["comparisonLeftAlgorithm", "comparisonRightAlgorithm"].forEach((id) => byId(id).innerHTML = Object.entries(engine.ALGORITHMS).map(([value, algorithm]) => `<option value="${value}">${algorithm.label}</option>`).join(""));
-  byId("comparisonLeftAlgorithm").value = "hash";
-  byId("comparisonRightAlgorithm").value = "nested";
-  resetTracks();
-  byId("comparisonScenario").addEventListener("change", (event) => { scenario = scenarios.find((candidate) => candidate.id === event.target.value) || scenarios[0]; setAlgorithms(); renderWhatIf(); });
-  ["comparisonLeftAlgorithm", "comparisonRightAlgorithm"].forEach((id) => byId(id).addEventListener("change", setAlgorithms));
-  byId("comparisonSync").addEventListener("change", () => { stop(); render(); });
-  byId("comparisonPrevious").addEventListener("click", () => { stop(); move(-1); });
-  byId("comparisonNext").addEventListener("click", () => { stop(); move(1); });
-  byId("comparisonReset").addEventListener("click", () => { stop(); tracks.left.index = 0; tracks.right.index = 0; activeTrack = "left"; selection = { kind: "event", track: "left" }; render(); });
-  byId("comparisonPlay").addEventListener("click", play);
-  byId("comparisonPause").addEventListener("click", stop);
-  byId("comparisonSpeed").addEventListener("change", () => { if (timer) { stop(); play(); } });
-  root.addEventListener("click", (event) => {
-    const timelineEvent = event.target.closest("[data-comparison-event]");
-    const operator = event.target.closest("[data-comparison-operator]");
-    if (timelineEvent) {
-      stop();
-      activeTrack = timelineEvent.dataset.comparisonTrack;
-      tracks[activeTrack].index = Number(timelineEvent.dataset.comparisonEvent);
-      selection = { kind: "event", track: activeTrack };
-      render();
-    } else if (operator) {
-      activeTrack = operator.dataset.comparisonTrack;
-      selection = { kind: "operator", track: activeTrack, algorithm: operator.dataset.comparisonOperator };
-      render();
-    }
-  });
-  ["comparisonWhatRows", "comparisonWhatMemory", "comparisonWhatIndex"].forEach((id) => byId(id).addEventListener("change", renderWhatIf));
-  if (reduceMotion) {
-    byId("comparisonPlay").disabled = true;
-    byId("comparisonPlay").title = "Reproducción automática desactivada por preferencia de movimiento reducido";
-  }
-  render();
-  renderWhatIf();
-  globalThis.OraclePresentationMode?.register({ id: "comparison", root, kind: "comparison", title: "SQL Execution Comparison Lab", image: "assets/illustrations/sql-comparison-tech.png", getState: () => { const track = tracks[activeTrack]; return { events: track.timeline.events, index: track.index, event: track.timeline.events[track.index], speed: Number(byId("comparisonSpeed").value), playing: Boolean(timer), component: engine.ALGORITHMS[track.algorithm].label, subtitle: `${scenario.label} · ${engine.ALGORITHMS[track.algorithm].label}` }; }, actions: { play: () => byId("comparisonPlay").click(), pause: () => byId("comparisonPause").click(), previous: () => byId("comparisonPrevious").click(), next: () => byId("comparisonNext").click(), reset: () => byId("comparisonReset").click(), setSpeed: (value) => { byId("comparisonSpeed").value = String(value); byId("comparisonSpeed").dispatchEvent(new Event("change")); }, select: (next) => { stop(); tracks[activeTrack].index = Math.max(0, Math.min(next, tracks[activeTrack].timeline.events.length - 1)); if (byId("comparisonSync").checked) tracks[activeTrack === "left" ? "right" : "left"].index = Math.min(next, tracks[activeTrack === "left" ? "right" : "left"].timeline.events.length - 1); selection = { kind: "event", track: activeTrack }; render(); } } });
-  globalThis.OracleJoinComparisonLab = Object.freeze({ getTracks: () => tracks, getScenario: () => scenario, move });
+  globalThis.OraclePremiumJoinComparison=Object.freeze({init});init();
 })();

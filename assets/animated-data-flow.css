@@ -101,6 +101,45 @@
   font-size: 0.82rem;
 }
 
+/* Premium Transparent Pipeline: every material pass follows the shared SVG path. */
+.buffer-data-pipeline,
+.buffer-pipe-front-reflection {
+  pointer-events: none;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.buffer-data-pipeline { opacity: .72; }
+.buffer-data-pipeline[data-pipeline-state="IDLE"] { opacity: .82; }
+.buffer-data-pipeline.is-active { opacity: 1; }
+.buffer-data-pipeline use { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.buffer-pipe-shadow { stroke: #000812; opacity: .9; filter: drop-shadow(0 8px 7px #000c); }
+.buffer-pipe-structure { stroke: #08264b; opacity: .98; }
+.buffer-pipe-wall { stroke: #12658a; stroke-opacity: .38; }
+.buffer-pipe-glass { opacity: .58; filter: drop-shadow(0 0 2px #29c9ee70); }
+.buffer-pipe-metal-edge { opacity: .88; }
+.buffer-pipe-metal-inlay { opacity: .92; }
+.buffer-pipe-channel { stroke: #041d36; stroke-opacity: .64; }
+.buffer-pipe-inner-light { stroke: #35c8ff; stroke-opacity: .12; filter: drop-shadow(0 0 4px #1aa6ed80); }
+.buffer-pipe-edge-reflection { stroke: #dcfbff; stroke-opacity: .28; }
+.buffer-pipe-specular { stroke: #f4ffff; stroke-opacity: .56; filter: drop-shadow(0 0 2px #9ff7ff); }
+.buffer-pipe-reflection { stroke: #f3ffff; stroke-width: 1; stroke-opacity: .22; }
+.buffer-pipe-progress { stroke-linecap: round; stroke-opacity: .48; opacity: 0; filter: drop-shadow(0 0 4px var(--pipe-state-color, #ffc857)); }
+.buffer-pipe-current { stroke-linecap: round; stroke-dasharray: .035 .965; stroke-opacity: .94; opacity: 0; filter: drop-shadow(0 0 7px var(--pipe-state-color, var(--pipe-color, #68ddf3))); }
+.buffer-pipe-halo { pointer-events: none; filter: drop-shadow(0 0 7px var(--pipe-state-color, var(--pipe-color, #68ddf3))); }
+.buffer-data-pipeline.is-transferring .buffer-pipe-inner-light { stroke-opacity: .16; }
+.buffer-data-pipeline.is-arrived .buffer-pipe-inner-light { stroke: #3ee6a0; stroke-opacity: .18; }
+.buffer-pipe-connector { overflow: visible; pointer-events: none; }
+.buffer-pipe-connector use { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.buffer-pipe-connector .buffer-pipe-port-led { fill: var(--pipe-color, #68ddf3); stroke: #e9ffff; stroke-width: .8; opacity: .28; filter: drop-shadow(0 0 2px var(--pipe-state-color, var(--pipe-color, #68ddf3))); }
+.buffer-pipe-connector .buffer-pipe-port-pulse { fill: none; stroke: var(--pipe-state-color, var(--pipe-color, #68ddf3)); stroke-width: 1.2; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.buffer-pipe-connector.is-lit .buffer-pipe-port-led { opacity: .95; }
+.buffer-pipe-connector.is-receiving .buffer-pipe-port-pulse { opacity: var(--connector-pulse, .7); transform: scale(calc(1 + var(--connector-pulse, .7) * .65)); }
+.buffer-pipe-connector.is-arrived .buffer-pipe-port-led { opacity: 1; filter: drop-shadow(0 0 5px var(--pipe-state-color, var(--pipe-color, #68ddf3))); }
+.buffer-pipe-connector.is-arrived .buffer-pipe-port-pulse { opacity: .75; transform: scale(1.55); }
+.buffer-pipe-connector--branch .buffer-pipe-port-led { fill: #89efff; }
+
 @keyframes animated-flow-dash {
   to { stroke-dashoffset: -0.15; }
 }
@@ -114,3 +153,13 @@
   .animated-flow-components { gap: 0.3rem; padding-inline: 0.5rem; }
   .animated-flow-component { font-size: 0.78rem; }
 }
+
+/* Material stays blue; data light alone carries the educational state. */
+.buffer-data-pipeline { --pipe-state-color: var(--pipe-color, #ffc857); }
+.buffer-data-pipeline[data-pipeline-state="IDLE"] { --pipe-state-color: #35c8ff; }
+.buffer-data-pipeline.is-arrived { --pipe-state-color: #3ee6a0; }
+.buffer-pipe-connector { --pipe-state-color: var(--pipe-color, #ffc857); }
+.buffer-pipe-connector .buffer-pipe-port-led { fill: #63d9f5; }
+.buffer-pipe-connector.is-lit .buffer-pipe-port-led { fill: var(--pipe-state-color); }
+.buffer-pipe-connector.is-arrived { --pipe-state-color: #3ee6a0; }
+.buffer-pipe-connector.is-arrived .buffer-pipe-port-led { fill: #3ee6a0; }

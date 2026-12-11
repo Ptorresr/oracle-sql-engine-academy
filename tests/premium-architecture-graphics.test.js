@@ -1,0 +1,13 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),c={globalThis:{}};
+for(const f of ['content/oci-reference-architectures.js','renderer/buffer-cache-scene.js','renderer/premium-graphics-components.js','renderer/premium-execution-scene.js','renderer/premium-concept-graphics.js','renderer/premium-architecture-graphics.js','renderer/architecture-canvas-renderer.js'])vm.runInNewContext(fs.readFileSync(f,'utf8'),c);
+const R=c.globalThis.OraclePremiumArchitectureGraphics;let routes=0;
+for(const a of c.globalThis.oracleReferenceArchitectures){const before=JSON.stringify(a),l=R.layout(a),svg=c.globalThis.OracleArchitectureCanvasRenderer.render(a,{selectedNodeId:a.nodes[0].id,activeNodeIds:[a.nodes[0].id]});
+ for(const n of a.nodes)assert.ok(svg.includes(`data-architecture-node="${n.id}"`));
+ for(const e of a.edges){const p=R.connection(l.positions.get(e.source),l.positions.get(e.target),l.positions,l.width,l.height);assert.ok(p,`${e.id} has a routed connection`);assert.ok(svg.includes(`data-architecture-edge="${e.id}"`));
+  for(let i=1;i<p.length-2;i++){const x=p[i],y=p[i+1];assert.ok(x[0]===y[0]||x[1]===y[1]);for(const n of l.positions.values())assert.ok(!(x[0]===y[0]?x[0]>n.x-10&&x[0]<n.x+255&&Math.max(x[1],y[1])>n.y-34&&Math.min(x[1],y[1])<n.y+105:x[1]>n.y-34&&x[1]<n.y+105&&Math.max(x[0],y[0])>n.x-10&&Math.min(x[0],y[0])<n.x+255),'Route avoids component body');}routes++;}
+ assert.equal(JSON.stringify(a),before,'Visual layout does not mutate graph');assert.ok(!/<line(?:\s|>)/.test(svg));assert.ok(svg.includes('role="button"'));
+}
+const empty=R.render({name:'Empty',nodes:[],edges:[]});assert.ok(empty.includes('Sin componentes declarados'));assert.ok(!empty.includes('data-architecture-node='));console.log(`Premium architecture: ${routes} declared connections avoid components, graph IDs/selection preserved, no invented nodes or traffic.`);
+
+const custom={name:'Moved',nodes:[{id:'n',label:'Moved node',zone:'APPLICATION',position:{x:900,y:900}}],edges:[]};assert.equal(R.layout(custom).positions.get('n').x,900);assert.equal(R.layout(custom).positions.get('n').y,900);
+const overlap={name:'Overlap',nodes:[{id:'a',label:'A',zone:'APPLICATION',position:{x:500,y:200}},{id:'b',label:'B',zone:'APPLICATION',position:{x:500,y:200}}],edges:[{id:'ab',source:'a',target:'b',relationship:'LOGICAL'}]};const overlapSvg=R.render(overlap);assert.ok(overlapSvg.includes('data-architecture-edge="ab"'));assert.ok(overlapSvg.includes('Relaciones sin espacio'),'Overlapping manual layout preserves selectable model relationship instead of drawing through components');
