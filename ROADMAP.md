@@ -6,7 +6,7 @@ Cada sprint conserva la experiencia previa, entrega valor visible en GitHub Page
 
 ## Sprint 9 — Premium Visual Execution & Data Flow
 
-**Estado vigente — READY para publicación (11-12-2026).** S9-A01/A02 preservados; S9-A03/A04 cerrados con seis paneles Comparison premium, operador activo por evento y CI de todas las suites. Ver [auditoría definitiva](docs/SPRINT9_PUBLICATION_AUDIT.md). Commit, push y PR autorizados en `feature/visual-data-flow`; sin merge, main directo ni Sprint 10.
+**Estado vigente — INTEGRADO Y PUBLICADO (11-12-2026).** Sprint 9 se integró por Squash and Merge del [PR #12](https://github.com/Ptorresr/oracle-sql-engine-academy/pull/12), commit funcional `cdfff0b4e5500a8a4f041ce17d5fe6486c3c1ff3`. GitHub Pages completó el despliegue de ese commit y la [aplicación pública](https://ptorresr.github.io/oracle-sql-engine-academy/) fue validada directamente en Chrome. 116 archivos integrados; rama `feature/visual-data-flow` conservada. No se inicia Sprint 10.
 
 - 9.1 / 9.2.1 / 9.2.2: diseños premium conservados; callbacks de Presentation integrados sin alterar sus motores.
 - 9.2.3 / 9.2.4: Sort Merge y comparación de los tres métodos sobre resultados equivalentes, con geometría común y estados por track.
@@ -16,7 +16,9 @@ Cada sprint conserva la experiencia previa, entrega valor visible en GitHub Page
 - 9.5 / 9.6: What-If A/B independiente y Visual Execution Inspector, con el timeline original.
 - 9.7: 15 capítulos revisados, catálogo premium, cinco flujos AI, arquitectura, Hash original, snapshots narrativos y Presentation Mode integrados.
 
-54 suites Node pasan (53 previas y una nueva de conservación de escenas Comparison). Chrome revalida 12 fuentes, 30 rutas, 15 capítulos, seis JOINs, 1.414 posiciones nativas y 20 en Presentation, 375/768/1440, ambos temas, reduced motion y ocultación real. CI reutiliza Node del runner y ejecuta todas las suites; el PR registra sus resultados reales. Persisten pausas ocasionales documentadas, sin extrapolación a móvil físico. Los checkpoints previos son históricos.
+54/54 suites Node pasan después del merge en main; 164 JS y dos inline con sintaxis válida, recursos locales, secretos y diff revisados. En la web pública: 15 capítulos, 30 rutas, seis JOIN, 12 fuentes Presentation/Inspector, controles y cancelación por navegación correctos; 1.414 posiciones nativas +20 Presentation sin error de centro reportado. Los 133 archivos runtime publicados responden HTTP 200 y coinciden byte por byte con el commit integrado. Evidencias y seis capturas reales fuera del repositorio en `/tmp/academy-sprint9-release/`.
+
+**Límites preservados:** pausas ocasionales de cadencia, indicador de memoria alta de Chrome y mediciones limitadas al entorno evaluado. Sin validación en móviles físicos ni certificación WCAG exhaustiva; arranque frío offline no garantizado. Los checkpoints de auditoría anteriores conservan su corte previo a publicación.
 
 **Pendientes futuros, no implementados como laboratorios/modelos dedicados:** B-Tree y ROWID físicos, Index Unique Scan, Index Range Scan, subconsultas, CTEs y funciones de ventana. Su ausencia no se disfraza mediante primitivas gráficas u operadores de planes importados.
 
