@@ -15,6 +15,7 @@
     ['select-ai-flow','Select AI','SQL predefinido, políticas y resultado simulado.','SIMULATED AI'],
     ['rag-architecture','RAG Architecture','Chunks y recuperación autorizada, sin llamadas a modelos.','SIMULATED AI'],
     ['agentic-workflows','Agentic Workflows','Selección y autorización de herramientas predefinidas; ninguna se ejecuta.','SIMULATED AI'],
-    ['architecture-explorer','Architecture Explorer','Grafo editable y relaciones declaradas, sin tráfico real.','ARCHITECTURE']
+    ['architecture-explorer','Architecture Explorer','Grafo editable y relaciones declaradas, sin tráfico real.','ARCHITECTURE'],
+    ...(globalThis.oracleMasterReleaseCatalog?.active()||[]).map(m=>[m.variants[0].route,m.title,m.why,'MASTER RELEASE'])
   ].map(([route,title,description,group])=>Object.freeze({route,title,description,group})));
 })();

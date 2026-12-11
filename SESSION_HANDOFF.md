@@ -1,5 +1,19 @@
 # Session Handoff — Oracle SQL & AI Database Engine Academy
 
+
+## Master Release A–H — cierre integral vigente (11-12-2026)
+
+**Estado: implementado, READY WITH CONDITIONS para revisión en PR.** Rama `feature/academy-master-release`,base/main `b4c0ce811c32673e84ad4137411a2aef303e6c34`. Las secciones de sprints y checkpoints inferiores son registros históricos;no sustituyen este cierre.
+
+- A–G entregados en siete commits recuperables;H consolida integración,correcciones de QA y documentación.22 capítulos,62 variantes nuevas/69rutas nuevas,19 fuentes Presentation y21 contextos. Se preservan15 capítulos,seisJOIN,motores/PNG S9. Sin dependencias/backend/SQL/LLM reales.
+- 64/64 suites locales;191JS+2inline sintácticamente correctos.153timelines/4.019movimientos/4.851segmentos en Node.8.118posiciones Master nativas/error0;1.046regresión S9+20Presentation/error0;histórico1.434preservado por separado.
+- QA real:42viewport-temas a375/768/1440,192muestras seguidas,28challenges,57navegaciones rápidas,Back/Forward,Pause/Resume/pasos/reset/velocidad/selección,19Presentation,Inspector y seisJOIN. Reduced motion nativo y teclado/foco modal. PX/Tuning se detienen al ocultar pestaña y no reanudan.
+- Auditoría:148referencias locales válidas;31archivos protegidos S9/PNG intactos;12gráficos10.726.392bytes,no nuevos binarios. Sin secretos detectados,medios QA en Git,marcadores de merge ni llamadas runtime externas. Fetch confirmó origin/main esperado.
+- Condiciones:cadencia ocasional,1longtask53ms en Tuning/2s,Chrome indicó hasta1,1GB tras QA completo. Mediciones locales,no móvil físico/WCAG exhaustiva/offline frío/perfil prolongado. Modelos acotados,no implementación física Oracle ni intérprete SQL general.
+- Evidencia externa:`/tmp/academy-master-release/`. App local:`http://127.0.0.1:8765/#dashboard`;progreso original restaurado,pausada1×,tema claro/zoom previo80%,sin DevTools/helpers después de la revisión.
+- Consultar [modelos](docs/MASTER_RELEASE_MODELS.md),[validación](docs/MASTER_RELEASE_VALIDATION.md),[auditoría](docs/MASTER_RELEASE_PUBLICATION_AUDIT.md),[registro](docs/MASTER_RELEASE_PROGRESS.md),[inventario](docs/MASTER_RELEASE_INVENTORY.md). Push/PR/CI finales se registran en la auditoría. No hacer merge sin aprobación final;la versión pública sigue siendo S9.
+
+
 ## Sprint 8.7 — Database Performance Integration & Final QA
 
 - **Fecha:** 2026-11-20
@@ -899,3 +913,7 @@ Chrome detectó y se corrigió un conflicto de selector: el texto del panel data
 63/63 suites (repetir tras cierre H), responsive 375/768/1440 en claro/oscuro sin overflow. Pause/Resume/Reset, sync/independiente, B inmutable al configurar A, gate NO COMPARABLE, análisis de texto sin HTML inyectado y navegación pausada. Captura `/tmp/academy-master-release/tuning-access.png`. Todos A–G implementados en rama; no push todavía.
 
 **Pendiente H:** actualizar catálogo/portada que conserva textos S9 de brecha de índices; enriquecer resultados legibles/plan conceptual sincronizado si procede; documentación global (PROJECT_CONTEXT/ROADMAP/ARCHITECTURE/PREMIUM_CONTRACT/modelos/auditoría), pruebas de integración/rutas/recursos y CI existente (ya usa tests/*.test.js), QA completo de 22 capítulos/62 variantes + siete rutas principales nuevas, 19 fuentes Presentation al montar todos, lifecycle/BackForward/visibility/rapidnav, Inspector/challenges/teclado/reduced, escritorio/tablet/móvil, medición real de rendimiento, regresión S9 y baseline de 1.434. Escaneo secretos, diff/check/inventario, commits H, fetch/conflictos y auditoría final. Si favorable, push feature/academy-master-release y PR consolidado, CI real. No merge sin autorización final. Dejar localhost catálogo con todos pausados/1×, sin DevTools/QA helpers. Documentar límites reales (sin DB, subset numérico, memoria en grupos, muestras S9, sin físico móvil/WCAG/offline certificado).
+
+### Master Release — H en curso, no publicación todavía
+
+El checkpoint operativo ampliado y los próximos pasos exactos están en `docs/MASTER_RELEASE_PROGRESS.md` (sección final). 64/64 suites; CTE antes/después fortalecidas con evaluadores independientes y fases reales del modelo. 8.118 posiciones Master nativas sin error; 69 rutas Master, 22 capítulos, 19 fuentes Presentation montadas y 21 contextos; integración (146 recursos, IDs/ARIA), lifecycle nuevo7 y S9 12 correctos. Últimos ajustes de escala SVG/encuadre, contraste y defaults Tuning requieren recarga y QA restante; no declarar READY todavía. Documentación global/auditoría/commit H/push/PR/CI siguen pendientes. No merge sin aprobación final.

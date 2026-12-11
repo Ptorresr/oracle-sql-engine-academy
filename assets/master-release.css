@@ -45,3 +45,33 @@ html[data-theme=light] .master-chapter [data-master-feedback] { color:#254660; }
 .master-tuning-lab [data-comparison] { border-left:4px solid #ffc857;padding:.8rem; }
 .master-tuning-lab [data-diagnosis] article { border-left:3px solid #67e8f9;padding:.4rem 1rem;margin:.8rem 0; }
 .master-tuning-lab :is([data-phase],[data-plan-provenance]) { line-height:1.7;overflow-wrap:anywhere; }
+.master-plan { display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0; }
+.master-plan button[aria-pressed=true] { border-color:#ffc857!important;box-shadow:inset 0 -3px #ffc857,0 0 10px #ffc85744; }
+.master-chapter [data-master-expected] table,.master-tuning-lab [data-expected] table,.master-tuning-lab [data-output] table { min-width:480px; }
+/* Explicit grid surfaces preserve contrast inside both Redwood themes. */
+.master-chapter .premium-scroll table { background:#071c2e;color:#def1fb; }
+.master-chapter .premium-scroll caption { background:#0d2539;color:#def1fb;padding:.8rem;text-align:left; }
+.master-chapter .premium-scroll td { background:#071c2e;color:#def1fb;border-color:#4c6d84; }
+.master-chapter .premium-scroll th { background:#18364d;color:#e7f7ff;border-color:#64889f; }
+.master-use-cases article { color:#d6e9f5; }
+.master-chapter .master-use-cases article h4 { color:#e1f5ff!important; }
+.master-chapter .master-reference a { color:#9aeaff;text-decoration:underline; }
+html[data-theme=light] .master-chapter .master-reference a { color:#07547f; }
+.master-forms { display:grid;grid-template-columns:minmax(0,1fr);gap:1rem;margin:1rem 0; }
+.master-forms[hidden] { display:none; }
+.master-forms figure { margin:0;padding:.8rem;border:1px solid #537a92;border-radius:10px;background:#0c2235;color:#dbf3ff; }
+.master-forms figure.is-active { border-color:#ffc857;box-shadow:0 0 12px #ffc85733; }
+.master-forms svg { display:block;min-width:780px;width:100%; }
+.master-forms figcaption { padding:.8rem 0;line-height:1.6; }
+/* Larger master diagrams retain readable labels in the shared Presentation Mode. */
+.presentation-mode .master-presentation-stage { height:clamp(390px,65vh,800px);aspect-ratio:auto;overflow:auto;max-height:800px; }
+.presentation-mode .master-presentation-stage .premium-execution-svg { width:var(--master-scene-width)!important;min-width:var(--master-scene-width)!important;height:auto!important;max-width:none; }
+.master-presentation-stage .premium-row-label { font-size:14px!important; }
+@media(prefers-reduced-motion:reduce){.master-presentation-stage *{animation:none!important;transition:none!important;scroll-behavior:auto!important;}}
+/* Natural aspect ratio prevents letterboxing from shrinking labels or offsetting follow. */
+.master-chapter .premium-execution-svg { width:var(--scene-content-width,1450px)!important;min-width:var(--scene-content-width,1450px)!important;height:auto!important;max-width:none; }
+.master-chapter .premium-stage.is-overview { height:auto;max-height:none;min-height:0;aspect-ratio:auto; }
+.master-chapter .premium-stage.is-overview>svg { width:100%!important;min-width:0!important;height:auto!important;max-width:none; }
+.master-chapter [data-action=view][aria-pressed=true],.master-chapter [data-overview][aria-pressed=true] { border-color:#ffc857!important; }
+
+.master-chapter [data-track-phase] { color:#d1ecff;font-weight:600; }

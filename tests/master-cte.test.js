@@ -9,3 +9,5 @@ const cyclic=run(d,'recursive',{cycle:'cyclic',maxDepth:12});assert.ok(cyclic.an
 const grouped=run(d,'multiple');assert.equal(grouped.results.reduce((n,r)=>n+r.values.n,0),d.rows.filter(r=>r.salary!==null&&r.salary>=150).length);
 }
 console.log('CTEs: 3 datasets × 8 variants, inline/materialized equivalence, semijoin multiplicity, groups, recursive depth and branch-specific CYCLE termination passed.');
+
+for(const v of ['pushdown','merging','unnesting']){const t=run(D[0],v);assert.ok(t.events.findIndex(e=>e.type==='TRANSFORMATION_BEFORE')<t.events.findIndex(e=>e.type==='TRANSFORMATION_AFTER'));assert.equal(t.analysis.evaluations,2);assert.equal(JSON.stringify(t.analysis.after),JSON.stringify(t.results));if(v!=='unnesting')assert.ok(t.analysis.projectionRowsBefore>t.analysis.projectionRowsAfter);else assert.ok(t.events.some(e=>e.type==='SEMIJOIN_KEY_SET'));}

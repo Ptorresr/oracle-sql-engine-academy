@@ -1,25 +1,27 @@
 # Oracle SQL & AI Database Engine Academy
 
-Proyecto educativo estático para GitHub Pages: SQL avanzado, arquitectura del motor Oracle, simulaciones y laboratorios de IA.
+Academia estática para aprender SQL, planes e internos de Oracle mediante modelos educativos deterministas y gráficos premium interactivos. HTML/CSS/JavaScript/SVG locales, sin dependencias de runtime externas, backend, conexión a Oracle ni ejecución real de SQL/LLM.
 
-## Estado
-**Scaffold inicial** con una demo HTML preexistente en `index.html`. El motor Anatomy, las animaciones físicas de bloques y la IA generativa real **aún no están integrados**. Los módulos de IA presentes en la demo son simulaciones/reglas locales, no llamadas a un LLM.
+La [versión pública](https://ptorresr.github.io/oracle-sql-engine-academy/) conserva Sprint9. La rama `feature/academy-master-release` propone22 capítulos: los15 existentes +índices,subconsultas,CTEs,analíticas,agregación,PX y tuning.62 variantes nuevas,19 fuentes Presentation/Inspector y64 suites Node. El Master requiere revisión y merge antes de anunciarse como publicado.
 
-## Publicación en GitHub Pages
-1. Crea un repositorio nuevo y sube los archivos a `main`.
-2. En Settings > Pages selecciona Deploy from a branch, `main`, `/ (root)`.
-3. Abre `https://TU_USUARIO.github.io/NOMBRE_REPO/`.
-4. No incluyas credenciales, conexiones SQLcl ni claves de API en el repositorio.
+## Probar localmente
 
-## Trabajo recomendado
-Usa **Codex** para implementar y probar el repositorio (código, animaciones, pruebas, Git). Usa **ChatGPT** para definir experiencias didácticas, casos de uso, contenido, revisión conceptual y criterios de aceptación. Mantén las decisiones en `docs/`.
+Desde la raíz:
 
-## Próximos hitos
-- M1: Layout estilo OCI PoC RunBook + sistema de diseño y navegación.
-- M2: Simulador HASH JOIN con timeline, Play/Pause/Step, vistas Developer/DBA/Internals y métricas marcadas como ficticias.
-- M3: NESTED LOOPS, SORT MERGE y comparación con HASH JOIN.
-- M4: Laboratorios AI Vector Search, Select AI y RAG simulados.
-- M5: importador de planes DBMS_XPLAN y visualización con datos reales suministrados por el usuario.
-- M6: pruebas, accesibilidad, rendimiento y despliegue continuo.
+```sh
+python3 -m http.server 8765 --bind 127.0.0.1
+node --test tests/*.test.js
+```
 
-Ver `docs/PROJECT_BRIEF.md`, `docs/ARCHITECTURE.md`, `docs/BACKLOG.md`.
+Abrir [el catálogo local](http://127.0.0.1:8765/#dashboard). Play/Pause/Resume, pasos,Reset,velocidad y selección comparten el timeline de cada track. Reduced motion conserva controles manuales; las escenas permiten panorama/seguimiento y vista completa.
+
+Los contadores y estrategias son educativos;no son métricas Oracle ni decisiones del CBO. Planes pegados se analizan localmente con origen no verificado y no se ejecutan ni transmiten. Anatomía física exacta,SQL arbitrario,WCAG exhaustivo,móvil físico y arranque frío offline no son garantías de esta versión.
+
+## Documentación
+
+- [Modelos y alcance](docs/MASTER_RELEASE_MODELS.md).
+- [Validación real](docs/MASTER_RELEASE_VALIDATION.md) y [auditoría de publicación](docs/MASTER_RELEASE_PUBLICATION_AUDIT.md).
+- [Arquitectura](docs/ARCHITECTURE.md),[contrato premium](docs/PREMIUM_VISUAL_CONTRACT.md),[inventario](docs/MASTER_RELEASE_INVENTORY.md).
+- [Roadmap](ROADMAP.md),[contexto](PROJECT_CONTEXT.md),[handoff](SESSION_HANDOFF.md).
+
+GitHub Pages sirve la raíz de main. No incorporar credenciales ni archivos multimedia de QA. La CI existente ejecuta sintaxis JavaScript y todas las pruebas `tests/*.test.js` en push y Pull Request.

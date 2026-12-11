@@ -1,23 +1,28 @@
-# Master Release — checkpoint operativo
+# Master Release — registro consolidado A–H
 
-Base `b4c0ce811c32673e84ad4137411a2aef303e6c34`, rama `feature/academy-master-release`. Solicitud aceptada: desarrollar íntegramente bloques A–H, sprints 10–16, secuencialmente, sin aprobaciones por módulo. Push/PR consolidados al completar; no merge sin aprobación final.
+Base `b4c0ce811c32673e84ad4137411a2aef303e6c34`;rama `feature/academy-master-release`. A–H implementados. Auditoría **READY WITH CONDITIONS** para revisión/publicación de rama;merge solo con aprobación final. Este documento sustituye los checkpoints intermedios, no los resultados históricos de S9.
 
-## Estado
+| Bloque | Entrega | Commit funcional local |
+| --- | --- | --- |
+| A | Índices/accesos,base semántica e integración incremental |856ca1e|
+| B | Subconsultas y lógica ternaria |ad9585f|
+| C | CTE,recursión y transformaciones |21ff633|
+| D | Analíticas y frames |d90c85f|
+| E | Agregados y parciales TEMP acotados |fa29641|
+| F | QC/PX/TQ y distribución con procedencia |2bf6408|
+| G | Diagnóstico y What-If A/B integrado |6816808|
+| H | Integración22 capítulos,62variantes,QA/documentación/auditoría |Cierre en el historial de esta rama|
 
-- Foundation: integrada para los módulos habilitados. Metadatos de siete capítulos nuevos; semántica SQL compartida; eventos con snapshots; montaje perezoso sobre PremiumLabRuntime/ExecutionScene/PlaybackLifecycle existentes.
-- A Index & Access: modelo e integración implementados (10 variantes / 3 datasets). 56/56 suites previas a la prueba de integración nueva; navegador: 785 posiciones nativas, error cero, Pause/Resume, Previous/Next/Reset/velocidad y responsive 375/768/1440 en temas claro/oscuro. Reduced motion y navegación rápida se repetirán globalmente.
-- B Subqueries: 9 variantes / 108 combinaciones semánticas, tres datasets. 58/58 suites. Chrome: 1.355 posiciones (271 transferencias), error cero; Pause/Resume y pausa al navegar; 375/768/1440 en ambos temas sin overflow. Conjunto interno completo visible en Developer.
-- C CTE/Transformations: ocho variantes implementadas; 59/59 suites. Equivalencia inline/materialized, semijoin y formas simples; recursión con profundidad/CYCLE. Chrome: 890 posiciones, error cero; Pause/Resume y navegación pausada; responsive/temas sin overflow.
-- D Analytic/Frames: 11 funciones, ROWS/RANGE y límites implementados; 60/60 suites. 66 combinaciones función/dataset/frame + 32 límites; Chrome 1.210 posiciones/error cero; controles/lifecycle/responsive/temas correctos en alcance comprobado.
-- E Aggregation: Hash/Sort, cinco agregados, DISTINCT/HAVING, grupos NULL y parciales TEMP explícitos. 61/61 suites; equivalencia entre presupuestos/algoritmos, DISTINCT global. Chrome: 940 posiciones con TEMP reverse/error cero; controles, navegación y responsive/temas correctos.
-- F Parallel Execution: QC, dos sets DOP 2/4, TQ, HASH/BROADCAST/RANGE y comparación local explícita. 62/62 suites; equivalencia serial, multiplicidad y procedencia de copias. Chrome 815 posiciones/error cero (incluye cuatro flujos), controles/lifecycle y seis viewport/temas sin overflow.
-- G Tuning/What-If/Challenges: once casos A/B, parser/analyzer, cuatro niveles de challenge y diagnósticos con procedencia. 63/63 suites; 33 pares caso/dataset. Chrome: 22 tracks y sus posiciones verificadas sin error; independencia de timeline/SVG, comparabilidad, Pause/Resume/Reset, navegación, parser seguro y responsive/temas.
-- H integración/QA/publicación rama: pendiente.
+## Resultado comprobado
 
-## Decisiones vinculantes
+64/64 suites locales;191 JS+2inline válidos;148 referencias locales;31 archivos protegidos S9/PNG con hash intacto. Geometría Node153timelines/4.019movimientos/4.851segmentos. Chrome8.118posiciones Master/error0 +regresión S91.046 y20Presentation/error0. Histórico S91.434 preservado por separado.
 
-22 capítulos al terminar; conservar los primeros 15 y todas las rutas S9. Nuevos modelos en simulation/, contenido en content/, proyección premium en renderer/ y adaptación UI en ui/. No alterar los motores S9. Una secuencia lógica por track; estado de recepción solo al llegar. Claves/ROWID del modelo no son direcciones Oracle reales; costes/tiempos reales no se calculan. Las funciones analíticas que no admiten ventana no mostrarán una cláusula frame SQL inválida. FFS sin orden garantizado; broadcast de entrada pequeña no multiplica por DOP los resultados del JOIN. Fuentes oficiales en docs/MASTER_RELEASE_SOURCES.md. No incorporar el tracker externo de la skill de productos: contradice el contrato local y no está autorizado.
+22capítulos/44enlaces catálogo-tour/69rutas nuevas/19fuentes Presentation/21contextos.42viewport-temas/192muestras de seguimiento sin clipping de paquete;reduced motion nativo7+12;28challenges correctos;57navegaciones rápidas;Back/Forward;pausa al ocultar PX/Tuning;teclado nativo y foco modal. Preserva los15capítulos,seisJOIN y motores S9.
 
-## Evidencia y continuidad
+En H se corrigieron escala/contraste,cursor Skip estable,CTE antes/después evaluadas de forma independiente,selector de fase aislado por track,comparaciones sin confusores default y geometrías congeladas. La cámara completa/seguimiento no cambia el modelo. Se reutilizan recursos premium existentes;sin dependencias ni PNG nuevos.
 
-Baseline SHA-256 S9: `/tmp/academy-master-release/sprint9-baseline.json`. QA multimedia y datos temporales fuera del repositorio. Actualizar este archivo y SESSION_HANDOFF al cerrar cada bloque; documentar únicamente validaciones ejecutadas. No reconstruir trabajo completado ni volver a pedir autorizaciones ya dadas.
+## Condiciones y evidencia
+
+Pausas ocasionales locales,un longtask53ms en muestra Tuning,indicador Chrome alto hasta1,1GB tras QA intensivo. Sin garantía móvil físico,WCAG exhaustiva,offline frío ni perfil largo. No SQL/Oracle/CBO/LLM reales. [Validación](MASTER_RELEASE_VALIDATION.md),[modelos](MASTER_RELEASE_MODELS.md),[auditoría](MASTER_RELEASE_PUBLICATION_AUDIT.md),[inventario](MASTER_RELEASE_INVENTORY.md).
+
+Evidencias reales y logs fuera del repositorio: `/tmp/academy-master-release/`. Catálogo local abierto,progreso original restaurado,simulaciones pausadas1×. Siguiente paso autorizado: push consolidado/PR/CI;después revisión integral del usuario. No merge ni despliegue Master hasta aprobación final.

@@ -12,7 +12,7 @@
     else return globalThis.OraclePremiumSortMergeRenderer.project(s,base,index,p);
     return {...v,routes,output:v.state.output,limit:t.limit};
   }
-  function mount(stage,getTrack,onSelect){const track=getTrack(),t=track.timeline,s=t.nativeScenario,base=t.nativeTimeline;
+  function mount(stage,getTrack,onSelect){const track=getTrack(),t=track.timeline,s=t.nativeScenario,base=t.nativeTimeline;if(!t.nativeKind&&stage.closest('.presentation-figure')){stage.classList.add('master-presentation-stage');stage.style.setProperty('--master-scene-width',project(t,track.index,track.progress).bounds.width+'px');}
     if(t.nativeKind==='join'&&base.algorithm==='nested')return globalThis.OracleNestedLoopsRenderer.mount(stage,s,base,track.index,track.progress,onSelect);
     if(t.nativeKind==='join'&&base.algorithm==='hash')return globalThis.OraclePremiumHashJoinRenderer.mount(stage,hashScenario(s),base,track.index,track.progress,onSelect);
     return globalThis.OraclePremiumExecutionScene.mount(stage,p=>{const current=getTrack();return project(current.timeline,current.index,p);},{progress:track.progress,boundsAwareFollow:!t.nativeKind,onSelect});

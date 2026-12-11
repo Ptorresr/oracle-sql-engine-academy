@@ -32,8 +32,11 @@
     const required=new Set(t.events.flatMap(e=>e.moves.map(m=>`${m.source}--${m.target}`)));
     for(const key of required){if(key==='temp--memory')continue;if(!pairs.has(key))throw Error(`Una conexión requiere geometría explícita: ${key}`);}
     // Structural edges and actual event transport share these exact authored paths.
-    const routes=[...pairs].map(([id,r])=>({...globalThis.OraclePremiumExecutionScene.route(id,r.sourceNode,r.targetNode,r.points,[...new Set(t.events.filter(e=>e.moves.some(m=>`${m.source}--${m.target}`===id||(id==='memory--temp'&&m.source==='temp'&&m.target==='memory'))).map(e=>e.type))]),kind:r.kind,points:r.points,label:`${r.sourceNode} → ${r.targetNode}${r.kind==='dependency'?' · control lógico, sin filas':''}`}));
-    const result={nodes,routes,width,height};cache.set(t,result);return result;
+    const routes=[...pairs].map(([id,r])=>{
+      const transported=t.events.flatMap(e=>e.moves.filter(m=>`${m.source}--${m.target}`===id||(id==='memory--temp'&&m.source==='temp'&&m.target==='memory')).map(m=>({event:e.type,type:m.type||'data-row'}))),types=[...new Set(transported.map(m=>m.type))],objectType=types[0]||(r.kind==='probe'?'search-key':r.kind==='reference'?'rowid-reference':r.kind==='dependency'?'diagnostic-relation':'data-row');
+      return {...globalThis.OraclePremiumExecutionScene.route(id,r.sourceNode,r.targetNode,r.points,[...new Set(transported.map(m=>m.event))],objectType),kind:r.kind,points:r.points,objectTypes:types.length?types:[objectType],transportField:objectType==='search-key'?'probeIds':objectType==='diagnostic-relation'?null:objectType==='data-block'?'blockIds':'rowIds',label:`${r.sourceNode} → ${r.targetNode}${r.kind==='dependency'?' · control lógico, sin filas':''}`};
+    });
+    const result=C.freeze({nodes,routes,width,height});cache.set(t,result);return result;
   }
   const format=r=>r.label||`${r.staff_id??r.id} · ${r.dept??'NULL'} · ${r.salary??'NULL'}`;
   function project(_scenario,t,index,progress){
