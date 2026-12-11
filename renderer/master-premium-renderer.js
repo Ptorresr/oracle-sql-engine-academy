@@ -41,6 +41,7 @@
     let routes=g.routes;if(ev.moves.some(m=>m.source==='temp'&&m.target==='memory'))routes=routes.map(r=>r.id==='memory--temp'?{...r,direction:'reverse',sourceNode:'temp',targetNode:'memory'}:r);
     const activeSet=new Set(ev.active),nodes=g.nodes.map(n=>{
       let rows=(s.nodes[n.id]||[]).map(r=>typeof r==='string'?{id:r,label:r}:r);
+      rows=rows.map(r=>({...r,active:r.active||ev.rowIds.includes(r.id)||r.originIds?.some(id=>ev.rowIds.includes(id))}));
       if(n.id==='input'||n.id==='table')rows=t.rows.map(r=>({id:r.id,rowId:r.id,label:format(r),active:ev.rowIds.includes(r.id)}));
       if(n.id==='reference')rows=t.reference.map(r=>({id:r.id,rowId:r.id,label:format(r),active:ev.rowIds.includes(r.id)}));
       if(n.id==='results')rows=s.output.map(r=>({id:r.id,rowId:r.originIds?.[0]||r.id,label:r.label||`${r.id} · ${JSON.stringify(r.values||{})}`,received:true}));

@@ -881,3 +881,10 @@ Once funciones analíticas con identidad original, particiones, empate/ranking, 
 Hash/Sort Group By, COUNT/SUM/AVG/MIN/MAX, DISTINCT global y HAVING. Memoria en unidades de grupos, FIFO de parciales reales y fase de combinación por clave con TEMP_WRITE/READ e identidades persistentes. No se presenta la fórmula de HASH_JOIN del motor S9 como agregación. Sort finaliza grupos contiguos y excluye explícitamente el coste/memoria del orden previo. Tubo TEMP alineado con datafilePort calibrado y recorrido inverso compartido; rutas genéricas reorganizadas para evitar cruces en la salida del engine.
 
 61/61 suites. Chrome 940 posiciones/error cero, pausa exacta/reanudación/salida pausada, 375/768/1440 claro/oscuro sin overflow. Captura `/tmp/academy-master-release/aggregate-temp.png`. Continuar F Parallel Execution, G Tuning, H integración/global QA. No push hasta auditoría favorable de todos los bloques.
+
+
+### Master Release — bloque F integrado
+
+QC, productores/consumidores, TQ declaradas, DOP 2/4, distribución HASH/BROADCAST/RANGE. Cada consumidor compara localmente con igualdad SQL ternaria; HASH de distribución no se confunde con algoritmo HASH JOIN. Asignación y hash/rangos locales documentados. BROADCAST crea copias identificadas solo de B; resultados preservan cada par serial, incluidos duplicados. Flujos simultáneos por ronda, enlaces de control QC sin paquetes.
+
+62/62 suites; 24 configuraciones y multiplicidad Warehouse 10 pares. Chrome: 815 posiciones/error cero, captura real de cuatro productores en `/tmp/academy-master-release/parallel-four-producers.png`; Pause/Resume/salida pausada y responsive/temas correctos. Siguiente G Masterclass con parser/analyzer y PairController existentes; luego H integral y PR.
