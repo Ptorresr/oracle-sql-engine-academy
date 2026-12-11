@@ -2,7 +2,7 @@
 
 Referencia aprobada por el usuario: **Buffer Cache & I/O, Sprint 9.1, 10 de diciembre de 2026**. Estándar obligatorio para nuevas visualizaciones y futuras migraciones. La autorización posterior de Sprint 9 permite las migraciones compatibles descritas en [validación final](SPRINT9_FINAL_VALIDATION.md). La aprobación de la dirección gráfica no equivale a revisión visual final de cada laboratorio nuevo.
 
-**Aplicación Master del estándar:** siete capítulos nuevos reutilizan la biblioteca/materiales premium; aprobación visual final del conjunto pendiente del usuario. [Validación real](MASTER_RELEASE_VALIDATION.md): 8.118 posiciones nuevas, error de centro cero. La evidencia histórica S9 de 1.434 posiciones se conserva separadamente.
+**Aplicación Master del estándar:** siete capítulos nuevos reutilizan la biblioteca/materiales premium; revisión visual final delegada completada y conjunto publicado mediante PR #14; sin nuevas migraciones autorizadas. [Validación real](MASTER_RELEASE_VALIDATION.md): 8.118 posiciones nuevas, error de centro cero. La evidencia histórica S9 de 1.434 posiciones se conserva separadamente.
 
 ## Extensiones Master obligatorias
 
@@ -124,4 +124,4 @@ Las tarjetas adaptan su contraste al tema; el espacio gráfico tecnológico cons
 
 ### Interiores semánticos Master
 
-La carcasa compartida no basta para distinguir operadores. Los interiores específicos se habilitan solo con metadatos `masterVisual`: límites de clave, resultado ternario, almacenamiento/frontera CTE, filas y bracket de frame, y acumuladores. Siempre se derivan del snapshot anterior durante tránsito y del recibido al100%;sin eventos o relojes nuevos. S9 sin esos metadatos conserva su markup. Las filas repetidas como referencia del operador mantienen rowId y se identifican como referencia lógica.
+La carcasa compartida no basta para distinguir operadores. Los interiores específicos se habilitan solo con metadatos `masterVisual`: límites de clave, resultado ternario, almacenamiento/frontera CTE, filas y bracket de frame, y acumuladores. Siempre se derivan del snapshot anterior durante tránsito y del recibido al100%; sin eventos o relojes nuevos. S9 sin esos metadatos conserva su markup. Las filas repetidas como referencia del operador mantienen rowId y se identifican como referencia lógica.

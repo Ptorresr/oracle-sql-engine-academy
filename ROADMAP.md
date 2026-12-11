@@ -4,15 +4,11 @@
 
 Cada sprint conserva la experiencia previa, entrega valor visible en GitHub Pages y no presenta métricas educativas como telemetría real. Las historias de simulación se aceptan solo si el modelo determinista, el contenido y las vistas sincronizadas están definidos antes del renderizado.
 
-## Master Release — Sprints 10–16 (implementado, en revisión)
+## Master Release — Sprints 10–16 (integrado y publicado)
 
-Revisión consolidada: [PR #14](https://github.com/Ptorresr/oracle-sql-engine-academy/pull/14), rama publicada sin merge. CI funcional 64/64 suites y 4/4 checks SUCCESS; ver la auditoría para los enlaces y el estado del cierre documental.
+**Publicado el 11-12-2026.** [PR #14](https://github.com/Ptorresr/oracle-sql-engine-academy/pull/14) MERGED, squash `652b36f178e24680c6b57ee4120d2f60847f9203`. Pages del squash y aplicación pública verificados; 150 runtime HTTP200/SHA idéntico. Rama feature conservada.65/65 suites después del merge y CI; 7 módulos nuevos/22 capítulos/62 variantes nuevas/69 rutas nuevas/19 fuentes Presentation.
 
-Rama `feature/academy-master-release`, base publicada `b4c0ce8`. Alcance aceptado: A) B-Tree, siete accesos e índices/ROWID/comparación; B) nueve semánticas de subconsulta y NULL; C) WITH, recursión y transformaciones; D) once analíticas y marcos; E) agregación Hash/Sort y HAVING; F) PX y distribución; G) diagnóstico, What-If y challenges integrados; H) catálogo/RunBook/Inspector/Presentation/QA global. La solicitud master del 11-12-2026 sustituye la indicación histórica de no iniciar Sprint 10.
-
-Modelos deterministas antes de animación; fuentes Oracle oficiales y límites documentados. Recursos y runtime locales; reutilizar controladores y gráficos premium. Validación incremental, commits recuperables por bloque y revisión consolidada al terminar. Se autoriza push y PR consolidados tras auditoría favorable; **merge requiere aprobación final**. [Registro de entrega](docs/MASTER_RELEASE_PROGRESS.md).
-
-A–H completos: siete capítulos nuevos, 62 variantes y 69 rutas nuevas, tres dominios sintéticos, 28 challenges de cuatro niveles y 19 fuentes Presentation. 64/64 suites locales, 8.118 posiciones nativas nuevas con error cero; regresión S9 adicional de 1.046 posiciones +20 Presentation sin error. [Modelos y límites](docs/MASTER_RELEASE_MODELS.md), [validación](docs/MASTER_RELEASE_VALIDATION.md), [auditoría](docs/MASTER_RELEASE_PUBLICATION_AUDIT.md). Se preserva main publicado; no se ejecuta merge sin aprobación final.
+La revisión final corrigió interiores específicos (3VL, frontera CTE, frame/acumuladores), límites de clave y subtítulos. Conserva motores/rutas,15 capítulos S9 y sus recursos premium. Persisten pausas de cadencia e indicador Chrome de memoria alta; sin móvil físico, WCAG exhaustiva ni garantía offline fría. [Auditoría publicada](docs/MASTER_RELEASE_PUBLICATION_AUDIT.md),[modelos](docs/MASTER_RELEASE_MODELS.md),[validación](docs/MASTER_RELEASE_VALIDATION.md),[inventario](docs/MASTER_RELEASE_INVENTORY.md). No comenzar módulos nuevos en este cierre.
 
 ## Sprint 9 — Premium Visual Execution & Data Flow
 
