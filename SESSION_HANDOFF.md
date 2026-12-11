@@ -864,3 +864,8 @@ Validación ejecutada: 56/56 suites antes de añadir prueba de integración (és
 Subconsultas no correlacionadas/correlacionadas/escalares, EXISTS/NOT EXISTS/IN/NOT IN/ANY/ALL. Conjuntos declarado, único, vacío y con NULL; escalar múltiple produce error explícito sin resultado parcial. Correlación rotulada lógica, sin imponer ejecución física por fila. Recepción individual de resultados internos y Developer con ambas entradas completas. Core.read conserva la fila recibida en el operador.
 
 58/58 suites (108 configuraciones específicas). Chrome: 1.355 posiciones, error cero, Pause/Resume y navegación pausada; 375/768/1440, claro/oscuro sin overflow. Captura `/tmp/academy-master-release/subqueries.png`. Continuar bloque C y después D–H. Las validaciones globales de teclado/reduced motion/Presentation siguen pendientes.
+
+
+### Master Release — bloque C integrado
+
+WITH, CTEs múltiples/dependientes, dos referencias UNION ALL (inlining/materialización conceptual), recursión Oracle con SEARCH/CYCLE y profundidad acotada; pushdown/view merging para proyección simple y unnesting a semijoin, sin prometer decisiones del CBO. 59/59 suites; equivalencia por valores/identidad, duplicados, terminación y ciclos. Chrome: 890 posiciones/178 transferencias/error cero; controles, pausa al navegar, responsive/temas como B. Captura `/tmp/academy-master-release/cte-recursive.png`. Siguiente: D analíticas y marcos, después E–H.
