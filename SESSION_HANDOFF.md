@@ -874,3 +874,10 @@ WITH, CTEs múltiples/dependientes, dos referencias UNION ALL (inlining/material
 ### Master Release — bloque D integrado
 
 Once funciones analíticas con identidad original, particiones, empate/ranking, NTILE con reparto de resto, vecinos, frames ROWS/RANGE numéricos ASC y límites explícitos. SQL filtra salary IS NOT NULL antes de OVER; RANGE compara unidades del salario y peers, ROWS posiciones con desempate staff_id. No se atribuyen frames a ranking/vecinos. 60/60 suites; Chrome 1.210 posiciones/error cero, controles y salida pausada, seis combinaciones viewport/tema sin overflow. Captura `/tmp/academy-master-release/window-frame.png`. Continuar E agregación/TEMP explícito y luego F–H.
+
+
+### Master Release — bloque E integrado
+
+Hash/Sort Group By, COUNT/SUM/AVG/MIN/MAX, DISTINCT global y HAVING. Memoria en unidades de grupos, FIFO de parciales reales y fase de combinación por clave con TEMP_WRITE/READ e identidades persistentes. No se presenta la fórmula de HASH_JOIN del motor S9 como agregación. Sort finaliza grupos contiguos y excluye explícitamente el coste/memoria del orden previo. Tubo TEMP alineado con datafilePort calibrado y recorrido inverso compartido; rutas genéricas reorganizadas para evitar cruces en la salida del engine.
+
+61/61 suites. Chrome 940 posiciones/error cero, pausa exacta/reanudación/salida pausada, 375/768/1440 claro/oscuro sin overflow. Captura `/tmp/academy-master-release/aggregate-temp.png`. Continuar F Parallel Execution, G Tuning, H integración/global QA. No push hasta auditoría favorable de todos los bloques.

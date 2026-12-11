@@ -9,7 +9,7 @@ Base `b4c0ce811c32673e84ad4137411a2aef303e6c34`, rama `feature/academy-master-re
 - B Subqueries: 9 variantes / 108 combinaciones semánticas, tres datasets. 58/58 suites. Chrome: 1.355 posiciones (271 transferencias), error cero; Pause/Resume y pausa al navegar; 375/768/1440 en ambos temas sin overflow. Conjunto interno completo visible en Developer.
 - C CTE/Transformations: ocho variantes implementadas; 59/59 suites. Equivalencia inline/materialized, semijoin y formas simples; recursión con profundidad/CYCLE. Chrome: 890 posiciones, error cero; Pause/Resume y navegación pausada; responsive/temas sin overflow.
 - D Analytic/Frames: 11 funciones, ROWS/RANGE y límites implementados; 60/60 suites. 66 combinaciones función/dataset/frame + 32 límites; Chrome 1.210 posiciones/error cero; controles/lifecycle/responsive/temas correctos en alcance comprobado.
-- E Aggregation: pendiente.
+- E Aggregation: Hash/Sort, cinco agregados, DISTINCT/HAVING, grupos NULL y parciales TEMP explícitos. 61/61 suites; equivalencia entre presupuestos/algoritmos, DISTINCT global. Chrome: 940 posiciones con TEMP reverse/error cero; controles, navegación y responsive/temas correctos.
 - F Parallel Execution: pendiente.
 - G Tuning/What-If/Challenges: pendiente.
 - H integración/QA/publicación rama: pendiente.

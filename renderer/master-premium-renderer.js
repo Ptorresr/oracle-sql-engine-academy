@@ -22,12 +22,12 @@
       const by=id=>nodes.find(n=>n.id===id);
       for(let i=0;i<dop;i++){const a=by(`producer-${i}`),b=by(`consumer-${i}`);for(const source of ['input','reference']){const n=by(source);add(source,a.id,[[330,cy(n)],[370,cy(n)],[370,cy(a)],[430,cy(a)]]);}add(a.id,'engine',[[650,cy(a)],[745,cy(a)],[745,middle],[850,middle]]);add('engine',b.id,[[1150,middle],[1210,middle],[1210,cy(b)],[1270,cy(b)]]);add(b.id,'results',[[1490,cy(b)],[1580,cy(b)],[1580,middle+20],[1660,middle+20]]);add('coordinator',a.id,[[850,220],[780,220],[780,a.y+30],[650,a.y+30]],'dependency');add('coordinator',b.id,[[1150,220],[1235,220],[1235,b.y+30],[1270,b.y+30]],'dependency');}
     }else{
-      const used=new Set(t.events.flatMap(e=>[e.source,e.target,...e.moves.flatMap(m=>[m.source,m.target])])),hasRef=used.has('reference'),hasTemp=used.has('temp');height=hasTemp?1250:1050;
+      const used=new Set(t.events.flatMap(e=>[e.source,e.target,...e.moves.flatMap(m=>[m.source,m.target])])),hasRef=used.has('reference'),hasTemp=used.has('temp');height=hasTemp?1400:1050;
       nodes=[node('input','FUENTE · STAFF',40,hasRef?230:400,320,280,'table'),node('engine',t.engineLabel||'SQL PROCESSING ENGINE',490,420,320,300,t.engineType||'filter-engine'),node('memory',t.memoryLabel||'ESTADO INTERMEDIO',940,220,320,350,t.memoryType||'memory'),node('results','RESULTS · IDENTIDAD',1360,470,330,350)];
-      if(hasRef)nodes.push(node('reference',t.referenceLabel||'ENTRADA / SUBCONSULTA',40,760,320,250,'table'));if(hasTemp)nodes.push(node('temp','TEMP · LOTE EXPLÍCITO',940,920,280,180,'temp'));
+      if(hasRef)nodes.push(node('reference',t.referenceLabel||'ENTRADA / SUBCONSULTA',40,760,320,250,'table'));if(hasTemp)nodes.push(node('temp','TEMP · PARCIALES DE GRUPO',1000,920,200,300,'temp'));
       const input=nodes[0];add('input','engine',[[360,cy(input)],[420,cy(input)],[420,570],[490,570]]);if(hasRef)add('reference','engine',[[360,885],[420,885],[420,650],[490,650]]);
-      add('engine','memory',[[810,540],[870,540],[870,395],[940,395]]);add('memory','engine',[[940,470],[895,470],[895,670],[810,670]]);add('engine','results',[[810,660],[870,660],[1300,660],[1300,645],[1360,645]]);add('memory','results',[[1260,395],[1300,395],[1300,720],[1360,720]]);
-      if(hasTemp)add('memory','temp',[[1100,570],[1100,920]]);
+      add('engine','memory',[[810,540],[870,540],[870,395],[940,395]]);add('memory','engine',[[940,470],[895,470],[895,670],[810,670]]);add('engine','results',hasTemp?[[810,660],[870,660],[870,1290],[1750,1290],[1750,900],[1525,900],[1525,820]]:[[650,720],[650,900],[1525,900],[1525,820]]);add('memory','results',[[1260,395],[1300,395],[1300,720],[1360,720]]);
+      if(hasTemp){const port=globalThis.OraclePremiumGraphics.datafilePort(nodes.find(n=>n.id==='temp'));add('memory','temp',[[1100,570],[1100,870],[1300,870],[1300,port.y],[port.x,port.y]]);}
     }
     const required=new Set(t.events.flatMap(e=>e.moves.map(m=>`${m.source}--${m.target}`)));
     for(const key of required){if(key==='temp--memory')continue;if(!pairs.has(key))throw Error(`Una conexión requiere geometría explícita: ${key}`);}
