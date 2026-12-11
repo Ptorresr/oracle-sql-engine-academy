@@ -1,5 +1,15 @@
 # Session Handoff — Oracle SQL & AI Database Engine Academy
 
+## Expert Release — checkpoint vigente (11-12-2026)
+
+Solicitud actual autoriza implementar Complete AI, Data Modeling & Database Expert Release A–I, commits incrementales y, al completar, push/PR consolidado. **No autoriza merge.** Sustituye la instrucción histórica de no iniciar módulos del Master Release cerrado.
+
+- Rama creada `feature/oracle-ai-database-academy`, desde main/origin/main `2b8f0aad2b6ce3c54424d2e9dcbc522a880d99eb`, base limpia verificada por fetch.
+- Falta información requerida: las instrucciones A–I, formas normales aprobadas y nueve casos definidos no están en el contexto, repo ni adjuntos accesibles. Pregunta asíncrona enviada; sin respuesta al guardar este checkpoint. **No inventar alcance, formas o casos.** Los bloques A–H de Master son históricos y no sustituyen el nuevo A–I.
+- Trabajo independiente implementado: identidad Oracle AI Database Academy y lema solicitado, conservando rutas/progreso; núcleo formal `simulation/relational-dependency-core.js` para cierres, claves, preservación y chase; comprobación de muestras/natural JOIN con límites explícitos. Sin interfaz de normalización aún ni carga runtime del núcleo.
+- 66/66 suites, 194 JS+2 inline válidos, 148 referencias locales; 31 motores/PNG protegidos intactos. Pruebas de núcleo: 960 contrastes de descomposición binaria y 430 contraejemplos verificados. Marca: seis combinaciones responsive/temas sin overflow, reduced motion nativo y foco de teclado. Evidencias fuera de Git en `/tmp/academy-expert-release/`.
+- Consultar [checkpoint](docs/EXPERT_RELEASE_CHECKPOINT.md) y [alcance formal/límites](docs/NORMALIZATION_FORMAL_CORE.md). Próximo paso dependiente: recibir el texto aprobado A–I y los nueve casos, incorporarlo como fuente de alcance y continuar sin aprobaciones por bloque. No presentar este fundamento como release completo ni publicado. Aplicación local abierta en catálogo; versión pública Master intacta.
+
 
 ## Master Release — cierre publicado vigente (11-12-2026)
 
