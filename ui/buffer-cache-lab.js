@@ -17,6 +17,21 @@
   let selection = { kind: "event", id: 0 };
   let sqlVisible = false;
   let timer = null;
+  let playbackGeneration = 0;
+  let playing = false;
+  let flowProgress = 1;
+  let flowMount = null;
+  let pausedMotion = false;
+  let waitingAdvance = false;
+  const flowMotion = globalThis.OracleAnimatedDataFlow?.createMotionController((progress) => {
+    flowProgress = progress;
+    flowMount?.setProgress(progress);globalThis.OraclePresentationMode?.refresh("buffer-cache");
+  }, {
+    requestAnimationFrame: window.requestAnimationFrame?.bind(window),
+    cancelAnimationFrame: window.cancelAnimationFrame?.bind(window),
+    isActive: () => globalThis.OraclePlaybackLifecycle?.isActive('buffer-cache') === true,
+    now: () => window.performance?.now?.() ?? Date.now()
+  });
 
   const components = Object.freeze({
     "Datafiles / blocks": "Representan los bloques y datafiles del escenario educativo. Seleccionarlos conserva el evento activo y no afirma una ubicación física observada.",
@@ -39,10 +54,7 @@
   }
 
   function stop() {
-    if (timer) window.clearInterval(timer);
-    timer = null;
-    byId("bufferPause").disabled = true;
-    byId("bufferPlay").setAttribute("aria-pressed", "false");
+    pause();
   }
 
   function buildTimeline() {
@@ -59,9 +71,12 @@
     return "Relación SQL: la solicitud, hit, miss y política FIFO son decisiones del modelo educativo; no las obliga una cláusula SQL ni representan una traza de Oracle.";
   }
 
-  function eventDetails(state) {
-    const event = state.current;
+  function eventDetails(state, selectedEvent = state.current) {
+    const event = selectedEvent;
     const explanation = event.explanation || {};
+    const previousResidents = timeline.events[Math.max(0, index - 1)]?.cacheState?.residentBlockIds || [];
+    const evicted = event.type === "CACHE_MISS" ? previousResidents.filter((blockId) => !event.cacheState.residentBlockIds.includes(blockId)) : [];
+    const replacement = evicted.length ? ` Al completar la llegada, ${evicted.join(", ")} deja la caché por la regla FIFO educativa; su copia permanece en almacenamiento.` : "";
     if (selection.kind === "row") {
       const row = rowLookup().find((candidate) => candidate.id === selection.id);
       return {
@@ -117,7 +132,7 @@
       title: `${event.step}/${timeline.events.length} · ${event.type}`,
       occurs: event.label,
       where: explanation.where || `${event.source} → ${event.target}`,
-      how: explanation.how || "El modelo reproduce una secuencia declarada.",
+      how: (explanation.how || "El modelo reproduce una secuencia declarada.") + replacement,
       why: explanation.why || scenario.purpose,
       data: `Bloques: ${event.blockIds.join(", ") || "ninguno"} · filas: ${event.rowIds.join(", ") || "ninguna"} · residentes: ${state.cacheState?.residentBlockIds.join(", ") || "ninguno"}.`,
       dba: explanation.dba || "Las métricas son ilustrativas.",
@@ -125,8 +140,8 @@
     };
   }
 
-  function renderInspector(state) {
-    const details = eventDetails(state);
+  function renderInspector(state, selectedEvent = state.current) {
+    const details = eventDetails(state, selectedEvent);
     byId("bufferInspectorTitle").textContent = details.title;
     byId("bufferInspectorOccurs").textContent = details.occurs;
     byId("bufferInspectorWhere").textContent = details.where;
@@ -148,29 +163,34 @@
   }
 
   function render() {
-    const state = engine.stateAt(timeline, index);
-    const event = state.current;
+    const event = timeline.events[index];
+    const inTransfer = flowProgress < 1 && globalThis.OracleAnimatedDataFlow?.semanticRoute("buffer-cache", event);
+    const committedIndex = inTransfer ? Math.max(0, index - 1) : index;
+    const snapshot = engine.stateAt(timeline, committedIndex);
+    const state = inTransfer ? { ...snapshot, current: event } : snapshot;
     byId("bufferScenarioPurpose").textContent = `¿Qué es? ${scenario.definition} ¿Cómo funciona? ${scenario.mechanism} ¿Para qué sirve? ${scenario.purpose} Developer: ${scenario.developerFocus} DBA: ${scenario.dbaFocus}`;
     byId("bufferSql").textContent = scenario.sql;
     byId("bufferDeveloperView").innerHTML = renderer.renderDeveloper(scenario, state, selection);
     byId("bufferPlanView").innerHTML = renderer.renderPlan(state, selection);
     byId("bufferInternalsView").innerHTML = renderer.renderInternals(state, selection);
     if (byId("bufferResultsView")) byId("bufferResultsView").innerHTML = renderer.renderResults(state);
-    globalThis.OracleAnimatedDataFlow?.mount(byId("bufferInternalsView").querySelector(".buffer-illustration"), { kind: "buffer-cache", events: timeline.events, index, label: "Buffer Cache & I/O · flujo conceptual", onSelect: (next) => { stop(); move(next); } });
+    flowMount = globalThis.OracleAnimatedDataFlow?.mount(byId("bufferInternalsView").querySelector(".buffer-illustration"), { kind: "buffer-cache", events: timeline.events, index, progress: flowProgress, residentBlockIds: snapshot.cacheState?.residentBlockIds || [], selection, label: "Buffer Cache & I/O · flujo semántico", onSelect: (next) => { stop(); move(next); } }) || null;
     byId("bufferEventLabel").textContent = `${event.step}/${timeline.events.length} · ${event.type} · ${event.label}`;
-    byId("bufferEventExplain").textContent = event.explanation.what;
+    byId("bufferEventExplain").textContent = inTransfer ? `${event.explanation.what} Transferencia visual en curso; el estado del destino se confirma al llegar el bloque.` : event.explanation.what;
     byId("bufferMetrics").textContent = `Solicitudes lógicas*: ${state.metrics.logicalRequests} · hits*: ${state.metrics.cacheHits} · misses*: ${state.metrics.cacheMisses} · lecturas físicas conceptuales*: ${state.metrics.conceptualPhysicalReads} · filas entregadas*: ${state.metrics.rowsDelivered}`;
     byId("bufferPrevious").disabled = index === 0;
     byId("bufferNext").disabled = index === timeline.events.length - 1;
     byId("bufferPlay").disabled = prefersReducedMotion();
     byId("bufferEventList").innerHTML = timeline.events.map((candidate, candidateIndex) => `<button type="button" class="buffer-event${candidateIndex === index ? " is-selected" : ""}" data-buffer-event-index="${candidateIndex}" aria-current="${candidateIndex === index ? "step" : "false"}"><span>${candidate.step}</span>${candidate.type}</button>`).join("");
-    renderInspector(state);
+    renderInspector(state, event);
     updateHypothesis();
     globalThis.OraclePresentationMode?.refresh("buffer-cache");
   }
 
   function move(nextIndex) {
+    cancelPlayback();
     index = Math.max(0, Math.min(nextIndex, timeline.events.length - 1));
+    flowProgress = 1;
     selection = { kind: "event", id: index };
     render();
     if (index > 0) reportActivity("buffer-step-inspected");
@@ -191,31 +211,120 @@
   }
 
   function rebuild() {
-    stop();
+    cancelPlayback();
     buildTimeline();
     index = 0;
+    flowProgress = 1;
     selection = { kind: "event", id: 0 };
     sqlVisible = false;
     render();
   }
 
+  function updatePlaybackControls() {
+    byId("bufferPause").disabled = !playing;
+    byId("bufferPlay").setAttribute("aria-pressed", String(playing));
+  }
+
+  function cancelPlayback() {
+    cancelScheduledAdvance();
+    playing = false;
+    pausedMotion = false;
+    waitingAdvance = false;
+    flowMotion?.pause();
+    updatePlaybackControls();
+  }
+
+  function pause() {
+    playing = false;
+    cancelScheduledAdvance();
+    if (flowMotion?.playing) { flowMotion.pause(); pausedMotion = true; }
+    updatePlaybackControls();
+  }
+
+  function cancelScheduledAdvance() {
+    playbackGeneration += 1;
+    if (timer !== null) window.clearTimeout(timer);
+    timer = null;
+  }
+
+  function scheduleAdvance(delay) {
+    cancelScheduledAdvance();
+    const token = playbackGeneration;
+    timer = window.setTimeout(() => {
+      if (token !== playbackGeneration || !playing || globalThis.OraclePlaybackLifecycle?.isActive('buffer-cache') === false) return;
+      timer = null;
+      waitingAdvance = false;
+      advancePlayback();
+    }, delay);
+  }
+
+  function finishPlaybackEvent() {
+    if (!playing) return;
+    flowProgress = 1;
+    pausedMotion = false;
+    render();
+    if (!playing) return;
+    waitingAdvance = true;
+    const delay = Math.round(1400 / (Number(byId("bufferSpeed").value) || 1));
+    scheduleAdvance(delay);
+  }
+
+  function advancePlayback() {
+    if (!playing) return;
+    if (index >= timeline.events.length - 1) { cancelPlayback(); return; }
+    index += 1;
+    selection = { kind: "event", id: index };
+    const event = timeline.events[index];
+    const route = globalThis.OracleAnimatedDataFlow?.semanticRoute("buffer-cache", event);
+    flowProgress = route ? 0 : 1;
+    render();
+    if (!route || prefersReducedMotion()) {
+      finishPlaybackEvent();
+      return;
+    }
+    flowMotion?.reset();
+    const duration = 4200 / (Number(byId("bufferSpeed").value) || 1);
+    flowMotion?.play({ durationMs: duration, onComplete: finishPlaybackEvent });
+  }
+
   function start() {
-    if (prefersReducedMotion() || timer) return;
-    if (index === timeline.events.length - 1) index = 0;
-    const speed = Number(byId("bufferSpeed").value);
-    byId("bufferPause").disabled = false;
-    byId("bufferPlay").setAttribute("aria-pressed", "true");
-    timer = window.setInterval(() => {
-      if (index === timeline.events.length - 1) stop();
-      else move(index + 1);
-    }, Math.round(1200 / speed));
+    if (prefersReducedMotion() || playing || globalThis.OraclePlaybackLifecycle?.requestPlay('buffer-cache') !== true) return;
+    playing = true;
+    updatePlaybackControls();
+    if (pausedMotion) {
+      pausedMotion = false;
+      const duration = 4200 / (Number(byId("bufferSpeed").value) || 1);
+      flowMotion?.setDuration(duration);
+      flowMotion?.play({ onComplete: finishPlaybackEvent });
+      return;
+    }
+    if (waitingAdvance) {
+      const delay = Math.round(1400 / (Number(byId("bufferSpeed").value) || 1));
+      scheduleAdvance(delay);
+      return;
+    }
+    cancelScheduledAdvance();
+    if (index >= timeline.events.length - 1) {
+      index = 0;
+      flowProgress = 1;
+      render();
+    }
+    advancePlayback();
   }
 
   function setSpeed(value) {
     byId("bufferSpeed").value = String(value);
-    if (timer) { stop(); start(); }
-    render();
+    flowMotion?.setDuration(4200 / (Number(value) || 1));
+    if (timer && playing) {
+      scheduleAdvance(Math.round(1400 / (Number(value) || 1)));
+    }
   }
+
+  byId("bufferSettingsToggle").addEventListener("click", () => {
+    byId("bufferSettings").open = true;
+    byId("bufferSettings").scrollIntoView({ block: "start" });
+    byId("bufferSettings").querySelector("summary").focus();
+  });
 
   byId("bufferScenario").innerHTML = scenarios.map((candidate) => `<option value="${candidate.id}">${candidate.label}</option>`).join("");
   byId("bufferScenario").addEventListener("change", (event) => {
@@ -227,7 +336,7 @@
   byId("bufferNext").addEventListener("click", () => { stop(); move(index + 1); });
   byId("bufferReset").addEventListener("click", () => { stop(); move(0); });
   byId("bufferPlay").addEventListener("click", start);
-  byId("bufferPause").addEventListener("click", stop);
+  byId("bufferPause").addEventListener("click", pause);
   byId("bufferSpeed").addEventListener("change", () => setSpeed(Number(byId("bufferSpeed").value)));
   byId("bufferEventList").addEventListener("click", (event) => {
     const target = event.target.closest("[data-buffer-event-index]");
@@ -271,10 +380,21 @@
   render();
   byId("bufferScenario").dataset.performanceFocus = "true";
   const getState = () => {
-    const state = engine.stateAt(timeline, index);
-    return Object.freeze({ events: timeline.events, index, event: state.current, speed: Number(byId("bufferSpeed").value) || 1, playing: Boolean(timer), supportsPlayback: !prefersReducedMotion(), component: state.current?.target || "Database Buffer Cache", subtitle: scenario.label });
+    const selectedEvent = timeline.events[index];
+    const stateIndex = flowProgress < 1 && globalThis.OracleAnimatedDataFlow?.semanticRoute("buffer-cache", selectedEvent) ? Math.max(0, index - 1) : index;
+    const state = engine.stateAt(timeline, stateIndex);
+    return Object.freeze({ scenario, events: timeline.events, index, event: selectedEvent, progress: flowProgress, state, speed: Number(byId("bufferSpeed").value) || 1, playing, supportsPlayback: !prefersReducedMotion(), component: selectedEvent?.target || "Database Buffer Cache", subtitle: scenario.label });
   };
   const actions = Object.freeze({ play: start, pause: stop, previous: () => { stop(); move(index - 1); }, next: () => { stop(); move(index + 1); }, reset: () => { stop(); move(0); }, setSpeed, select: (next) => { stop(); move(next); } });
-  globalThis.OracleBufferCacheLab = Object.freeze({ getTimeline: () => timeline, getState, move, rebuild, ...actions });
+  const setVisualProgress = (progress) => {
+    if (!globalThis.OracleAnimatedDataFlow?.semanticRoute("buffer-cache", timeline.events[index])) return false;
+    cancelPlayback();
+    flowProgress = Math.max(0, Math.min(Number(progress) || 0, 1));
+    flowMotion?.setProgress(flowProgress);
+    pausedMotion=flowProgress<1;
+    render();
+    return true;
+  };
+  globalThis.OracleBufferCacheLab = Object.freeze({ getTimeline: () => timeline, getState, move, rebuild, setVisualProgress, ...actions });
   globalThis.OraclePresentationMode?.register({ id: "buffer-cache", root, kind: "buffer-cache", title: "Buffer Cache & I/O", image: "assets/illustrations/buffer-cache-tech.svg", getState, actions });
 })();

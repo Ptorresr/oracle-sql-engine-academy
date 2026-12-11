@@ -1,0 +1,247 @@
+{
+  "date": "2026-12-10",
+  "sprint": "9.2.2",
+  "status": "implemented-local-awaiting-visual-review",
+  "branch": "feature/visual-data-flow",
+  "head": "92572b6",
+  "gitActions": [],
+  "tests": {
+    "pass": 38,
+    "fail": 0,
+    "existing": 37,
+    "new": "tests/hash-join-premium.test.js"
+  },
+  "preservation": {
+    "previousRuntimeAndAssetsUnchanged": 103,
+    "previousRuntimeChanged": [
+      "assets/portal.js"
+    ],
+    "motors": "unchanged",
+    "sortMerge": "unchanged"
+  },
+  "geometry": {
+    "browserSamples": 175,
+    "maxSvgError": 0,
+    "captureRouteSamples": 25,
+    "captureMaxSvgError": 0,
+    "sharedCenterline": true
+  },
+  "scenarios": [
+    {
+      "id": "retail",
+      "rows": 3,
+      "expected": 3,
+      "residents": 3,
+      "pairs": [
+        "c1:p101",
+        "c1:p102",
+        "c2:p103"
+      ]
+    },
+    {
+      "id": "finance",
+      "rows": 3,
+      "expected": 3,
+      "residents": 3,
+      "pairs": [
+        "l1:b1",
+        "l2:b2",
+        "l2:b3"
+      ]
+    },
+    {
+      "id": "warehouse",
+      "rows": 5,
+      "expected": 5,
+      "residents": 4,
+      "pairs": [
+        "d1:f1",
+        "d2:f2",
+        "d2:f3",
+        "d3:f4",
+        "d4:f5"
+      ]
+    }
+  ],
+  "controls": {
+    "pause": true,
+    "resume": true,
+    "previous": true,
+    "next": true,
+    "selection": true,
+    "reset": true
+  },
+  "speedChange": {
+    "before": 0.4457832558139574,
+    "immediate": 0.4457832558139574,
+    "after": 0.5342483720930055,
+    "preservedProgress": true,
+    "advanced": true
+  },
+  "play1": {
+    "rows": 3,
+    "index": 21,
+    "speed": 1
+  },
+  "play4": {
+    "index": 21,
+    "playing": false,
+    "rows": 3,
+    "speed": 4
+  },
+  "responsive": [
+    {
+      "width": 375,
+      "document": 375,
+      "theme": "dark",
+      "pan": 1000,
+      "client": 341
+    },
+    {
+      "width": 375,
+      "document": 375,
+      "theme": "light",
+      "pan": 1000,
+      "client": 341
+    },
+    {
+      "width": 768,
+      "document": 768,
+      "theme": "dark"
+    },
+    {
+      "width": 768,
+      "document": 768,
+      "theme": "light"
+    },
+    {
+      "width": 1440,
+      "document": 1440,
+      "theme": "dark"
+    },
+    {
+      "width": 1440,
+      "document": 1440,
+      "theme": "light"
+    }
+  ],
+  "reducedMotion": {
+    "matches": true,
+    "playDisabled": true,
+    "next": true,
+    "animations": 0
+  },
+  "localResources": {
+    "count": 97,
+    "failed": []
+  },
+  "svgIds": {
+    "premiumDuplicates": [],
+    "preexistingOutsideScope": [
+      "architectureSvgTitle",
+      "architectureSvgDescription",
+      "architectureArrow"
+    ]
+  },
+  "capture": {
+    "directory": "/tmp/academy-sprint9-2-2",
+    "pngs": 30,
+    "surface": "browser",
+    "audioTracks": 0,
+    "ended": [
+      "ended"
+    ],
+    "pauseResume": [
+      {
+        "type": "pause",
+        "index": 3,
+        "p": 0.3559069767441881,
+        "speed": 1,
+        "time": 1796932894038
+      },
+      {
+        "type": "held",
+        "p": 0.3559069767441881,
+        "same": true,
+        "time": 1796932895839
+      },
+      {
+        "type": "resume",
+        "time": 1796932895839,
+        "speed": 1
+      }
+    ],
+    "video": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 2696,
+          "height": 1350,
+          "r_frame_rate": "30/1"
+        }
+      ],
+      "format": {
+        "duration": "48.933333",
+        "size": "3838841"
+      },
+      "sha256": "53729d66268efc012f51c3334734f8299a6de6767a6ea12565169dbcc28dd7ec",
+      "decode": "pass",
+      "audioStreams": 0
+    }
+  },
+  "staticChecks": {
+    "node": {
+      "pass": 38,
+      "fail": 0
+    },
+    "secretScan": {
+      "files": [
+        "renderer/hash-join-premium-renderer.js",
+        "ui/hash-join-premium-lab.js",
+        "assets/hash-join-premium.css",
+        "assets/portal.js"
+      ],
+      "rules": [
+        "private-key",
+        "aws-key",
+        "github-token",
+        "openai-key",
+        "credential-assignment"
+      ],
+      "hits": [],
+      "limitation": "heuristic scan of changed/new runtime text; not full history/binary scanning"
+    },
+    "syntax": "pass",
+    "html": "pass",
+    "diffCheck": "pass",
+    "mergeMarkers": "pass",
+    "branch": "feature/visual-data-flow"
+  },
+  "hashes": {
+    "renderer/hash-join-premium-renderer.js": "f8fe6f8cceb93734bb4b86fbdc342b5a458e8bef9e04492d28d4a00becc18e14",
+    "ui/hash-join-premium-lab.js": "4654f49c5cec3e63ffbeaa065a62bb81031570334e75dbf972ee24e9fd03fca5",
+    "assets/hash-join-premium.css": "e828ff1afb55c08f5a5208e510926782427f00fcb05a57ca2cf3d31b41a261bc",
+    "assets/portal.js": "72a4b6cb0bf09b8b83ab8f658f5dfbee3f3ecb557bf674439278846ddece128b",
+    "tests/hash-join-premium.test.js": "884c34e0621ffc494bbd7ac3186aa5770d10aaf9fc8fe3aefb668ba7bede752e"
+  },
+  "finalBrowser": {
+    "url": "http://127.0.0.1:8765/#hash-join-premium",
+    "scenario": "retail",
+    "index": 0,
+    "speed": 1,
+    "playing": false,
+    "reducedEmulation": false,
+    "devtools": "closed",
+    "capture": "released"
+  },
+  "limitations": [
+    "Chrome local only; no new GitHub Pages deployment",
+    "Buckets are actual educational Map keys, not numbered physical hash buckets or collisions",
+    "SPILL_TEMP is a mark only; no unmodelled I/O",
+    "Current layout supports the three existing scenarios, up to four distinct Build keys",
+    "Evidence in /tmp is temporary"
+  ]
+}

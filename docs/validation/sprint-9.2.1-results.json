@@ -1,0 +1,904 @@
+{
+  "date": "2026-12-10",
+  "branch": "feature/visual-data-flow",
+  "head": "92572b6",
+  "status": "implemented; technical validation and real 1x recording complete; pending user visual review",
+  "suites": [
+    {
+      "suite": "tests/agentic-workflow-engine.test.js",
+      "passed": true
+    },
+    {
+      "suite": "tests/animated-data-flow.test.js",
+      "passed": true
+    },
+    {
+      "suite": "tests/architecture-challenge-evaluator.test.js",
+      "passed": true
+    },
+    {
+      "suite": "tests/architecture-challenges.test.js",
+      "passed": true
+    },
+    {
+      "suite": "tests/architecture-deployment-guide.test.js",
+      "passed": true
+    },
+    {
+      "suite": "tests/architecture-flow-engine.test.js",
+      "passed": true
+    },
+    {
+      "suite": "tests/architecture-graph-engine.test.js",
+      "passed": true
+    },
+    {
+      "suite": "tests/architecture-renderer.test.js",
+      "passed": true
+    },
+    {
+      "suite": "tests/architecture-security-engine.test.js",
+      "passed": true
+    },
+    {
+      "suite": "tests/architecture-what-if-engine.test.js",
+      "passed": true
+    },
+    {
+      "suite": "tests/buffer-cache-engine.test.js",
+      "passed": true
+    },
+    {
+      "suite": "tests/buffer-cache-renderer.test.js",
+      "passed": true
+    },
+    {
+      "suite": "tests/database-performance-integration.test.js",
+      "passed": true
+    },
+    {
+      "suite": "tests/hash-join-engine.test.js",
+      "passed": true
+    },
+    {
+      "suite": "tests/hash-join-renderer.test.js",
+      "passed": true
+    },
+    {
+      "suite": "tests/hybrid-search-engine.test.js",
+      "passed": true
+    },
+    {
+      "suite": "tests/join-comparison-engine.test.js",
+      "passed": true
+    },
+    {
+      "suite": "tests/join-comparison-renderer.test.js",
+      "passed": true
+    },
+    {
+      "suite": "tests/nested-loops.test.js",
+      "passed": true
+    },
+    {
+      "suite": "tests/optimizer-cardinality-engine.test.js",
+      "passed": true
+    },
+    {
+      "suite": "tests/optimizer-cardinality-renderer.test.js",
+      "passed": true
+    },
+    {
+      "suite": "tests/oracle-plan-analyzer.test.js",
+      "passed": true
+    },
+    {
+      "suite": "tests/oracle-plan-parser.test.js",
+      "passed": true
+    },
+    {
+      "suite": "tests/performance-event-contract.test.js",
+      "passed": true
+    },
+    {
+      "suite": "tests/performance-what-if-engine.test.js",
+      "passed": true
+    },
+    {
+      "suite": "tests/performance-what-if-renderer.test.js",
+      "passed": true
+    },
+    {
+      "suite": "tests/plan-diagnostics-timeline.test.js",
+      "passed": true
+    },
+    {
+      "suite": "tests/presentation-mode.test.js",
+      "passed": true
+    },
+    {
+      "suite": "tests/rag-pipeline-engine.test.js",
+      "passed": true
+    },
+    {
+      "suite": "tests/runbook-chapters.test.js",
+      "passed": true
+    },
+    {
+      "suite": "tests/select-ai-flow-engine.test.js",
+      "passed": true
+    },
+    {
+      "suite": "tests/sql-intelligence-renderer.test.js",
+      "passed": true
+    },
+    {
+      "suite": "tests/theme-selection.test.js",
+      "passed": true
+    },
+    {
+      "suite": "tests/vector-distance-engine.test.js",
+      "passed": true
+    },
+    {
+      "suite": "tests/vector-search-engine.test.js",
+      "passed": true
+    },
+    {
+      "suite": "tests/workarea-temp-engine.test.js",
+      "passed": true
+    },
+    {
+      "suite": "tests/workarea-temp-renderer.test.js",
+      "passed": true
+    }
+  ],
+  "browser": {
+    "checks": [
+      {
+        "name": "shared SVG geometry 20 positions",
+        "pass": true
+      },
+      {
+        "name": "Next",
+        "pass": true
+      },
+      {
+        "name": "Previous",
+        "pass": true
+      },
+      {
+        "name": "direct selection and arrival",
+        "pass": true
+      },
+      {
+        "name": "Previous rebuilds result state",
+        "pass": true
+      },
+      {
+        "name": "Reset",
+        "pass": true
+      },
+      {
+        "name": "NULL row visible in source",
+        "pass": true
+      },
+      {
+        "name": "Pause exact",
+        "pass": true
+      },
+      {
+        "name": "speed preserves position",
+        "pass": true
+      },
+      {
+        "name": "Resume continues",
+        "pass": true
+      },
+      {
+        "name": "full playback 4x",
+        "pass": true
+      },
+      {
+        "name": "all three results",
+        "pass": true
+      },
+      {
+        "name": "mobile follows object",
+        "pass": true
+      },
+      {
+        "name": "reduced motion manual navigation",
+        "pass": true
+      },
+      {
+        "name": "keyboard Space activates Next",
+        "pass": true
+      },
+      {
+        "name": "full playback 1x",
+        "pass": true
+      },
+      {
+        "name": "speed independent final result",
+        "pass": true
+      },
+      {
+        "name": "scenario output and SQL",
+        "pass": true
+      },
+      {
+        "name": "unique SVG IDs",
+        "pass": true
+      },
+      {
+        "name": "local resources HTTP 200",
+        "pass": true
+      }
+    ],
+    "geometry": [
+      {
+        "route": "outer-to-nested",
+        "actualRoute": "outer-to-nested",
+        "p": 0,
+        "object": "left:c1",
+        "error": 0,
+        "x": 315,
+        "y": 310,
+        "shared": true
+      },
+      {
+        "route": "outer-to-nested",
+        "actualRoute": "outer-to-nested",
+        "p": 0.25,
+        "object": "left:c1",
+        "error": 0,
+        "x": 391.6968994140625,
+        "y": 299.5413513183594,
+        "shared": true
+      },
+      {
+        "route": "outer-to-nested",
+        "actualRoute": "outer-to-nested",
+        "p": 0.5,
+        "object": "left:c1",
+        "error": 0,
+        "x": 434.572265625,
+        "y": 246,
+        "shared": true
+      },
+      {
+        "route": "outer-to-nested",
+        "actualRoute": "outer-to-nested",
+        "p": 0.75,
+        "object": "left:c1",
+        "error": 0,
+        "x": 476.1407165527344,
+        "y": 296.87811279296875,
+        "shared": true
+      },
+      {
+        "route": "outer-to-nested",
+        "actualRoute": "outer-to-nested",
+        "p": 1,
+        "object": "left:c1",
+        "error": 0,
+        "x": 550,
+        "y": 310,
+        "shared": true
+      },
+      {
+        "route": "nested-to-inner",
+        "actualRoute": "nested-to-inner",
+        "p": 0,
+        "object": "key:c1",
+        "error": 0,
+        "x": 555,
+        "y": 425,
+        "shared": true
+      },
+      {
+        "route": "nested-to-inner",
+        "actualRoute": "nested-to-inner",
+        "p": 0.25,
+        "object": "key:c1",
+        "error": 0,
+        "x": 504.4093933105469,
+        "y": 475,
+        "shared": true
+      },
+      {
+        "route": "nested-to-inner",
+        "actualRoute": "nested-to-inner",
+        "p": 0.5,
+        "object": "key:c1",
+        "error": 0,
+        "x": 414.90380859375,
+        "y": 479.3295593261719,
+        "shared": true
+      },
+      {
+        "route": "nested-to-inner",
+        "actualRoute": "nested-to-inner",
+        "p": 0.75,
+        "object": "key:c1",
+        "error": 0,
+        "x": 389.2292175292969,
+        "y": 559.4721069335938,
+        "shared": true
+      },
+      {
+        "route": "nested-to-inner",
+        "actualRoute": "nested-to-inner",
+        "p": 1,
+        "object": "key:c1",
+        "error": 0,
+        "x": 315,
+        "y": 590,
+        "shared": true
+      },
+      {
+        "route": "inner-to-compare",
+        "actualRoute": "nested-to-inner",
+        "p": 0,
+        "object": "key:c1",
+        "error": 0,
+        "x": 315,
+        "y": 590,
+        "shared": true
+      },
+      {
+        "route": "inner-to-compare",
+        "actualRoute": "inner-to-compare",
+        "p": 0.25,
+        "object": "right:p101",
+        "error": 0,
+        "x": 469.900146484375,
+        "y": 625,
+        "shared": true
+      },
+      {
+        "route": "inner-to-compare",
+        "actualRoute": "inner-to-compare",
+        "p": 0.5,
+        "object": "right:p101",
+        "error": 0,
+        "x": 642.6255493164062,
+        "y": 625,
+        "shared": true
+      },
+      {
+        "route": "inner-to-compare",
+        "actualRoute": "inner-to-compare",
+        "p": 0.75,
+        "object": "right:p101",
+        "error": 0,
+        "x": 752,
+        "y": 543.5640258789062,
+        "shared": true
+      },
+      {
+        "route": "inner-to-compare",
+        "actualRoute": "inner-to-compare",
+        "p": 1,
+        "object": "right:p101",
+        "error": 0,
+        "x": 850,
+        "y": 450,
+        "shared": true
+      },
+      {
+        "route": "compare-to-results",
+        "actualRoute": "compare-to-results",
+        "p": 0,
+        "object": "result:c1:p101",
+        "error": 0,
+        "x": 972,
+        "y": 520,
+        "shared": true
+      },
+      {
+        "route": "compare-to-results",
+        "actualRoute": "compare-to-results",
+        "p": 0.25,
+        "object": "result:c1:p101",
+        "error": 0,
+        "x": 975.1396484375,
+        "y": 562.92919921875,
+        "shared": true
+      },
+      {
+        "route": "compare-to-results",
+        "actualRoute": "compare-to-results",
+        "p": 0.5,
+        "object": "result:c1:p101",
+        "error": 0,
+        "x": 1014.4896850585938,
+        "y": 575.501708984375,
+        "shared": true
+      },
+      {
+        "route": "compare-to-results",
+        "actualRoute": "compare-to-results",
+        "p": 0.75,
+        "object": "result:c1:p101",
+        "error": 0,
+        "x": 1031.115966796875,
+        "y": 611.7619018554688,
+        "shared": true
+      },
+      {
+        "route": "compare-to-results",
+        "actualRoute": "compare-to-results",
+        "p": 1,
+        "object": "result:c1:p101",
+        "error": 0,
+        "x": 1072,
+        "y": 620,
+        "shared": true
+      }
+    ],
+    "nullVisible": true,
+    "state4": {
+      "index": 12,
+      "current": {
+        "step": 13,
+        "type": "INDEX_LOOKUP",
+        "source": "NESTED LOOPS",
+        "target": "Índice conceptual · PEDIDOS",
+        "rowIds": [
+          "c3"
+        ],
+        "blockIds": [
+          "CUST-02"
+        ],
+        "label": "Búsqueda de clave 3: 0 coincidencia(s).",
+        "explanation": "El índice es una hipótesis del escenario; no garantiza que Oracle lo elija.",
+        "illustrativeMetrics": {
+          "logicalReads": 2,
+          "physicalReads": 0,
+          "rowsRead": 3,
+          "outputRows": 3,
+          "comparisons": 12,
+          "workareaRows": 0
+        }
+      },
+      "output": [
+        {
+          "leftId": "c1",
+          "rightId": "p101"
+        },
+        {
+          "leftId": "c1",
+          "rightId": "p102"
+        },
+        {
+          "leftId": "c2",
+          "rightId": "p103"
+        }
+      ],
+      "metrics": {
+        "logicalReads": 2,
+        "physicalReads": 0,
+        "rowsRead": 3,
+        "outputRows": 3,
+        "comparisons": 12,
+        "workareaRows": 0
+      }
+    },
+    "responsive": [
+      {
+        "width": 1440,
+        "documentWidth": 1440,
+        "theme": "dark",
+        "stageWidth": 1117,
+        "stageScroll": 1117
+      },
+      {
+        "width": 1440,
+        "documentWidth": 1440,
+        "theme": "light",
+        "stageWidth": 1117,
+        "stageScroll": 1117
+      },
+      {
+        "width": 768,
+        "documentWidth": 768,
+        "theme": "dark",
+        "stageWidth": 720,
+        "stageScroll": 720
+      },
+      {
+        "width": 768,
+        "documentWidth": 768,
+        "theme": "light",
+        "stageWidth": 720,
+        "stageScroll": 720
+      },
+      {
+        "width": 375,
+        "documentWidth": 375,
+        "theme": "dark",
+        "stageWidth": 341,
+        "stageScroll": 1000
+      },
+      {
+        "width": 375,
+        "documentWidth": 375,
+        "theme": "light",
+        "stageWidth": 341,
+        "stageScroll": 1000
+      }
+    ],
+    "mobileFollow": {
+      "left": 420,
+      "top": 117,
+      "visible": true
+    },
+    "reduced": {
+      "matches": true,
+      "playDisabled": true,
+      "animations": 0,
+      "index": 1,
+      "playing": false
+    },
+    "keyboard": {
+      "spaceAdvanced": true
+    },
+    "state1": {
+      "index": 12,
+      "current": {
+        "step": 13,
+        "type": "INDEX_LOOKUP",
+        "source": "NESTED LOOPS",
+        "target": "Índice conceptual · PEDIDOS",
+        "rowIds": [
+          "c3"
+        ],
+        "blockIds": [
+          "CUST-02"
+        ],
+        "label": "Búsqueda de clave 3: 0 coincidencia(s).",
+        "explanation": "El índice es una hipótesis del escenario; no garantiza que Oracle lo elija.",
+        "illustrativeMetrics": {
+          "logicalReads": 2,
+          "physicalReads": 0,
+          "rowsRead": 3,
+          "outputRows": 3,
+          "comparisons": 12,
+          "workareaRows": 0
+        }
+      },
+      "output": [
+        {
+          "leftId": "c1",
+          "rightId": "p101"
+        },
+        {
+          "leftId": "c1",
+          "rightId": "p102"
+        },
+        {
+          "leftId": "c2",
+          "rightId": "p103"
+        }
+      ],
+      "metrics": {
+        "logicalReads": 2,
+        "physicalReads": 0,
+        "rowsRead": 3,
+        "outputRows": 3,
+        "comparisons": 12,
+        "workareaRows": 0
+      }
+    },
+    "captureStarted": 1796913440543,
+    "screenshots": [
+      {
+        "name": "outer-000",
+        "event": 4,
+        "routeProgress": 0,
+        "file": "/tmp/academy-sprint9-2-1/outer-000.png"
+      },
+      {
+        "name": "outer-025",
+        "event": 4,
+        "routeProgress": 0.25,
+        "file": "/tmp/academy-sprint9-2-1/outer-025.png"
+      },
+      {
+        "name": "outer-050",
+        "event": 4,
+        "routeProgress": 0.5,
+        "file": "/tmp/academy-sprint9-2-1/outer-050.png"
+      },
+      {
+        "name": "outer-075",
+        "event": 4,
+        "routeProgress": 0.75,
+        "file": "/tmp/academy-sprint9-2-1/outer-075.png"
+      },
+      {
+        "name": "outer-100",
+        "event": 4,
+        "routeProgress": 1,
+        "file": "/tmp/academy-sprint9-2-1/outer-100.png"
+      },
+      {
+        "name": "inner-transit",
+        "index": 5,
+        "p": 0.5,
+        "file": "/tmp/academy-sprint9-2-1/inner-transit.png"
+      },
+      {
+        "name": "keys-match",
+        "index": 5,
+        "p": 0.56,
+        "file": "/tmp/academy-sprint9-2-1/keys-match.png"
+      },
+      {
+        "name": "result-transit",
+        "index": 6,
+        "p": 0.41,
+        "file": "/tmp/academy-sprint9-2-1/result-transit.png"
+      },
+      {
+        "name": "result-received",
+        "index": 6,
+        "p": 0.82,
+        "file": "/tmp/academy-sprint9-2-1/result-received.png"
+      },
+      {
+        "name": "no-match-and-results",
+        "index": 12,
+        "p": 1,
+        "file": "/tmp/academy-sprint9-2-1/no-match-and-results.png"
+      },
+      {
+        "name": "warehouse-without-index",
+        "file": "/tmp/academy-sprint9-2-1/warehouse-without-index.png"
+      },
+      {
+        "name": "event-inspector-and-results",
+        "file": "/tmp/academy-sprint9-2-1/event-inspector-and-results.png"
+      }
+    ],
+    "finished": "2026-12-10T14:42:33.682Z",
+    "scenarios": [
+      {
+        "id": "retail",
+        "output": [
+          "c1:p101",
+          "c1:p102",
+          "c2:p103"
+        ],
+        "canonical": [
+          "c1:p101",
+          "c1:p102",
+          "c2:p103"
+        ],
+        "sqlMatches": true
+      },
+      {
+        "id": "finance",
+        "output": [
+          "l1:b1",
+          "l2:b2",
+          "l2:b3"
+        ],
+        "canonical": [
+          "l1:b1",
+          "l2:b2",
+          "l2:b3"
+        ],
+        "sqlMatches": true
+      },
+      {
+        "id": "warehouse",
+        "output": [
+          "d1:f1",
+          "d2:f2",
+          "d2:f3",
+          "d3:f4",
+          "d4:f5"
+        ],
+        "canonical": [
+          "d1:f1",
+          "d2:f2",
+          "d2:f3",
+          "d3:f4",
+          "d4:f5"
+        ],
+        "sqlMatches": true
+      }
+    ],
+    "docks": [
+      {
+        "scenario": "retail",
+        "event": 6,
+        "x": 1072,
+        "y": 620,
+        "pair": "c1:p101"
+      },
+      {
+        "scenario": "retail",
+        "event": 7,
+        "x": 1072,
+        "y": 639,
+        "pair": "c1:p102"
+      },
+      {
+        "scenario": "retail",
+        "event": 10,
+        "x": 1072,
+        "y": 658,
+        "pair": "c2:p103"
+      },
+      {
+        "scenario": "finance",
+        "event": 6,
+        "x": 1072,
+        "y": 620,
+        "pair": "l1:b1"
+      },
+      {
+        "scenario": "finance",
+        "event": 9,
+        "x": 1072,
+        "y": 639,
+        "pair": "l2:b2"
+      },
+      {
+        "scenario": "finance",
+        "event": 10,
+        "x": 1072,
+        "y": 658,
+        "pair": "l2:b3"
+      },
+      {
+        "scenario": "warehouse",
+        "event": 6,
+        "x": 1072,
+        "y": 620,
+        "pair": "d1:f1"
+      },
+      {
+        "scenario": "warehouse",
+        "event": 9,
+        "x": 1072,
+        "y": 639,
+        "pair": "d2:f2"
+      },
+      {
+        "scenario": "warehouse",
+        "event": 10,
+        "x": 1072,
+        "y": 658,
+        "pair": "d2:f3"
+      },
+      {
+        "scenario": "warehouse",
+        "event": 13,
+        "x": 1072,
+        "y": 677,
+        "pair": "d3:f4"
+      },
+      {
+        "scenario": "warehouse",
+        "event": 16,
+        "x": 1072,
+        "y": 696,
+        "pair": "d4:f5"
+      }
+    ],
+    "duplicateIds": 0,
+    "localResources": {
+      "count": 100,
+      "sameOriginHTTP200": true
+    }
+  },
+  "bufferPreservation": {
+    "identicalSVGScenes": 864,
+    "changed": 0,
+    "premiumPNGUnchanged": true,
+    "engineControllerCSSUnchanged": true
+  },
+  "legacyJoinPreservation": {
+    "engineUnchanged": true,
+    "hashEngineUnchanged": true,
+    "comparisonControllerRendererUnchanged": true
+  },
+  "sourceSHA256": {
+    "renderer/buffer-cache-scene.js": "35c7ab5a56621313bccad1da552cc51cec3723fd5e0384dae29e24c62b479aad",
+    "renderer/nested-loops-renderer.js": "c217be0395fd28faa064002c47946e18f9f873dc733fcab1783a86819a96f8fa",
+    "ui/nested-loops-lab.js": "f984886745a297251b49bd9d62ae461722e614a6f05989b99f06c2bd7d20e774",
+    "assets/nested-loops-lab.css": "b1c4817801a728e21a9e95c380798fcde252f5e8ff6936aafec74e43bb4ca111",
+    "assets/illustrations/nested-table-premium-v1.png": "f9566b0af8b75c9f5cfe3941222da4e075113b2b6c8f17799e7d4ee9da9279bf",
+    "assets/portal.js": "5283bb54a77254ece41b51a7ff14d22d4ccc8a72d991050ebf8484ec37af2446",
+    "index.html": "831da7954c14127b433b652c453c7298dc04f57b9240d54d0f2004af0ffc90c9",
+    "tests/nested-loops.test.js": "b204268666fdb7da7a9974bc34b31748c124cb042fa33fad15d224cc5468ae88"
+  },
+  "recording": {
+    "status": "complete",
+    "path": "/tmp/academy-sprint9-2-1/nested-loops-premium-1x.mp4",
+    "durationSeconds": 48.033333,
+    "bytes": 6644555,
+    "sha256": "b8a871357a20efe31a9ff8f81800ed4b20ad762adccb08f4f7142980740c3f60",
+    "codec": "h264",
+    "width": 2696,
+    "height": 1350,
+    "fps": 30,
+    "speed": 1,
+    "audioTracks": 0,
+    "displaySurface": "browser",
+    "onlyTargetTab": "http://127.0.0.1:8765/#nested-loops-join",
+    "captureTracksEnded": true,
+    "completedEducationalRun": true,
+    "outputPairs": [
+      "c1:p101",
+      "c1:p102",
+      "c2:p103"
+    ],
+    "pauseProgress": 0.4679705882353215,
+    "pauseHeldProgress": 0.4679705882353215,
+    "localProcessingOnly": true,
+    "approval": "explicit direct user message; capture limited to the Nested Loops localhost tab, no microphone/camera/audio or external transmission"
+  },
+  "limitations": [
+    "Local Chrome validation; no GitHub Pages deployment performed.",
+    "INDEX_LOOKUP describes an aggregate lookup, not a trace of individual rejected candidates.",
+    "Recordings and screenshots are session artifacts outside the runtime."
+  ],
+  "staticChecks": [
+    {
+      "name": "syntax renderer/buffer-cache-scene.js",
+      "passed": true
+    },
+    {
+      "name": "syntax renderer/nested-loops-renderer.js",
+      "passed": true
+    },
+    {
+      "name": "syntax ui/nested-loops-lab.js",
+      "passed": true
+    },
+    {
+      "name": "syntax assets/portal.js",
+      "passed": true
+    },
+    {
+      "name": "test -s index.html",
+      "passed": true
+    },
+    {
+      "name": "git diff --check",
+      "passed": true
+    },
+    {
+      "name": "no merge markers",
+      "passed": true
+    },
+    {
+      "name": "all educational engines and data unchanged",
+      "passed": true
+    },
+    {
+      "name": "documentation links",
+      "passed": true
+    }
+  ],
+  "secretScan": {
+    "scope": "tracked and untracked nonignored worktree text; excludes ignored files, binaries and Git history",
+    "scannedTextFiles": 167,
+    "skippedBinaryFiles": 7,
+    "findings": [],
+    "rules": [
+      "private-key",
+      "aws-access-key",
+      "github-token",
+      "openai-token",
+      "slack-token",
+      "assigned-secret"
+    ]
+  }
+}

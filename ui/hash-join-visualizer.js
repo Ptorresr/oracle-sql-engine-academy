@@ -5,20 +5,23 @@
   if (!root || !globalThis.OracleHashJoinEngine || !globalThis.oracleHashJoinScenarios || !globalThis.OracleHashJoinRenderer) return;
 
   const byId = (id) => document.getElementById(id);
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reducedPreference=matchMedia('(prefers-reduced-motion: reduce)'),reduceMotion=()=>reducedPreference.matches;
   const scenarios = globalThis.oracleHashJoinScenarios;
   const engine = globalThis.OracleHashJoinEngine;
   const renderer = globalThis.OracleHashJoinRenderer;
   let scenario = scenarios[0];
   let timeline = engine.createTimeline(scenario);
   let index = 0;
-  let timer = null;
+  let progress=1,playback=null,visual=null,premiumStage=null,sceneKey='',stateKey='';
+  const view=p=>globalThis.OraclePremiumHashJoinRenderer?.viewAt(scenario,timeline,index,p);
+  const controller=()=>playback ||= globalThis.OraclePremiumTimelinePlayback.create({context:'hash',getIndex:()=>index,getEvents:()=>timeline.events,getProgress:()=>progress,getSpeed:()=>Number(byId('hashSpeed').value)||1,durationMs:()=>['HASH_BUILD','HASH_PROBE'].includes(timeline.events[index].type)?5000:2600,onIndex:(i,p)=>move(i,p),onPlaying:playing=>{byId('hashPause').disabled=!playing;byId('hashPlay').setAttribute('aria-pressed',String(playing));byId('hashPlay').textContent=!playing&&progress<1?'▶ Resume':'▶ Play';},onProgress:p=>{progress=p;const v=visual?.setProgress(p);if(v){const key=JSON.stringify([v.phase,v.settled,v.state.hashRows,v.state.output]);if(key!==stateKey){stateKey=key;render();}}globalThis.OraclePresentationMode?.refresh('hash');}});
+  function upgrade(){if(premiumStage||!globalThis.OraclePremiumHashJoinRenderer)return;root.classList.add('premium-lab');const f=document.createElement('figure');f.className='premium-architecture';f.innerHTML='<div class="premium-stage" tabindex="0" role="region" aria-label="Hash Join del curso; flechas para desplazar"></div><figcaption>Mismo motor y timeline del capítulo original; componentes y geometría del Hash Join premium.</figcaption>';root.querySelector('.hash-toolbar').after(f);premiumStage=f.firstElementChild;render();}
+
   let selection = { kind: "event", id: 0 };
   let sqlVisible = false;
 
   function stop() {
-    if (timer) window.clearInterval(timer);
-    timer = null;
+    playback?.pause();
     byId("hashPause").disabled = true;
     byId("hashPlay").setAttribute("aria-pressed", "false");
   }
@@ -103,14 +106,14 @@
   }
 
   function render() {
-    const state = engine.stateAt(timeline, index);
-    const event = state.current;
+    const snapshot=view(progress)?.state||engine.stateAt(timeline,index),event=timeline.events[index],state={...snapshot,current:event};
     byId("hashScenarioPurpose").innerHTML = `<strong>¿Qué es?</strong> ${scenario.purpose}<br><strong>¿Cómo funciona?</strong> ${scenario.mechanism}<br><strong>¿Para qué sirve?</strong> ${scenario.useCase}<br><strong>Rendimiento:</strong> ${scenario.performance}`;
     byId("hashSql").textContent = scenario.sql;
     byId("hashDeveloperView").innerHTML = renderer.renderDeveloper(scenario, state, selection);
     byId("hashPlanView").innerHTML = renderer.renderPlan(scenario, state, selection);
-    byId("hashInternalsView").innerHTML = renderer.renderInternals(scenario, state, selection);
-    globalThis.OracleAnimatedDataFlow?.mount(byId("hashInternalsView").querySelector(".hash-illustration"), { kind: "hash", events: timeline.events, index, label: "HASH JOIN · flujo conceptual sobre ilustración 3D", onSelect: (next) => { stop(); move(next); } });
+    byId("hashInternalsView").innerHTML = premiumStage ? '<p>La arquitectura premium superior representa Build, Probe y Results. Sus buckets conservan las claves del Map educativo; no se inventan colisiones ni I/O.</p>' : renderer.renderInternals(scenario,state,selection);
+    if(premiumStage){const key=`${scenario.id}:${index}`;if(key!==sceneKey){visual=globalThis.OraclePremiumHashJoinRenderer.mount(premiumStage,scenario,timeline,index,progress,id=>select('component',id));sceneKey=key;}else visual?.setProgress(progress);}
+    // OracleAnimatedDataFlow owns the shared rAF controller and native path sampling.
     byId("hashEventLabel").textContent = event ? `${event.step}/${timeline.events.length} · ${event.type} · ${event.label}` : "Sin evento";
     byId("hashEventExplain").textContent = event?.explanation || "Elige un evento para revisar su explicación técnica.";
     byId("hashMetrics").textContent = `Lecturas lógicas*: ${state.metrics.logicalReads} · lecturas físicas*: ${state.metrics.physicalReads} · filas leídas*: ${state.metrics.rowsRead} · salida: ${state.metrics.outputRows} · TEMP*: ${state.metrics.tempPartitions}`;
@@ -121,7 +124,8 @@
     globalThis.OraclePresentationMode?.refresh("hash");
   }
 
-  function move(nextIndex) {
+  function move(nextIndex,nextProgress=1) {
+    progress=nextProgress;
     index = Math.max(0, Math.min(nextIndex, timeline.events.length - 1));
     selection = { kind: "event", id: index };
     render();
@@ -137,20 +141,7 @@
     if (target) target.focus();
   }
 
-  function start() {
-    if (reduceMotion || timer) return;
-    if (index === timeline.events.length - 1) index = 0;
-    const speed = Number(byId("hashSpeed").value);
-    byId("hashPause").disabled = false;
-    byId("hashPlay").setAttribute("aria-pressed", "true");
-    timer = window.setInterval(() => {
-      if (index === timeline.events.length - 1) {
-        stop();
-      } else {
-        move(index + 1);
-      }
-    }, Math.round(1200 / speed));
-  }
+  function start(){if(!reduceMotion()&&globalThis.OraclePremiumTimelinePlayback)controller().play();}
 
   function updateWhatIf() {
     const cardinality = byId("hashWhatCardinality").value;
@@ -172,7 +163,7 @@
     stop();
     scenario = scenarios.find((candidate) => candidate.id === event.target.value) || scenarios[0];
     timeline = engine.createTimeline(scenario);
-    index = 0;
+    index = 0;progress=1;sceneKey="";
     selection = { kind: "event", id: 0 };
     sqlVisible = false;
     render();
@@ -183,7 +174,7 @@
   byId("hashReset").addEventListener("click", () => { stop(); move(0); });
   byId("hashPlay").addEventListener("click", start);
   byId("hashPause").addEventListener("click", stop);
-  byId("hashSpeed").addEventListener("change", () => { if (timer) { stop(); start(); } });
+  byId("hashSpeed").addEventListener("change", () => { playback?.setSpeed(); });
   byId("hashEventList").addEventListener("click", (event) => {
     const target = event.target.closest("[data-event-index]");
     if (!target) return;
@@ -212,13 +203,16 @@
   ["hashWhatCardinality", "hashWhatMemory", "hashWhatIndex"].forEach((id) => byId(id).addEventListener("change", updateWhatIf));
   byId("hashTutor").addEventListener("click", updateTutor);
 
-  if (reduceMotion) {
+  if (reduceMotion()) {
     byId("hashPlay").disabled = true;
     byId("hashPlay").title = "Reproducción automática desactivada por preferencia de movimiento reducido";
   }
   render();
   updateWhatIf();
   describeComponent("SQL Execution Engine");
-  globalThis.OraclePresentationMode?.register({ id: "hash", root, kind: "hash", title: "HASH JOIN — Execution Engine", image: "assets/illustrations/hash-join-tech.png", getState: () => ({ events: timeline.events, index, event: timeline.events[index], speed: Number(byId("hashSpeed").value), playing: Boolean(timer), component: selection.kind === "component" ? selection.id : "SQL Execution Engine", subtitle: `${scenario.label} · flujo conceptual` }), actions: { play: () => byId("hashPlay").click(), pause: () => byId("hashPause").click(), previous: () => byId("hashPrevious").click(), next: () => byId("hashNext").click(), reset: () => byId("hashReset").click(), setSpeed: (value) => { byId("hashSpeed").value = String(value); byId("hashSpeed").dispatchEvent(new Event("change")); }, select: (next) => { stop(); move(next); } } });
-  globalThis.OracleHashJoinLab = Object.freeze({ getTimeline: () => timeline, getState: () => engine.stateAt(timeline, index), move });
+  const getState=()=>{const snapshot=view(progress)?.state||engine.stateAt(timeline,index);return {...snapshot,events:timeline.events,index,event:timeline.events[index],progress,speed:Number(byId('hashSpeed').value)||1,playing:Boolean(playback?.playing),view:view(progress),scenario,subtitle:scenario.label};};
+  const actions={play:start,pause:stop,previous:()=>{stop();move(index-1);},next:()=>{stop();move(index+1);},reset:()=>{stop();move(0);},setSpeed:value=>{byId('hashSpeed').value=String([1,2,4].includes(Number(value))?value:1);playback?.setSpeed();},select:i=>{stop();move(i);}};
+  globalThis.OracleHashJoinLab=Object.freeze({...actions,getState,getTimeline:()=>timeline,move,upgrade,setVisualProgress:p=>{stop();progress=Math.max(0,Math.min(1,Number(p)||0));render();},setScenario:id=>{byId('hashScenario').value=id;byId('hashScenario').dispatchEvent(new Event('change'));}});
+  globalThis.OraclePresentationMode?.register({id:'hash',root,kind:'hash',title:'HASH JOIN — Execution Engine',getState,actions,createPremiumScene:stage=>globalThis.OraclePremiumHashJoinRenderer.mount(stage,scenario,timeline,index,progress)});
+  reducedPreference.addEventListener('change',()=>{if(reduceMotion()){stop();}byId('hashPlay').disabled=reduceMotion();render();});
 })();

@@ -15,135 +15,61 @@
     return section;
   }
 
-  const section = ensureRoot();
-  const root = section?.querySelector("#performanceWhatIfLab");
-  if (!root || !globalThis.oraclePerformanceScenarios || !globalThis.OraclePerformanceWhatIfEngine || !globalThis.OraclePerformanceWhatIfRenderer) return;
-
-  const scenarios = globalThis.oraclePerformanceScenarios;
-  const engine = globalThis.OraclePerformanceWhatIfEngine;
-  const renderer = globalThis.OraclePerformanceWhatIfRenderer;
-  const byId = (id) => document.getElementById(id);
-  const prefersReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const reportActivity = (activity) => window.dispatchEvent(new CustomEvent("academy:performance-activity", { detail: { lab: "performance-what-if", activity } }));
-  let scenario = scenarios[0];
-  let variants = { A: {}, B: {} };
-  let comparison = null;
-  let indexes = { A: 0, B: 0 };
-  let activeTrack = "A";
-  let sqlVisible = false;
-  let timer = null;
-
-  function selectedTrack() { return byId("whatifEditTrack").value; }
-  function trackFor(id) { return id === "A" ? comparison.baseline : comparison.variant; }
-  function populationValue(value) { return value === "different" ? `${scenario.whatIfModel.initialValues.populationId}-alternative` : scenario.whatIfModel.initialValues.populationId; }
-  function controlValues() {
-    return { selectivity: Number(byId("whatifSelectivity").value), indexAvailable: byId("whatifIndex").value === "true", optimizerDistribution: byId("whatifDistribution").value, cacheMode: byId("whatifCache").value, capacityBlocks: Number(byId("whatifCapacity").value), memoryBudgetUnits: Number(byId("whatifBudget").value), baseRows: Number(byId("whatifVolume").value), populationId: populationValue(byId("whatifPopulation").value) };
+  const section=ensureRoot(),root=section?.querySelector('#performanceWhatIfLab');
+  if(!root||!globalThis.OraclePerformanceWhatIfEngine)return;
+  const scenarios=globalThis.oraclePerformanceScenarios,E=globalThis.OraclePerformanceWhatIfEngine,R=globalThis.OraclePerformanceWhatIfRenderer,byId=id=>document.getElementById(id),reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  let scenario=scenarios[0],variants={A:{},B:{}},comparison=null,tracks={},activeTrack='A',sqlVisible=false,pair=null,stages={},mounts={},views={},cardKeys={},grid=null,inspectorKey='';
+  const trackFor=id=>id==='A'?comparison.baseline:comparison.variant,indexes=()=>({A:tracks.A.index,B:tracks.B.index});
+  const project=(id,p=tracks[id].progress)=>globalThis.OraclePremiumPerformanceRenderer?.project(scenario,trackFor(id),tracks[id].index,p);
+  function controls(){byId('whatifPlay').disabled=reduced.matches||!pair;byId('whatifPause').disabled=!pair?.playing;byId('whatifPlay').setAttribute('aria-pressed',String(Boolean(pair?.playing)));byId('whatifPlay').textContent=!pair?.playing&&Object.values(tracks).some(t=>t.progress<1)?'▶ Resume':'▶ Play';byId('whatifPrevious').disabled=tracks[activeTrack]?.index===0;byId('whatifNext').disabled=tracks[activeTrack]?.index===trackFor(activeTrack).events.length-1;}
+  function stop(){pair?.pause();controls();}
+  function currentState(){const state=E.stateAt(comparison,indexes());return { ...state,a:{...state.a,stageState:project('A')?.state||state.a.stageState},b:{...state.b,stageState:project('B')?.state||state.b.stageState} };}
+  function renderCard(id,force=false){
+    const v=views[id]||project(id),t=tracks[id],key=JSON.stringify([t.index,v?.arrived,trackFor(id).parameters]);if(!force&&cardKeys[id]===key)return;cardKeys[id]=key;
+    const raw=E.stateAt(comparison,indexes())[id.toLowerCase()],state={...raw,stageState:v?.state||raw.stageState};
+    byId(`whatifTrack${id}`).innerHTML=R.renderTrack(scenario,trackFor(id),state,{track:id,index:t.index});
+    // The primary premium scene replaces the previous background/point overlay.
+    byId(`whatifTrack${id}`).querySelector('.whatif-flow-illustration')?.remove();
   }
-  function applyControls(trackId) {
-    const defaults = scenario.whatIfModel.initialValues;
-    const values = { ...defaults, ...variants[trackId] };
-    byId("whatifSelectivity").value = String(values.selectivity);
-    byId("whatifIndex").value = String(values.indexAvailable);
-    byId("whatifDistribution").value = values.optimizerDistribution;
-    byId("whatifCache").value = values.cacheMode;
-    byId("whatifCapacity").value = String(values.capacityBlocks);
-    byId("whatifBudget").value = String(values.memoryBudgetUnits);
-    byId("whatifVolume").value = String(values.baseRows);
-    byId("whatifPopulation").value = values.populationId === defaults.populationId ? "same" : "different";
+  function renderInspector(){const state=currentState();const ik=JSON.stringify([activeTrack,tracks[activeTrack].index,project(activeTrack)?.arrived]);if(ik!==inspectorKey){byId('whatifInspector').innerHTML=R.renderInspector(state,activeTrack);inspectorKey=ik;}const t=tracks[activeTrack],v=views[activeTrack]||project(activeTrack);byId('whatifStatus').textContent=`Track ${activeTrack} · ${t.index+1}/${t.timeline.events.length} · ${v?.event.type||t.timeline.events[t.index].type} · ${v?.phase||''}. ${comparison.comparability.reason}`;globalThis.OraclePresentationMode?.refresh('performance-what-if');}
+  function render(){
+    if(!comparison)return;
+    byId('whatifComparison').innerHTML=R.renderComparison(comparison);
+    for(const id of ['A','B']){if(stages[id]){mounts[id]=globalThis.OraclePremiumPerformanceRenderer.mount(stages[id],()=>scenario,()=>trackFor(id),()=>tracks[id].index,tracks[id].progress,entity=>{activeTrack=id;renderInspector();});views[id]=project(id);}renderCard(id,true);}
+    renderInspector();controls();byId('whatifSqlPanel').hidden=!sqlVisible;byId('whatifSqlPanel').textContent=scenario.sql+'\n\nLas cláusulas dan contexto lógico; no fuerzan cache, PGA, TEMP ni un plan de Oracle.';byId('whatifRelatedSql').setAttribute('aria-expanded',String(sqlVisible));
   }
-  function stop() {
-    if (timer) window.clearInterval(timer);
-    timer = null;
-    byId("whatifPause").disabled = true;
-    byId("whatifPlay").setAttribute("aria-pressed", "false");
+  function applyControls(id){const d=scenario.whatIfModel.initialValues,v={...d,...variants[id]};for(const [k,suffix] of Object.entries({selectivity:'Selectivity',indexAvailable:'Index',optimizerDistribution:'Distribution',cacheMode:'Cache',capacityBlocks:'Capacity',memoryBudgetUnits:'Budget',baseRows:'Volume'}))byId('whatif'+suffix).value=String(v[k]);byId('whatifPopulation').value=v.populationId===d.populationId?'same':'different';}
+  function rebuild(changed){
+    pair?.pause();comparison=E.createComparison(scenario,{a:variants.A,b:variants.B});
+    for(const id of ['A','B'])tracks[id]={timeline:trackFor(id),index:changed&&changed!==id?Math.min(tracks[id]?.index||0,trackFor(id).events.length-1):0,progress:changed&&changed!==id?tracks[id]?.progress??1:1};
+    sqlVisible=false;cardKeys={};render();
   }
-  function rebuild() {
-    stop();
-    comparison = engine.createComparison(scenario, { a: variants.A, b: variants.B });
-    indexes = { A: 0, B: 0 };
-    activeTrack = selectedTrack();
-    sqlVisible = false;
-    render();
+  function move(id,index,focus=false){activeTrack=id;if(pair)pair.select(id,index);else{tracks[id].index=Math.max(0,Math.min(trackFor(id).events.length-1,index));tracks[id].progress=1;render();}if(focus)root.querySelector(`[data-whatif-track="${id}"][data-whatif-event-index="${tracks[id].index}"]`)?.focus();}
+  function setSpeed(value){byId('whatifSpeed').value=String([1,2,4].includes(Number(value))?Number(value):1);pair?.setSpeed();controls();}
+  function upgrade(){
+    if(grid||!globalThis.OraclePremiumPerformanceRenderer||!globalThis.OraclePremiumPairController)return;
+    root.classList.add('premium-lab');grid=document.createElement('div');grid.className='premium-comparison-grid';
+    grid.innerHTML=['A','B'].map(id=>`<figure class="premium-architecture"><figcaption><strong>TRACK ${id} · ${id==='A'?'BASELINE':'VARIANTE'}</strong> · etapa y métricas independientes</figcaption><div class="premium-stage premium-performance-stage" id="whatifPremium${id}" tabindex="0" role="region" aria-label="Arquitectura Track ${id}; flechas para desplazar en móvil"></div></figure>`).join('');
+    root.querySelector('.whatif-controls').after(grid);for(const id of ['A','B'])stages[id]=byId(`whatifPremium${id}`);
+    const toggle=document.createElement('button');toggle.type='button';toggle.className='btn';toggle.textContent='Apilar / comparar lado a lado';toggle.onclick=()=>grid.classList.toggle('is-stacked');root.querySelector('.whatif-controls').append(toggle);
+    pair=globalThis.OraclePremiumPairController.create({context:'performance-what-if',keys:['A','B'],getTracks:()=>tracks,getActive:()=>activeTrack,isSync:()=>byId('whatifMode').value==='sync',getSpeed:()=>Number(byId('whatifSpeed').value)||1,reduced:()=>reduced.matches,duration:e=>['READ_BLOCK','CACHE_HIT','ACCESS_PATH_SELECTED'].includes(e.type)?1100:4200,onChange:render,onPlaying:controls,onProgress:(id,p)=>{views[id]=mounts[id]?.setProgress(p);renderCard(id);renderInspector();controls();}});render();
   }
-  function syncFrom(trackId, nextIndex) {
-    const track = trackFor(trackId);
-    const ratio = track.events.length <= 1 ? 0 : Math.max(0, Math.min(nextIndex, track.events.length - 1)) / (track.events.length - 1);
-    indexes.A = Math.round(ratio * (comparison.baseline.events.length - 1));
-    indexes.B = Math.round(ratio * (comparison.variant.events.length - 1));
-  }
-  function move(trackId, nextIndex, restoreFocus = false) {
-    activeTrack = trackId;
-    if (byId("whatifMode").value === "sync") syncFrom(trackId, nextIndex);
-    else indexes[trackId] = Math.max(0, Math.min(nextIndex, trackFor(trackId).events.length - 1));
-    render();
-    if (restoreFocus) root.querySelector(`[data-whatif-track="${trackId}"][data-whatif-event-index="${indexes[trackId]}"]`)?.focus();
-  }
-  function render() {
-    const state = engine.stateAt(comparison, indexes);
-    byId("whatifComparison").innerHTML = renderer.renderComparison(comparison);
-    byId("whatifTrackA").innerHTML = renderer.renderTrack(scenario, comparison.baseline, state.a, { track: "A", index: indexes.A });
-    byId("whatifTrackB").innerHTML = renderer.renderTrack(scenario, comparison.variant, state.b, { track: "B", index: indexes.B });
-    byId("whatifInspector").innerHTML = renderer.renderInspector(state, activeTrack);
-    const activeState = activeTrack === "A" ? state.a : state.b;
-    byId("whatifStatus").textContent = `Track ${activeTrack} · ${activeState.index + 1}/${trackFor(activeTrack).events.length} · ${activeState.current.type}. ${comparison.comparability.comparable ? "Resultado comparable bajo la regla declarada." : "Resultado no comparable bajo la regla declarada."}`;
-    byId("whatifPrevious").disabled = indexes[activeTrack] === 0;
-    byId("whatifNext").disabled = indexes[activeTrack] === trackFor(activeTrack).events.length - 1;
-    byId("whatifPlay").disabled = prefersReducedMotion();
-    byId("whatifPause").disabled = !timer;
-    byId("whatifSqlPanel").hidden = !sqlVisible;
-    byId("whatifRelatedSql").setAttribute("aria-expanded", String(sqlVisible));
-    byId("whatifRelatedSql").textContent = sqlVisible ? "Ocultar SQL relacionado" : "Ver SQL relacionado";
-    byId("whatifSqlPanel").textContent = `${scenario.sql}\n\nRelación SQL: FROM, JOIN, ON, WHERE, GROUP BY y ORDER BY describen contexto lógico. No fuerzan una ruta de acceso, método de JOIN, estado de cache, workarea ni TEMP.`;
-    globalThis.OracleAnimatedDataFlow?.mount(byId("whatifTrackA").querySelector(".whatif-flow-illustration"), { kind: "performance-what-if", events: comparison.baseline.events, index: indexes.A, label: "Track A · flujo educativo", onSelect: (next) => { stop(); move("A", next); } });
-    globalThis.OracleAnimatedDataFlow?.mount(byId("whatifTrackB").querySelector(".whatif-flow-illustration"), { kind: "performance-what-if", events: comparison.variant.events, index: indexes.B, label: "Track B · flujo educativo", onSelect: (next) => { stop(); move("B", next); } });
-    globalThis.OraclePresentationMode?.refresh("performance-what-if");
-  }
-  function start() {
-    if (prefersReducedMotion() || timer) return;
-    const track = trackFor(activeTrack);
-    if (indexes[activeTrack] === track.events.length - 1) move(activeTrack, 0);
-    const speed = Number(byId("whatifSpeed").value) || 1;
-    timer = window.setInterval(() => {
-      const currentTrack = trackFor(activeTrack);
-      if (indexes[activeTrack] >= currentTrack.events.length - 1) stop();
-      else move(activeTrack, indexes[activeTrack] + 1);
-    }, Math.round(1200 / speed));
-    byId("whatifPause").disabled = false;
-    byId("whatifPlay").setAttribute("aria-pressed", "true");
-  }
-
-  function setSpeed(value) {
-    byId("whatifSpeed").value = String(value);
-    if (timer) { stop(); start(); }
-    render();
-  }
-
-  byId("whatifScenario").innerHTML = scenarios.map((candidate) => `<option value="${candidate.id}">${candidate.label}</option>`).join("");
-  byId("whatifScenario").addEventListener("change", (event) => { scenario = scenarios.find((candidate) => candidate.id === event.target.value) || scenarios[0]; variants = { A: {}, B: {} }; applyControls(selectedTrack()); rebuild(); });
-  byId("whatifEditTrack").addEventListener("change", () => { activeTrack = selectedTrack(); applyControls(activeTrack); render(); });
-  ["whatifSelectivity", "whatifIndex", "whatifDistribution", "whatifCache", "whatifCapacity", "whatifBudget", "whatifVolume", "whatifPopulation"].forEach((id) => byId(id).addEventListener("change", () => { const trackId = selectedTrack(); variants[trackId] = controlValues(); rebuild(); if (trackId === "B") reportActivity("performance-comparison-reviewed"); }));
-  byId("whatifMode").addEventListener("change", () => render());
-  byId("whatifPrevious").addEventListener("click", () => { stop(); move(activeTrack, indexes[activeTrack] - 1); });
-  byId("whatifNext").addEventListener("click", () => { stop(); move(activeTrack, indexes[activeTrack] + 1); });
-  byId("whatifPlay").addEventListener("click", start);
-  byId("whatifPause").addEventListener("click", stop);
-  byId("whatifReset").addEventListener("click", () => { variants = { A: {}, B: {} }; applyControls(selectedTrack()); rebuild(); });
-  byId("whatifSpeed").addEventListener("change", () => setSpeed(Number(byId("whatifSpeed").value)));
-  byId("whatifRelatedSql").addEventListener("click", () => { sqlVisible = !sqlVisible; render(); });
-  byId("whatifTutor").addEventListener("click", () => { const state = engine.stateAt(comparison, indexes); const selectedState = activeTrack === "A" ? state.a : state.b; byId("whatifTutorOutput").textContent = `Tutor local · Track ${activeTrack}: ${selectedState.current.explanation?.what || selectedState.current.label} ${comparison.comparability.reason} ${comparison.limitations[0]}`; });
-  root.addEventListener("click", (event) => { const target = event.target.closest("[data-whatif-event-index]"); if (target) { stop(); move(target.dataset.whatifTrack, Number(target.dataset.whatifEventIndex), true); } });
-  root.addEventListener("keydown", (event) => { if (!["Enter", " "].includes(event.key)) return; const target = event.target.closest("[data-whatif-event-index]"); if (target) { event.preventDefault(); stop(); move(target.dataset.whatifTrack, Number(target.dataset.whatifEventIndex), true); } });
-  if (prefersReducedMotion()) { byId("whatifPlay").disabled = true; byId("whatifPlay").title = "Reproducción automática desactivada por prefers-reduced-motion"; }
-  window.matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", () => { if (prefersReducedMotion()) stop(); render(); });
-  applyControls("A");
-  rebuild();
-  byId("whatifScenario").dataset.performanceFocus = "true";
-  const getState = () => {
-    const state = engine.stateAt(comparison, indexes);
-    const activeState = activeTrack === "A" ? state.a : state.b;
-    return Object.freeze({ events: trackFor(activeTrack).events, index: indexes[activeTrack], event: activeState.current, speed: Number(byId("whatifSpeed").value) || 1, playing: Boolean(timer), supportsPlayback: !prefersReducedMotion(), component: `Track ${activeTrack} · ${activeState.current?.target || "comparación"}`, subtitle: comparison.comparability.reason });
-  };
-  const actions = Object.freeze({ play: start, pause: stop, previous: () => { stop(); move(activeTrack, indexes[activeTrack] - 1); }, next: () => { stop(); move(activeTrack, indexes[activeTrack] + 1); }, reset: () => { variants = { A: {}, B: {} }; applyControls(selectedTrack()); rebuild(); }, setSpeed, select: (next) => { stop(); move(activeTrack, next); } });
-  globalThis.OraclePerformanceWhatIfLab = Object.freeze({ getComparison: () => comparison, getState, move, rebuild, ...actions });
-  globalThis.OraclePresentationMode?.register({ id: "performance-what-if", root, kind: "performance-what-if", title: "Performance What-If A/B", image: "assets/illustrations/performance-what-if-tech.svg", getState, actions });
+  byId('whatifScenario').innerHTML=scenarios.map(s=>`<option value="${s.id}">${s.label}</option>`).join('');
+  byId('whatifScenario').onchange=e=>{scenario=scenarios.find(s=>s.id===e.target.value)||scenarios[0];variants={A:{},B:{}};applyControls(activeTrack);rebuild();};
+  byId('whatifEditTrack').onchange=()=>{stop();activeTrack=byId('whatifEditTrack').value;applyControls(activeTrack);renderInspector();};
+  const inputs={Selectivity:['selectivity',Number],Index:['indexAvailable',v=>v==='true'],Distribution:['optimizerDistribution',String],Cache:['cacheMode',String],Capacity:['capacityBlocks',Number],Budget:['memoryBudgetUnits',Number],Volume:['baseRows',Number],Population:['populationId',v=>scenario.whatIfModel.initialValues.populationId+(v==='different'?'-alternative':'')]};
+  for(const [suffix,[key,parse]] of Object.entries(inputs))byId('whatif'+suffix).onchange=e=>{variants[activeTrack]={...variants[activeTrack],[key]:parse(e.target.value)};rebuild(activeTrack);window.dispatchEvent(new CustomEvent('academy:performance-activity',{detail:{lab:'performance-what-if',activity:'performance-comparison-reviewed'}}));};
+  byId('whatifMode').onchange=stop;
+  byId('whatifPrevious').onclick=()=>pair?.move(-1);byId('whatifNext').onclick=()=>pair?.move(1);byId('whatifPlay').onclick=()=>pair?.play();byId('whatifPause').onclick=stop;
+  function reset(){variants={A:{},B:{}};applyControls(activeTrack);rebuild();}
+  byId('whatifReset').onclick=reset;byId('whatifSpeed').onchange=e=>setSpeed(e.target.value);byId('whatifRelatedSql').onclick=()=>{sqlVisible=!sqlVisible;byId('whatifSqlPanel').hidden=!sqlVisible;byId('whatifRelatedSql').setAttribute('aria-expanded',String(sqlVisible));};
+  byId('whatifTutor').onclick=()=>{const v=project(activeTrack);byId('whatifTutorOutput').textContent=`Tutor local basado en reglas · ${v?.event.label||''}. ${comparison.comparability.reason} Las métricas proceden únicamente de la etapa activa; el resumen final es una comparación derivada, no un benchmark.`;};
+  root.addEventListener('click',e=>{const b=e.target.closest('[data-whatif-event-index]');if(b)move(b.dataset.whatifTrack,Number(b.dataset.whatifEventIndex),true);});
+  reduced.addEventListener('change',()=>{stop();if(reduced.matches){render();}});
+  applyControls('A');rebuild();byId('whatifScenario').dataset.performanceFocus='true';
+  const getState=()=>{const t=tracks[activeTrack];return {scenario,events:t.timeline.events,index:t.index,event:t.timeline.events[t.index],progress:t.progress,speed:Number(byId('whatifSpeed').value)||1,playing:Boolean(pair?.playing),view:project(activeTrack),component:`Track ${activeTrack}`,subtitle:comparison.comparability.reason};};
+  const actions={play:()=>pair?.play(),pause:stop,previous:()=>pair?.move(-1),next:()=>pair?.move(1),reset,setSpeed,select:i=>move(activeTrack,i)};
+  globalThis.OraclePerformanceWhatIfLab=Object.freeze({...actions,getState,getComparison:()=>comparison,getTracks:()=>tracks,move,rebuild,upgrade,setVisualProgress:(id,p)=>pair?.setVisualProgress(id,p),setActive:id=>{stop();activeTrack=id==='B'?'B':'A';byId('whatifEditTrack').value=activeTrack;applyControls(activeTrack);renderInspector();},setSync:value=>{stop();byId('whatifMode').value=value?'sync':'independent';},setScenario:id=>{byId('whatifScenario').value=id;byId('whatifScenario').dispatchEvent(new Event('change'));},setVariant:(id,values)=>{variants[id]={...variants[id],...values};rebuild(id);if(activeTrack===id)applyControls(id);}});
+  globalThis.OraclePresentationMode?.register({id:'performance-what-if',root,kind:'performance-what-if',title:'Performance What-If A/B',getState,actions,createPremiumScene:target=>globalThis.OraclePremiumPerformanceRenderer.mount(target,()=>scenario,()=>trackFor(activeTrack),()=>tracks[activeTrack].index,tracks[activeTrack].progress)});
+  // OracleAnimatedDataFlow owns path sampling and both presentation clocks, never results.
 })();

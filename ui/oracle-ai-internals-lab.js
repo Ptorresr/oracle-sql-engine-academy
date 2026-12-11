@@ -3,7 +3,8 @@
 
   const labRoot = document.getElementById("ai");
   if (!labRoot || !globalThis.OracleVectorSearchEngine) return;
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reducedPreference=matchMedia("(prefers-reduced-motion: reduce)");
+  const reducedMotion=()=>reducedPreference.matches;
   const labs = Object.freeze([
     { id: "ai-vector-search", label: "AI Vector Search", scenarios: globalThis.oracleAiVectorScenarios, engine: globalThis.OracleVectorSearchEngine, renderer: globalThis.OracleVectorSearchRenderer, kind: "vector", definition: "Compara embeddings sintéticos mediante una métrica de distancia y recupera vecinos Top-K.", mechanism: "El motor calcula distancias deterministas sobre vectores del dataset y ordena los resultados.", purpose: "Explorar similitud semántica sin invocar un modelo ni un índice real.", internals: "VECTOR, índice y HNSW/IVF se explican como conceptos; la proyección 2D y la búsqueda approximate son abstracciones educativas." },
     { id: "hybrid-vector-search", label: "Hybrid Vector Search", scenarios: globalThis.oracleHybridSearchScenarios, engine: globalThis.OracleHybridSearchEngine, renderer: globalThis.OracleHybridSearchRenderer, kind: "hybrid", definition: "Combina señales textuales y semánticas sobre documentos sintéticos.", mechanism: "Recorre una ruta textual y una vectorial, normaliza señales y aplica una fusión ponderada explícita.", purpose: "Entender por qué los scores nativos no deben mezclarse sin una estrategia declarada.", internals: "DBMS_HYBRID_VECTOR.SEARCH usa índices híbridos documentados; la fusión mostrada es local y no describe el ranking interno de Oracle." },
@@ -15,7 +16,10 @@
   let activeLabId = labs[0].id;
   let selectedScenarioId = labs[0].scenarios[0].id;
   let selectedStep = 0;
-  let timer = null;
+  let progress=1,playback=null,premiumStage=null,visual=null,cachedTimeline=null,cachedKey='';
+  const controller=()=>playback ||= globalThis.OraclePremiumTimelinePlayback.create({context:'ai-internals',getIndex:()=>selectedStep,getEvents:()=>run().events,getProgress:()=>progress,getSpeed:()=>speed,durationMs:()=>3200,onIndex:(i,p)=>{selectedStep=i;progress=p;render();},onProgress:p=>{progress=p;visual?.setProgress(p);globalThis.OraclePresentationMode?.refresh('ai-internals');},onPlaying:playing=>{byId('aiPause').disabled=!playing;byId('aiPlay').setAttribute('aria-pressed',String(playing));byId('aiPlay').textContent=!playing&&progress<1?'▶ Resume':'▶ Play';}});
+  function upgrade(){if(premiumStage||!globalThis.OraclePremiumEventRenderer)return;shell.classList.add('premium-lab');const f=shell.querySelector('.ai-internals-illustration');f.className='premium-architecture';f.innerHTML='<div class="premium-stage" tabindex="0" role="region" aria-label="Processing Flow premium; flechas para desplazar"></div><figcaption>Eventos existentes, IDs sintéticos y servicios simulados. Las relaciones sin transporte declarado se iluminan sin crear paquetes.</figcaption>';premiumStage=f.firstElementChild;shell.querySelector('.ai-toolbar').after(f);render();}
+
   let speed = 1;
   const settings = { metric: "COSINE", topK: 2, mode: "exact", candidateCount: 3, textWeight: 0.5, chunkSize: 8, overlap: 1 };
   const byId = (id) => document.getElementById(id);
@@ -23,7 +27,7 @@
   const activeScenario = () => activeLab().scenarios.find((scenario) => scenario.id === selectedScenarioId) || activeLab().scenarios[0];
   const readProgress = () => { try { return JSON.parse(localStorage.getItem(progressKey) || "{\"visited\":[],\"completed\":[]}"); } catch { return { visited: [], completed: [] }; } };
   const markProgress = (id) => { const progress = readProgress(); if (!progress.visited.includes(id)) progress.visited.push(id); if (!progress.completed.includes(id)) progress.completed.push(id); localStorage.setItem(progressKey, JSON.stringify(progress)); byId("aiInternalsProgress").textContent = `${progress.completed.length} de ${labs.length} laboratorios explorados en este navegador.`; };
-  const run = () => {
+  const generate = () => {
     const lab = activeLab();
     const scenario = activeScenario();
     if (lab.kind === "vector") return lab.engine.run(scenario, settings);
@@ -31,6 +35,7 @@
     if (lab.kind === "rag") return lab.engine.run(scenario, settings);
     return lab.engine.run(scenario);
   };
+  const run=()=>{const key=JSON.stringify([activeLabId,selectedScenarioId,settings]);if(key!==cachedKey){cachedTimeline=generate();cachedKey=key;}return cachedTimeline;};
   const eventButtons = (timeline) => timeline.events.map((event, index) => `<button type="button" class="ai-event${index === selectedStep ? " is-selected" : ""}" data-ai-step="${index}" aria-pressed="${index === selectedStep}"><span>${event.step}</span>${event.type.replaceAll("_", " ")}</button>`).join("");
   const contentFor = (timeline) => {
     const lab = activeLab();
@@ -47,7 +52,7 @@
     const scenario = activeScenario();
     const timeline = run();
     selectedStep = Math.max(0, Math.min(selectedStep, timeline.events.length - 1));
-    const { event, visual } = contentFor(timeline);
+    const {event,visual:dataVisual}=contentFor(timeline);
     document.querySelectorAll("[data-ai-lab]").forEach((button) => {
       const selected = button.dataset.aiLab === lab.id;
       button.setAttribute("aria-selected", String(selected));
@@ -61,18 +66,19 @@
     byId("aiInternalsInternals").textContent = lab.internals;
     byId("aiInternalsScenario").innerHTML = lab.scenarios.map((item) => `<option value="${item.id}">${item.title}</option>`).join("");
     byId("aiInternalsScenario").value = scenario.id;
-    byId("aiDataVisual").innerHTML = visual;
-    globalThis.OracleAnimatedDataFlow?.mount(shell.querySelector(".ai-internals-illustration"), { kind: "ai-internals", events: timeline.events, index: selectedStep, label: `${lab.label} · flujo conceptual sobre ilustración 3D`, onSelect: (next) => { selectedStep = next; render(); } });
+    byId("aiDataVisual").innerHTML=dataVisual;
+    if(premiumStage)visual=globalThis.OraclePremiumEventRenderer.mount(premiumStage,timeline.events,selectedStep,progress,lab.label,()=>{},{timeline,scenario});
+    // OracleAnimatedDataFlow supplies the path sampler and shared rAF controller.
     byId("aiLearningQuestions").innerHTML = `<h4>Comprueba tu comprensión</h4><ol>${scenario.questions.map((question) => `<li>${globalThis.OracleAiDataFlowRenderer.escape(question)}</li>`).join("")}</ol>`;
-    byId("aiFlowVisual").innerHTML = globalThis.OracleAiDataFlowRenderer.renderFlow(timeline.events, selectedStep, `${lab.label}: flujo de procesamiento educativo`);
+    byId("aiFlowVisual").innerHTML = premiumStage ? `<p>${event.source} → ${event.target}. La arquitectura premium superior sigue este mismo evento. ${event.explanation.dba}</p>` : globalThis.OracleAiDataFlowRenderer.renderFlow(timeline.events,selectedStep,lab.label);
     byId("aiEventTimeline").innerHTML = eventButtons(timeline);
     byId("aiEventInspector").innerHTML = globalThis.OracleAiDataFlowRenderer.renderInspector(event);
     byId("aiPerspectives").innerHTML = globalThis.OracleAiDataFlowRenderer.renderPerspectives(event, scenario.sql);
     byId("aiWhatIfOutput").textContent = whatIfMessage(timeline);
     byId("aiTutorOutput").textContent = tutorMessage(event);
     byId("aiCurrentStep").textContent = `Paso ${event.step} de ${timeline.events.length} · ${event.label}`;
-    byId("aiPlay").disabled = reducedMotion;
-    byId("aiPlay").textContent = reducedMotion ? "▶ Movimiento reducido" : "▶ Play";
+    byId("aiPlay").disabled = reducedMotion();
+    byId("aiPlay").textContent = reducedMotion() ? "▶ Movimiento reducido" : "▶ Play";
     markProgress(lab.id);
     bindDynamic(timeline);
     globalThis.OraclePresentationMode?.refresh("ai-internals");
@@ -104,17 +110,17 @@
     stop();
     activeLabId = id;
     selectedScenarioId = activeLab().scenarios[0].id;
-    selectedStep = 0;
-    if (updateRoute && location.hash !== `#${id}`) history.pushState({ aiLab: id }, "", `#${id}`);
+    selectedStep = 0;progress=1;
+    if (updateRoute && location.hash !== `#${id}`) { history.pushState({ aiLab: id }, "", `#${id}`); window.dispatchEvent(new CustomEvent("academy:route-change")); }
     render();
     window.dispatchEvent(new CustomEvent("academy:oracle-ai-active", { detail: { labId: id } }));
   };
-  const step = (delta) => { const timeline = run(); selectedStep = (selectedStep + delta + timeline.events.length) % timeline.events.length; render(); };
-  const stop = () => { if (timer) clearInterval(timer); timer = null; byId("aiPause").disabled = true; byId("aiPlay").setAttribute("aria-pressed", "false"); };
-  const play = () => { if (reducedMotion || timer) return; byId("aiPause").disabled = false; byId("aiPlay").setAttribute("aria-pressed", "true"); timer = setInterval(() => step(1), Math.round(1400 / speed)); };
+  const step=delta=>{stop();selectedStep=(selectedStep+delta+run().events.length)%run().events.length;progress=1;render();};
+  const stop=()=>{playback?.pause();byId('aiPause').disabled=true;byId('aiPlay').setAttribute('aria-pressed','false');};
+  const play=()=>{if(!reducedMotion()&&globalThis.OraclePremiumTimelinePlayback)controller().play();};
   const bindDynamic = (timeline) => {
-    document.querySelectorAll("[data-ai-step]").forEach((button) => button.addEventListener("click", () => { selectedStep = Number(button.dataset.aiStep); render(); }));
-    document.querySelectorAll(".ai-flow-node").forEach((node) => { const select = () => { selectedStep = Number(node.dataset.aiEvent); render(); }; node.addEventListener("click", select); node.addEventListener("keydown", (event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); select(); } }); });
+    document.querySelectorAll("[data-ai-step]").forEach((button) => button.addEventListener("click", () => { stop();selectedStep = Number(button.dataset.aiStep);progress=1; render(); }));
+    document.querySelectorAll(".ai-flow-node").forEach((node) => { const select = () => { stop();selectedStep = Number(node.dataset.aiEvent);progress=1; render(); }; node.addEventListener("click", select); node.addEventListener("keydown", (event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); select(); } }); });
     document.querySelectorAll("[data-vector-id]").forEach((node) => node.addEventListener("click", () => { const index = timeline.events.findIndex((event) => event.rowIds.includes(node.dataset.vectorId) && event.type === "VECTOR_DISTANCE_CALCULATED"); if (index >= 0) { selectedStep = index; render(); } }));
   };
   const shell = document.createElement("section");
@@ -135,11 +141,14 @@
   byId("aiChunkSize").addEventListener("change", (event) => { settings.chunkSize = Number(event.target.value); render(); });
   byId("aiOverlap").addEventListener("change", (event) => { settings.overlap = Number(event.target.value); render(); });
   byId("aiApplyWhatIf").addEventListener("click", render); byId("aiTutorQuestion").addEventListener("change", render);
-  byId("aiPrevious").addEventListener("click", () => step(-1)); byId("aiNext").addEventListener("click", () => step(1)); byId("aiReset").addEventListener("click", () => { stop(); selectedStep = 0; render(); }); byId("aiPlay").addEventListener("click", play); byId("aiPause").addEventListener("click", stop); byId("aiSpeed").addEventListener("change", (event) => { speed = Number(event.target.value); if (timer) { stop(); play(); } }); byId("aiAskTutor").addEventListener("click", () => { byId("aiTutorOutput").focus?.(); });
+  byId("aiPrevious").addEventListener("click", () => step(-1)); byId("aiNext").addEventListener("click", () => step(1)); byId("aiReset").addEventListener("click", () => { stop(); selectedStep = 0;progress=1; render(); }); byId("aiPlay").addEventListener("click", play); byId("aiPause").addEventListener("click", stop); byId("aiSpeed").addEventListener("change", (event) => { speed = Number(event.target.value); playback?.setSpeed(); }); byId("aiAskTutor").addEventListener("click", () => { byId("aiTutorOutput").focus?.(); });
   window.addEventListener("hashchange", () => { const id = location.hash.slice(1); if (labs.some((lab) => lab.id === id) && id !== activeLabId) selectLab(id, false); });
   const directLab = location.hash.slice(1); if (labs.some((lab) => lab.id === directLab)) activeLabId = directLab, selectedScenarioId = activeLab().scenarios[0].id;
   render();
-  globalThis.OraclePresentationMode?.register({ id: "ai-internals", root: shell, kind: "ai-internals", title: "Oracle AI Database Internals", image: "assets/illustrations/ai-internals-tech.png", getState: () => { const timeline = run(); const event = timeline.events[selectedStep]; return { events: timeline.events, index: selectedStep, event, speed, playing: Boolean(timer), component: event?.target || activeLab().label, subtitle: `${activeLab().label} · ${activeScenario().title}` }; }, actions: { play: () => byId("aiPlay").click(), pause: () => byId("aiPause").click(), previous: () => byId("aiPrevious").click(), next: () => byId("aiNext").click(), reset: () => byId("aiReset").click(), setSpeed: (value) => { byId("aiSpeed").value = String(value); byId("aiSpeed").dispatchEvent(new Event("change")); }, select: (next) => { stop(); selectedStep = Math.max(0, Math.min(next, run().events.length - 1)); render(); } } });
-  if (labs.some((lab) => lab.id === directLab)) requestAnimationFrame(() => byId(directLab)?.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" }));
+  globalThis.OraclePresentationMode?.register({ id: "ai-internals", root: shell, kind: "ai-internals", title: "Oracle AI Database Internals", image: "assets/illustrations/ai-internals-tech.png", getState: () => { const timeline = run(); const event = timeline.events[selectedStep]; return {context:{timeline,scenario:activeScenario()}, events: timeline.events, index: selectedStep, event, progress, speed, playing: Boolean(playback?.playing), component: event?.target || activeLab().label, subtitle: `${activeLab().label} · ${activeScenario().title}` }; }, actions: { play: () => byId("aiPlay").click(), pause: () => byId("aiPause").click(), previous: () => byId("aiPrevious").click(), next: () => byId("aiNext").click(), reset: () => byId("aiReset").click(), setSpeed: (value) => { byId("aiSpeed").value = String(value); byId("aiSpeed").dispatchEvent(new Event("change")); }, select: (next) => { stop(); selectedStep = Math.max(0, Math.min(next, run().events.length - 1));progress=1; render(); } } });
+  globalThis.OracleAiInternalsLab=Object.freeze({upgrade,getTimeline:run,getState:()=>({events:run().events,index:selectedStep,event:run().events[selectedStep],progress,speed,playing:Boolean(playback?.playing),scenario:activeScenario(),view:globalThis.OraclePremiumEventRenderer?.project(run().events,selectedStep,progress,activeLab().label,{timeline:run(),scenario:activeScenario()})}),play,pause:stop,previous:()=>step(-1),next:()=>step(1),reset:()=>{stop();selectedStep=0;progress=1;render();},setSpeed:value=>{speed=Number(value)||1;byId('aiSpeed').value=String(speed);playback?.setSpeed();},select:i=>{stop();selectedStep=Math.max(0,Math.min(run().events.length-1,i));progress=1;render();},setVisualProgress:p=>{stop();progress=Math.max(0,Math.min(1,Number(p)||0));visual?.setProgress(progress);},setLab:id=>selectLab(id,false),setScenario:id=>{stop();selectedScenarioId=id;selectedStep=0;progress=1;render();}});
+  reducedPreference.addEventListener('change',()=>{if(reducedMotion()){stop();}render();});
+  shell.addEventListener('change',e=>{if(e.target.id!=='aiSpeed'){stop();}},true);
+  if (labs.some((lab) => lab.id === directLab)) requestAnimationFrame(() => byId(directLab)?.scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth", block: "start" }));
   window.dispatchEvent(new CustomEvent("academy:oracle-ai-ready", { detail: { labId: activeLabId } }));
 })();

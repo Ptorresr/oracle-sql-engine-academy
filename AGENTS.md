@@ -20,6 +20,8 @@ Este repositorio publica una academia estática en GitHub Pages para aprender Or
 - Mantener contenido y lógica separados. El código de simulación no debe depender de temporizadores para calcular resultados.
 - No incorporar librerías, activos ni scripts de terceros sin revisar licencia, código, versión fijada, dependencias y necesidad.
 
+- Para nuevas visualizaciones y migraciones, aplicar `docs/PREMIUM_VISUAL_CONTRACT.md`: Buffer Cache Sprint 9.1 es la referencia gráfica aprobada. Preservar su calidad y geometría compartida; no migrar otros laboratorios sin alcance aprobado.
+
 ## Requisitos educativos y técnicos
 
 Cada módulo debe cumplir `skills/oracle-sql-academy-builder/references/module-contract.md`: qué es, cómo funciona, para qué sirve, procesamiento interno, implicaciones de rendimiento, tres casos de uso, SQL Oracle, infografía, simulación, chequeo y vistas Developer/DBA/Internals.

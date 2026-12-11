@@ -4,6 +4,22 @@
 
 Cada sprint conserva la experiencia previa, entrega valor visible en GitHub Pages y no presenta métricas educativas como telemetría real. Las historias de simulación se aceptan solo si el modelo determinista, el contenido y las vistas sincronizadas están definidos antes del renderizado.
 
+## Sprint 9 — Premium Visual Execution & Data Flow
+
+**Estado vigente — READY para publicación (11-12-2026).** S9-A01/A02 preservados; S9-A03/A04 cerrados con seis paneles Comparison premium, operador activo por evento y CI de todas las suites. Ver [auditoría definitiva](docs/SPRINT9_PUBLICATION_AUDIT.md). Commit, push y PR autorizados en `feature/visual-data-flow`; sin merge, main directo ni Sprint 10.
+
+- 9.1 / 9.2.1 / 9.2.2: diseños premium conservados; callbacks de Presentation integrados sin alterar sus motores.
+- 9.2.3 / 9.2.4: Sort Merge y comparación de los tres métodos sobre resultados equivalentes, con geometría común y estados por track.
+- 9.3: PGA/Workareas/TEMP, ida y retorno por la misma ruta; Optimal/One-Pass/Multi-Pass del modelo existente.
+- 9.4: cobertura lógica de acceso mejorada en Buffer/Nested/Optimizer. B-Tree, Unique/Range Scan y ROWID requieren modelo aceptado; [brechas explícitas](docs/SPRINT9_INDEX_ACCESS_COVERAGE.md).
+- Optimizer & Cardinality y Execution Plan Diagnostics: escenas premium con límites entre cálculo, observación y evidencia importada.
+- 9.5 / 9.6: What-If A/B independiente y Visual Execution Inspector, con el timeline original.
+- 9.7: 15 capítulos revisados, catálogo premium, cinco flujos AI, arquitectura, Hash original, snapshots narrativos y Presentation Mode integrados.
+
+54 suites Node pasan (53 previas y una nueva de conservación de escenas Comparison). Chrome revalida 12 fuentes, 30 rutas, 15 capítulos, seis JOINs, 1.414 posiciones nativas y 20 en Presentation, 375/768/1440, ambos temas, reduced motion y ocultación real. CI reutiliza Node del runner y ejecuta todas las suites; el PR registra sus resultados reales. Persisten pausas ocasionales documentadas, sin extrapolación a móvil físico. Los checkpoints previos son históricos.
+
+**Pendientes futuros, no implementados como laboratorios/modelos dedicados:** B-Tree y ROWID físicos, Index Unique Scan, Index Range Scan, subconsultas, CTEs y funciones de ventana. Su ausencia no se disfraza mediante primitivas gráficas u operadores de planes importados.
+
 ## Sprint 8 — Advanced Database Internals & Performance Lab
 
 **Estado:** completado e integrado en `main` mediante el PR #10 (**MERGED**) y el squash commit `9926ba4`. El capítulo 15 **Database Internals & Performance** ya está disponible con sus cinco actividades educativas; la regresión posterior confirmó 36/36 suites Node correctas.
@@ -216,3 +232,42 @@ Las entregas 8.1–8.6 describen el alcance de cada incremento antes de su integ
 **Limitaciones auditadas:** las puntuaciones son educativas y deterministas; no son una auditoría de seguridad real. `axe` no está instalado; las capturas visuales se obtuvieron localmente y no equivalen a una validación de GitHub Pages.
 
 **Siguiente actividad:** revisar PR #9; no realizar merge automáticamente.
+
+
+## Sprint 9.1 — Premium Buffer Cache & I/O
+
+**Estado:** diseño aprobado visualmente por el usuario el 10 de diciembre de 2026; consolidación y validación en `feature/visual-data-flow`, pendiente de autorización para acciones Git.
+
+- Biblioteca incremental `OraclePremiumGraphics`, compatible con el compositor actual, y [contrato visual obligatorio](docs/PREMIUM_VISUAL_CONTRACT.md).
+- Un único timeline, ruta compartida, cubos con identidad persistente, Datafile premium local, tubos transparentes y recepción educativa en memoria.
+- Evidencia y alcance de validación: [informe Sprint 9.1](docs/SPRINT_9_1_VALIDATION.md).
+
+## Sprint 9.2 — Migración premium de JOIN
+
+**Estado actual:** los tres métodos y JOIN Comparison están implementados localmente. La dirección premium fue aprobada y la autorización global posterior permitió continuar con Sort Merge. Ver el informe final de Sprint 9; se conserva abajo el historial de cada incremento.
+
+Reutilizar componentes y adaptar rutas a eventos existentes según la [propuesta breve](docs/SPRINT_9_2_JOIN_PROPOSAL.md). Mantener motores, resultados, contratos y un único timeline por laboratorio; conservar Buffer Cache aprobado.
+
+
+## Sprint 9.2.1 — Premium Nested Loops Join
+
+**Estado:** implementado y validado localmente; revisión visual pendiente. Autorizado por el usuario el 10 de diciembre de 2026. Sprint 9.1 aprobado definitivamente. Alcance: laboratorio Nested Loops premium con eventos del motor JOIN existente, geometría compartida y controlador aprobado. El alcance de esta entrega inicial no incluía Hash/Sort Merge; ambos fueron incorporados posteriormente en Sprint 9.
+
+Evidencia, alcance y estado de la demostración: [Sprint 9.2.1](docs/SPRINT_9_2_1_VALIDATION.md).
+
+## Sprint 9.2.2 — Premium Hash Join
+
+**Estado:** implementado localmente para revisión visual. Autorización directa del usuario; se conserva el último ajuste cromático de Nested Loops. Sin commit, push, PR ni merge.
+
+- Laboratorio `#hash-join-premium`, dentro de HASH JOIN Engine, con dos entradas, Hash Engine, buckets en memoria, comparación por referencia y Results.
+- Reutiliza OraclePremiumGraphics, chasis local aprobado, motor OracleHashJoinEngine y controlador requestAnimationFrame existente. Un único timeline lógico alimenta la escena y todas las vistas de este laboratorio.
+- Buckets respaldados por el Map por clave del motor; sin función hash, colisiones, comparaciones fallidas ni transferencias TEMP inventadas. Build y resultados se incorporan al llegar.
+- En el checkpoint 9.2.2, los laboratorios anteriores y Sort Merge conservaron su implementación; la autorización global posterior incorpora las migraciones compatibles.
+- Validación y evidencia: [Sprint 9.2.2](docs/SPRINT_9_2_2_VALIDATION.md).
+
+
+## Sprint 9 — Transformación visual transversal
+
+**Estado local:** implementada para revisión visual, sin acciones Git. Se revisaron los 15 capítulos y se reemplazaron anatomía JOIN, guía de seis tipos, diagramas de casos, métodos DBA y canvas editable por gráficos premium. Se armonizan las tarjetas de apoyo, catálogo, evaluación, AI y Performance, con exclusión de las escenas aprobadas.
+
+Las seis mini demostraciones reutilizan el dataset original mediante navegación manual; no añaden simulaciones ni eventos. Se preservan filtros/agrupaciones de ejemplos y se documentan los temas sin modelo. 50 suites pasan (48 anteriores + dos nuevas); validación de navegador y comparativas en [SPRINT9_VISUAL_UNIFICATION.md](docs/SPRINT9_VISUAL_UNIFICATION.md). El cierre visual y la publicación requieren decisiones posteriores del usuario.

@@ -1,0 +1,1842 @@
+{
+  "date": "2026-12-10",
+  "scope": "Transformación visual transversal de los 15 capítulos existentes. Revisión visual final pendiente del usuario.",
+  "git": {
+    "branch": "feature/visual-data-flow",
+    "head": "92572b6",
+    "preExistingDirtyWorktreePreserved": true,
+    "commitPushPullRequestMergeExecuted": false,
+    "modifiedSinceRequestBaseline": [
+      "renderer/architecture-canvas-renderer.js",
+      "ui/architecture-explorer.js",
+      "ui/architecture-challenges.js",
+      "assets/portal.js",
+      "docs/ARCHITECTURE.md",
+      "docs/VISUAL_ASSETS.md",
+      "docs/SPRINT9_EXECUTION_STATUS.md",
+      "docs/PREMIUM_VISUAL_CONTRACT.md",
+      "docs/SPRINT9_FINAL_VALIDATION.md",
+      "index.html",
+      "ROADMAP.md",
+      "PROJECT_CONTEXT.md",
+      "SESSION_HANDOFF.md"
+    ],
+    "createdByThisRequest": [
+      "assets/premium-visual-unification.css",
+      "renderer/premium-concept-graphics.js",
+      "renderer/premium-architecture-graphics.js",
+      "ui/premium-concept-guide.js",
+      "ui/premium-visual-unification.js",
+      "ui/premium-visual-focus.js",
+      "tests/premium-concept-graphics.test.js",
+      "tests/premium-architecture-graphics.test.js",
+      "tests/browser-visual-unification-qa.js",
+      "docs/SPRINT9_VISUAL_UNIFICATION.md",
+      "docs/validation/sprint9-visual-unification-results.json"
+    ],
+    "statusShort": [
+      " M AGENTS.md",
+      " M PROJECT_CONTEXT.md",
+      " M ROADMAP.md",
+      " M SESSION_HANDOFF.md",
+      " M assets/animated-data-flow.css",
+      " M assets/architecture-explorer.css",
+      " M assets/buffer-cache-lab.css",
+      " M assets/illustrations/buffer-cache-tech.svg",
+      " M assets/portal.js",
+      " M assets/presentation-mode.css",
+      " M assets/sql-intelligence.css",
+      " M docs/ARCHITECTURE.md",
+      " M docs/VISUAL_ASSETS.md",
+      " M index.html",
+      " M renderer/animated-data-flow-renderer.js",
+      " M renderer/architecture-canvas-renderer.js",
+      " M renderer/buffer-cache-renderer.js",
+      " M renderer/performance-what-if-renderer.js",
+      " M tests/animated-data-flow.test.js",
+      " M tests/architecture-renderer.test.js",
+      " M tests/buffer-cache-renderer.test.js",
+      " M ui/architecture-challenges.js",
+      " M ui/architecture-explorer.js",
+      " M ui/buffer-cache-lab.js",
+      " M ui/hash-join-visualizer.js",
+      " M ui/join-comparison-lab.js",
+      " M ui/optimizer-cardinality-lab.js",
+      " M ui/oracle-ai-internals-lab.js",
+      " M ui/performance-what-if-lab.js",
+      " M ui/presentation-mode.js",
+      " M ui/sql-intelligence-lab.js",
+      " M ui/workarea-temp-lab.js",
+      "?? assets/hash-join-premium.css",
+      "?? assets/illustrations/buffer-datafile-premium-v2.md",
+      "?? assets/illustrations/buffer-datafile-premium-v2.png",
+      "?? assets/illustrations/nested-table-premium-v1.md",
+      "?? assets/illustrations/nested-table-premium-v1.png",
+      "?? assets/nested-loops-lab.css",
+      "?? assets/premium-execution.css",
+      "?? assets/premium-visual-unification.css",
+      "?? content/premium-lab-catalog.js",
+      "?? docs/PREMIUM_VISUAL_CONTRACT.md",
+      "?? docs/SPRINT9_EXECUTION_STATUS.md",
+      "?? docs/SPRINT9_FINAL_VALIDATION.md",
+      "?? docs/SPRINT9_INDEX_ACCESS_COVERAGE.md",
+      "?? docs/SPRINT9_VISUAL_UNIFICATION.md",
+      "?? docs/SPRINT_9_1_VALIDATION.md",
+      "?? docs/SPRINT_9_2_1_VALIDATION.md",
+      "?? docs/SPRINT_9_2_2_VALIDATION.md",
+      "?? docs/SPRINT_9_2_JOIN_PROPOSAL.md",
+      "?? docs/validation/",
+      "?? renderer/buffer-cache-scene.js",
+      "?? renderer/hash-join-premium-renderer.js",
+      "?? renderer/legacy-premium-renderer.js",
+      "?? renderer/nested-loops-renderer.js",
+      "?? renderer/optimizer-premium-renderer.js",
+      "?? renderer/performance-premium-renderer.js",
+      "?? renderer/plan-premium-renderer.js",
+      "?? renderer/premium-architecture-graphics.js",
+      "?? renderer/premium-concept-graphics.js",
+      "?? renderer/premium-event-renderer.js",
+      "?? renderer/premium-execution-scene.js",
+      "?? renderer/premium-graphics-components.js",
+      "?? renderer/sort-merge-premium-renderer.js",
+      "?? renderer/workarea-premium-renderer.js",
+      "?? tests/browser-premium-capture.js",
+      "?? tests/browser-premium-evidence.js",
+      "?? tests/browser-premium-integration-qa.js",
+      "?? tests/browser-premium-qa.js",
+      "?? tests/browser-visual-unification-qa.js",
+      "?? tests/hash-join-premium.test.js",
+      "?? tests/nested-loops.test.js",
+      "?? tests/optimizer-premium.test.js",
+      "?? tests/performance-premium.test.js",
+      "?? tests/plan-premium.test.js",
+      "?? tests/premium-architecture-graphics.test.js",
+      "?? tests/premium-concept-graphics.test.js",
+      "?? tests/premium-event-renderer.test.js",
+      "?? tests/premium-global-integration.test.js",
+      "?? tests/premium-join-comparison.test.js",
+      "?? tests/premium-pair-controller.test.js",
+      "?? tests/sort-merge-premium.test.js",
+      "?? tests/visual-execution-inspector.test.js",
+      "?? tests/workarea-premium.test.js",
+      "?? ui/hash-join-premium-lab.js",
+      "?? ui/nested-loops-lab.js",
+      "?? ui/premium-catalog.js",
+      "?? ui/premium-concept-guide.js",
+      "?? ui/premium-integration.js",
+      "?? ui/premium-join-comparison.js",
+      "?? ui/premium-lab-runtime.js",
+      "?? ui/premium-legacy-views.js",
+      "?? ui/premium-pair-controller.js",
+      "?? ui/premium-timeline-playback.js",
+      "?? ui/premium-visual-focus.js",
+      "?? ui/premium-visual-unification.js",
+      "?? ui/sort-merge-premium-lab.js",
+      "?? ui/visual-execution-inspector.js"
+    ]
+  },
+  "node": {
+    "command": "node --test tests/*.test.js",
+    "testFiles": 50,
+    "passed": 50,
+    "failed": 0,
+    "previousTestFiles": 48,
+    "newTestFiles": 2,
+    "log": "/tmp/academy-visual-consistency/final-node.txt"
+  },
+  "static": {
+    "date": "2026-12-10",
+    "branch": "feature/visual-data-flow",
+    "head": "92572b6",
+    "indexNonEmpty": true,
+    "javascriptFiles": 156,
+    "inlineScripts": 2,
+    "syntaxErrors": [],
+    "textFilesScanned": 216,
+    "mergeMarkers": [],
+    "secretCandidates": [],
+    "diffCheck": {
+      "exitCode": 0,
+      "output": ""
+    },
+    "modelsAndContent": {
+      "existingFiles": 41,
+      "modified": []
+    },
+    "approvedAssetsAndRuntimePreserved": {
+      "renderer/buffer-cache-scene.js": true,
+      "renderer/premium-graphics-components.js": true,
+      "renderer/animated-data-flow-renderer.js": true,
+      "renderer/nested-loops-renderer.js": true,
+      "renderer/hash-join-premium-renderer.js": true,
+      "ui/buffer-cache-lab.js": true,
+      "ui/nested-loops-lab.js": true,
+      "ui/hash-join-premium-lab.js": true,
+      "assets/animated-data-flow.css": true,
+      "assets/buffer-cache-lab.css": true,
+      "assets/nested-loops-lab.css": true,
+      "assets/hash-join-premium.css": true,
+      "assets/illustrations/buffer-datafile-premium-v2.png": true,
+      "assets/illustrations/nested-table-premium-v1.png": true
+    },
+    "changedSinceRequest": [
+      "renderer/architecture-canvas-renderer.js",
+      "ui/architecture-explorer.js",
+      "ui/architecture-challenges.js",
+      "assets/portal.js",
+      "docs/ARCHITECTURE.md",
+      "docs/VISUAL_ASSETS.md",
+      "docs/SPRINT9_EXECUTION_STATUS.md",
+      "docs/PREMIUM_VISUAL_CONTRACT.md",
+      "docs/SPRINT9_FINAL_VALIDATION.md",
+      "index.html",
+      "ROADMAP.md",
+      "PROJECT_CONTEXT.md",
+      "SESSION_HANDOFF.md"
+    ],
+    "finalRecheckAfterDocumentation": true
+  },
+  "browser": {
+    "functionalValidation": {
+      "guide": [
+        {
+          "type": "INNER",
+          "rows": 3,
+          "nullRows": 0,
+          "controls": true
+        },
+        {
+          "type": "LEFT",
+          "rows": 4,
+          "nullRows": 1,
+          "controls": true
+        },
+        {
+          "type": "RIGHT",
+          "rows": 4,
+          "nullRows": 1,
+          "controls": true
+        },
+        {
+          "type": "FULL",
+          "rows": 5,
+          "nullRows": 2,
+          "controls": true
+        },
+        {
+          "type": "CROSS",
+          "rows": 12,
+          "nullRows": 0,
+          "controls": true
+        },
+        {
+          "type": "SELF",
+          "rows": 3,
+          "nullRows": 1,
+          "controls": true
+        },
+        {
+          "type": "INNER",
+          "rows": 3,
+          "nullRows": 0,
+          "controls": true
+        },
+        {
+          "type": "LEFT",
+          "rows": 4,
+          "nullRows": 1,
+          "controls": true
+        },
+        {
+          "type": "RIGHT",
+          "rows": 4,
+          "nullRows": 1,
+          "controls": true
+        },
+        {
+          "type": "FULL",
+          "rows": 5,
+          "nullRows": 2,
+          "controls": true
+        },
+        {
+          "type": "CROSS",
+          "rows": 12,
+          "nullRows": 0,
+          "controls": true
+        },
+        {
+          "type": "SELF",
+          "rows": 3,
+          "nullRows": 1,
+          "controls": true
+        }
+      ],
+      "architecture": [
+        {
+          "scenario": "retail-recommendations",
+          "nodes": 9,
+          "edges": 7,
+          "selection": true,
+          "controls": true
+        },
+        {
+          "scenario": "finance-rag",
+          "nodes": 11,
+          "edges": 7,
+          "selection": true,
+          "controls": true
+        },
+        {
+          "scenario": "operations-agent",
+          "nodes": 9,
+          "edges": 6,
+          "selection": true,
+          "controls": true
+        }
+      ],
+      "responsive": [
+        {
+          "width": 1440,
+          "theme": "dark",
+          "page": 1440,
+          "overflow": []
+        },
+        {
+          "width": 768,
+          "theme": "dark",
+          "page": 768,
+          "overflow": []
+        },
+        {
+          "width": 768,
+          "theme": "light",
+          "page": 768,
+          "overflow": []
+        },
+        {
+          "width": 375,
+          "theme": "light",
+          "page": 375,
+          "overflow": []
+        },
+        {
+          "width": 375,
+          "theme": "dark",
+          "page": 375,
+          "overflow": []
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "page": 1440,
+          "overflow": []
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "page": 1440,
+          "overflow": []
+        }
+      ],
+      "errors": [],
+      "duplicateIds": [],
+      "missingAria": [],
+      "chapterCount": 15,
+      "surfaces": 125,
+      "protectedRoots": {
+        "bufferCacheLab": true,
+        "nested-loops-join": true,
+        "hash-join-premium": true
+      },
+      "oldPrimaryVenn": 0,
+      "challenge": {
+        "nodes": 9,
+        "score": 100
+      },
+      "graphKeyboardFocus": true,
+      "nudge": true,
+      "reduced": {
+        "matches": true,
+        "animations": 0,
+        "manualGuide": true
+      },
+      "protectedReduced": {
+        "matches": true,
+        "controls": {
+          "bufferPlay": true,
+          "nestedPlay": true,
+          "premiumHashPlay": true,
+          "workareaPlay": true,
+          "optimizerPlay": true,
+          "diagnosticsPlay": true,
+          "whatifPlay": true,
+          "aiPlay": true,
+          "hashPlay": true,
+          "autoPlay": true,
+          "enginePlay": true
+        },
+        "sortDisabled": true,
+        "comparisonDisabled": true,
+        "architectureDisabled": true,
+        "runningAnimations": 0
+      },
+      "approvedLabs": [
+        {
+          "name": "Buffer",
+          "geometry": 5,
+          "maxError": 0,
+          "paused": true,
+          "resumed": true,
+          "speed": true,
+          "next": true,
+          "reset": true
+        },
+        {
+          "name": "Nested",
+          "geometry": 5,
+          "maxError": 0,
+          "paused": true,
+          "resumed": true,
+          "speed": true,
+          "next": true,
+          "reset": true
+        },
+        {
+          "name": "Hash",
+          "geometry": 5,
+          "maxError": 0,
+          "paused": true,
+          "resumed": true,
+          "speed": true,
+          "next": true,
+          "reset": true
+        }
+      ],
+      "integration": {
+        "routes": [
+          {
+            "route": "que",
+            "chapter": "que"
+          },
+          {
+            "route": "como",
+            "chapter": "como"
+          },
+          {
+            "route": "simulador",
+            "chapter": "simulador"
+          },
+          {
+            "route": "hashjoin",
+            "chapter": "hashjoin"
+          },
+          {
+            "route": "comparison",
+            "chapter": "comparison"
+          },
+          {
+            "route": "casos",
+            "chapter": "casos"
+          },
+          {
+            "route": "dba",
+            "chapter": "dba"
+          },
+          {
+            "route": "internals",
+            "chapter": "internals"
+          },
+          {
+            "route": "intelligence",
+            "chapter": "intelligence"
+          },
+          {
+            "route": "ai",
+            "chapter": "ai"
+          },
+          {
+            "route": "reto",
+            "chapter": "reto"
+          },
+          {
+            "route": "ai-internals",
+            "chapter": "ai-internals"
+          },
+          {
+            "route": "architecture-explorer",
+            "chapter": "architecture-explorer"
+          },
+          {
+            "route": "architecture-challenges",
+            "chapter": "architecture-challenges"
+          },
+          {
+            "route": "database-performance",
+            "chapter": "database-performance"
+          },
+          {
+            "route": "buffer-cache-io",
+            "chapter": "database-performance"
+          },
+          {
+            "route": "nested-loops-join",
+            "chapter": "comparison"
+          },
+          {
+            "route": "hash-join-premium",
+            "chapter": "hashjoin"
+          },
+          {
+            "route": "sort-merge-join",
+            "chapter": "comparison"
+          },
+          {
+            "route": "comparison",
+            "chapter": "comparison"
+          },
+          {
+            "route": "pga-workareas-temp",
+            "chapter": "database-performance"
+          },
+          {
+            "route": "optimizer-cardinality",
+            "chapter": "database-performance"
+          },
+          {
+            "route": "intelligence",
+            "chapter": "intelligence"
+          },
+          {
+            "route": "performance-what-if",
+            "chapter": "database-performance"
+          },
+          {
+            "route": "ai-vector-search",
+            "chapter": "ai-internals"
+          },
+          {
+            "route": "hybrid-vector-search",
+            "chapter": "ai-internals"
+          },
+          {
+            "route": "select-ai-flow",
+            "chapter": "ai-internals"
+          },
+          {
+            "route": "rag-architecture",
+            "chapter": "ai-internals"
+          },
+          {
+            "route": "agentic-workflows",
+            "chapter": "ai-internals"
+          },
+          {
+            "route": "architecture-explorer",
+            "chapter": "architecture-explorer"
+          }
+        ],
+        "resources": [
+          {
+            "path": "/assets/portal.css",
+            "status": 200
+          },
+          {
+            "path": "/assets/hash-join-visualizer.css",
+            "status": 200
+          },
+          {
+            "path": "/assets/join-comparison.css",
+            "status": 200
+          },
+          {
+            "path": "/assets/presentation-mode.css",
+            "status": 200
+          },
+          {
+            "path": "/assets/animated-data-flow.css",
+            "status": 200
+          },
+          {
+            "path": "/content/module-catalog.js",
+            "status": 200
+          },
+          {
+            "path": "/content/execution-comparison-scenarios.js",
+            "status": 200
+          },
+          {
+            "path": "/simulation/hash-join-engine.js",
+            "status": 200
+          },
+          {
+            "path": "/content/hash-join-scenarios.js",
+            "status": 200
+          },
+          {
+            "path": "/simulation/join-comparison-engine.js",
+            "status": 200
+          },
+          {
+            "path": "/renderer/hash-join-renderer.js",
+            "status": 200
+          },
+          {
+            "path": "/renderer/join-comparison-renderer.js",
+            "status": 200
+          },
+          {
+            "path": "/renderer/presentation-renderer.js",
+            "status": 200
+          },
+          {
+            "path": "/renderer/animated-data-flow-renderer.js",
+            "status": 200
+          },
+          {
+            "path": "/ui/presentation-mode.js",
+            "status": 200
+          },
+          {
+            "path": "/ui/hash-join-visualizer.js",
+            "status": 200
+          },
+          {
+            "path": "/assets/portal.js",
+            "status": 200
+          },
+          {
+            "path": "/ui/join-comparison-lab.js",
+            "status": 200
+          },
+          {
+            "path": "/assets/tech-illustrations.css",
+            "status": 200
+          },
+          {
+            "path": "/assets/oci-runbook-design-system.css",
+            "status": 200
+          },
+          {
+            "path": "/content/runbook-chapters.js",
+            "status": 200
+          },
+          {
+            "path": "/assets/sql-intelligence.css",
+            "status": 200
+          },
+          {
+            "path": "/assets/buffer-cache-lab.css",
+            "status": 200
+          },
+          {
+            "path": "/assets/nested-loops-lab.css",
+            "status": 200
+          },
+          {
+            "path": "/assets/hash-join-premium.css",
+            "status": 200
+          },
+          {
+            "path": "/assets/premium-execution.css",
+            "status": 200
+          },
+          {
+            "path": "/assets/premium-visual-unification.css",
+            "status": 200
+          },
+          {
+            "path": "/assets/oracle-ai-internals.css",
+            "status": 200
+          },
+          {
+            "path": "/assets/architecture-explorer.css",
+            "status": 200
+          },
+          {
+            "path": "/content/performance-scenarios.js",
+            "status": 200
+          },
+          {
+            "path": "/content/ai-vector-scenarios.js",
+            "status": 200
+          },
+          {
+            "path": "/content/oci-architecture-components.js",
+            "status": 200
+          },
+          {
+            "path": "/simulation/performance-event-adapter.js",
+            "status": 200
+          },
+          {
+            "path": "/content/hybrid-search-scenarios.js",
+            "status": 200
+          },
+          {
+            "path": "/content/oci-reference-architectures.js",
+            "status": 200
+          },
+          {
+            "path": "/content/oracle-plan-operator-catalog.js",
+            "status": 200
+          },
+          {
+            "path": "/simulation/buffer-cache-engine.js",
+            "status": 200
+          },
+          {
+            "path": "/content/select-ai-scenarios.js",
+            "status": 200
+          },
+          {
+            "path": "/content/architecture-learning-content.js",
+            "status": 200
+          },
+          {
+            "path": "/content/sql-intelligence-examples.js",
+            "status": 200
+          },
+          {
+            "path": "/renderer/buffer-cache-renderer.js",
+            "status": 200
+          },
+          {
+            "path": "/content/rag-scenarios.js",
+            "status": 200
+          },
+          {
+            "path": "/simulation/architecture-graph-engine.js",
+            "status": 200
+          },
+          {
+            "path": "/simulation/oracle-plan-parser.js",
+            "status": 200
+          },
+          {
+            "path": "/renderer/buffer-cache-scene.js",
+            "status": 200
+          },
+          {
+            "path": "/content/agentic-scenarios.js",
+            "status": 200
+          },
+          {
+            "path": "/simulation/architecture-flow-engine.js",
+            "status": 200
+          },
+          {
+            "path": "/simulation/oracle-plan-analyzer.js",
+            "status": 200
+          },
+          {
+            "path": "/ui/buffer-cache-lab.js",
+            "status": 200
+          },
+          {
+            "path": "/simulation/vector-distance-engine.js",
+            "status": 200
+          },
+          {
+            "path": "/simulation/architecture-security-engine.js",
+            "status": 200
+          },
+          {
+            "path": "/simulation/plan-diagnostics-timeline.js",
+            "status": 200
+          },
+          {
+            "path": "/assets/illustrations/buffer-datafile-premium-v2.png",
+            "status": 200
+          },
+          {
+            "path": "/assets/workarea-temp-lab.css",
+            "status": 200
+          },
+          {
+            "path": "/ui/premium-timeline-playback.js",
+            "status": 200
+          },
+          {
+            "path": "/simulation/vector-search-engine.js",
+            "status": 200
+          },
+          {
+            "path": "/simulation/architecture-what-if-engine.js",
+            "status": 200
+          },
+          {
+            "path": "/simulation/oracle-sql-analyzer.js",
+            "status": 200
+          },
+          {
+            "path": "/simulation/workarea-temp-engine.js",
+            "status": 200
+          },
+          {
+            "path": "/simulation/hybrid-search-engine.js",
+            "status": 200
+          },
+          {
+            "path": "/simulation/architecture-deployment-guide.js",
+            "status": 200
+          },
+          {
+            "path": "/simulation/sql-what-if-engine.js",
+            "status": 200
+          },
+          {
+            "path": "/renderer/workarea-temp-renderer.js",
+            "status": 200
+          },
+          {
+            "path": "/simulation/select-ai-flow-engine.js",
+            "status": 200
+          },
+          {
+            "path": "/renderer/architecture-canvas-renderer.js",
+            "status": 200
+          },
+          {
+            "path": "/renderer/execution-plan-renderer.js",
+            "status": 200
+          },
+          {
+            "path": "/ui/workarea-temp-lab.js",
+            "status": 200
+          },
+          {
+            "path": "/simulation/rag-pipeline-engine.js",
+            "status": 200
+          },
+          {
+            "path": "/renderer/architecture-flow-renderer.js",
+            "status": 200
+          },
+          {
+            "path": "/renderer/sql-intelligence-renderer.js",
+            "status": 200
+          },
+          {
+            "path": "/assets/optimizer-cardinality-lab.css",
+            "status": 200
+          },
+          {
+            "path": "/simulation/optimizer-cardinality-engine.js",
+            "status": 200
+          },
+          {
+            "path": "/simulation/agentic-workflow-engine.js",
+            "status": 200
+          },
+          {
+            "path": "/renderer/architecture-inspector-renderer.js",
+            "status": 200
+          },
+          {
+            "path": "/ui/sql-intelligence-bootstrap.js",
+            "status": 200
+          },
+          {
+            "path": "/renderer/optimizer-cardinality-renderer.js",
+            "status": 200
+          },
+          {
+            "path": "/renderer/ai-data-flow-renderer.js",
+            "status": 200
+          },
+          {
+            "path": "/ui/architecture-explorer.js",
+            "status": 200
+          },
+          {
+            "path": "/ui/sql-intelligence-lab.js",
+            "status": 200
+          },
+          {
+            "path": "/renderer/vector-search-renderer.js",
+            "status": 200
+          },
+          {
+            "path": "/ui/optimizer-cardinality-lab.js",
+            "status": 200
+          },
+          {
+            "path": "/assets/illustrations/sql-intelligence-tech.png",
+            "status": 200
+          },
+          {
+            "path": "/content/architecture-challenges.js",
+            "status": 200
+          },
+          {
+            "path": "/assets/performance-what-if-lab.css",
+            "status": 200
+          },
+          {
+            "path": "/simulation/performance-what-if-engine.js",
+            "status": 200
+          },
+          {
+            "path": "/renderer/hybrid-search-renderer.js",
+            "status": 200
+          },
+          {
+            "path": "/simulation/architecture-challenge-evaluator.js",
+            "status": 200
+          },
+          {
+            "path": "/renderer/rag-renderer.js",
+            "status": 200
+          },
+          {
+            "path": "/renderer/performance-what-if-renderer.js",
+            "status": 200
+          },
+          {
+            "path": "/renderer/challenge-feedback-renderer.js",
+            "status": 200
+          },
+          {
+            "path": "/ui/performance-what-if-lab.js",
+            "status": 200
+          },
+          {
+            "path": "/renderer/agentic-renderer.js",
+            "status": 200
+          },
+          {
+            "path": "/ui/architecture-challenges.js",
+            "status": 200
+          },
+          {
+            "path": "/renderer/nested-loops-renderer.js",
+            "status": 200
+          },
+          {
+            "path": "/renderer/hash-join-premium-renderer.js",
+            "status": 200
+          },
+          {
+            "path": "/ui/oracle-ai-internals-lab.js",
+            "status": 200
+          },
+          {
+            "path": "/ui/nested-loops-lab.js",
+            "status": 200
+          },
+          {
+            "path": "/ui/hash-join-premium-lab.js",
+            "status": 200
+          },
+          {
+            "path": "/assets/illustrations/nested-table-premium-v1.png",
+            "status": 200
+          },
+          {
+            "path": "/renderer/premium-graphics-components.js",
+            "status": 200
+          },
+          {
+            "path": "/renderer/premium-execution-scene.js",
+            "status": 200
+          },
+          {
+            "path": "/renderer/premium-event-renderer.js",
+            "status": 200
+          },
+          {
+            "path": "/renderer/plan-premium-renderer.js",
+            "status": 200
+          },
+          {
+            "path": "/assets/illustrations/hash-join-tech.png",
+            "status": 200
+          },
+          {
+            "path": "/renderer/workarea-premium-renderer.js",
+            "status": 200
+          },
+          {
+            "path": "/renderer/optimizer-premium-renderer.js",
+            "status": 200
+          },
+          {
+            "path": "/renderer/performance-premium-renderer.js",
+            "status": 200
+          },
+          {
+            "path": "/renderer/sort-merge-premium-renderer.js",
+            "status": 200
+          },
+          {
+            "path": "/ui/premium-lab-runtime.js",
+            "status": 200
+          },
+          {
+            "path": "/ui/sort-merge-premium-lab.js",
+            "status": 200
+          },
+          {
+            "path": "/ui/premium-pair-controller.js",
+            "status": 200
+          },
+          {
+            "path": "/ui/premium-join-comparison.js",
+            "status": 200
+          },
+          {
+            "path": "/renderer/legacy-premium-renderer.js",
+            "status": 200
+          },
+          {
+            "path": "/ui/premium-legacy-views.js",
+            "status": 200
+          },
+          {
+            "path": "/ui/visual-execution-inspector.js",
+            "status": 200
+          },
+          {
+            "path": "/ui/premium-integration.js",
+            "status": 200
+          },
+          {
+            "path": "/content/premium-lab-catalog.js",
+            "status": 200
+          },
+          {
+            "path": "/ui/premium-catalog.js",
+            "status": 200
+          },
+          {
+            "path": "/renderer/premium-concept-graphics.js",
+            "status": 200
+          },
+          {
+            "path": "/renderer/premium-architecture-graphics.js",
+            "status": 200
+          },
+          {
+            "path": "/ui/premium-visual-focus.js",
+            "status": 200
+          },
+          {
+            "path": "/ui/premium-concept-guide.js",
+            "status": 200
+          },
+          {
+            "path": "/ui/premium-visual-unification.js",
+            "status": 200
+          },
+          {
+            "path": "/assets/favicon.svg",
+            "status": 200
+          },
+          {
+            "path": "/tests/browser-visual-unification-qa.js",
+            "status": 200
+          },
+          {
+            "path": "/tests/browser-premium-qa.js",
+            "status": 200
+          },
+          {
+            "path": "/tests/browser-premium-integration-qa.js",
+            "status": 200
+          }
+        ],
+        "errors": [],
+        "responsive": [],
+        "presentationKeyboard": [],
+        "reduced": {
+          "matches": true,
+          "controls": {
+            "bufferPlay": true,
+            "nestedPlay": true,
+            "premiumHashPlay": true,
+            "workareaPlay": true,
+            "optimizerPlay": true,
+            "diagnosticsPlay": true,
+            "whatifPlay": true,
+            "aiPlay": true,
+            "hashPlay": true,
+            "autoPlay": true,
+            "enginePlay": true
+          },
+          "sortDisabled": true,
+          "comparisonDisabled": true,
+          "architectureDisabled": true,
+          "runningAnimations": 0
+        },
+        "backForward": true,
+        "duplicateIds": [],
+        "missingAriaReferences": [],
+        "scriptCounts": {
+          "/content/module-catalog.js": 1,
+          "/content/hash-join-scenarios.js": 1,
+          "/content/execution-comparison-scenarios.js": 1,
+          "/simulation/hash-join-engine.js": 1,
+          "/simulation/join-comparison-engine.js": 1,
+          "/renderer/hash-join-renderer.js": 1,
+          "/renderer/join-comparison-renderer.js": 1,
+          "/renderer/animated-data-flow-renderer.js": 1,
+          "/renderer/presentation-renderer.js": 1,
+          "/ui/presentation-mode.js": 1,
+          "/assets/portal.js": 1,
+          "/ui/hash-join-visualizer.js": 1,
+          "/ui/join-comparison-lab.js": 1,
+          "/content/runbook-chapters.js": 1,
+          "/content/performance-scenarios.js": 1,
+          "/content/ai-vector-scenarios.js": 1,
+          "/content/oci-architecture-components.js": 1,
+          "/simulation/performance-event-adapter.js": 1,
+          "/content/hybrid-search-scenarios.js": 1,
+          "/content/oci-reference-architectures.js": 1,
+          "/content/oracle-plan-operator-catalog.js": 1,
+          "/simulation/buffer-cache-engine.js": 1,
+          "/content/select-ai-scenarios.js": 1,
+          "/content/architecture-learning-content.js": 1,
+          "/content/sql-intelligence-examples.js": 1,
+          "/renderer/buffer-cache-renderer.js": 1,
+          "/content/rag-scenarios.js": 1,
+          "/simulation/architecture-graph-engine.js": 1,
+          "/simulation/oracle-plan-parser.js": 1,
+          "/renderer/buffer-cache-scene.js": 1,
+          "/content/agentic-scenarios.js": 1,
+          "/simulation/architecture-flow-engine.js": 1,
+          "/simulation/oracle-plan-analyzer.js": 1,
+          "/ui/buffer-cache-lab.js": 1,
+          "/simulation/vector-distance-engine.js": 1,
+          "/simulation/architecture-security-engine.js": 1,
+          "/simulation/plan-diagnostics-timeline.js": 1,
+          "/ui/premium-timeline-playback.js": 1,
+          "/simulation/vector-search-engine.js": 1,
+          "/simulation/architecture-what-if-engine.js": 1,
+          "/simulation/oracle-sql-analyzer.js": 1,
+          "/simulation/workarea-temp-engine.js": 1,
+          "/simulation/hybrid-search-engine.js": 1,
+          "/simulation/architecture-deployment-guide.js": 1,
+          "/simulation/sql-what-if-engine.js": 1,
+          "/renderer/workarea-temp-renderer.js": 1,
+          "/simulation/select-ai-flow-engine.js": 1,
+          "/renderer/architecture-canvas-renderer.js": 1,
+          "/renderer/execution-plan-renderer.js": 1,
+          "/ui/workarea-temp-lab.js": 1,
+          "/simulation/rag-pipeline-engine.js": 1,
+          "/renderer/architecture-flow-renderer.js": 1,
+          "/renderer/sql-intelligence-renderer.js": 1,
+          "/simulation/optimizer-cardinality-engine.js": 1,
+          "/simulation/agentic-workflow-engine.js": 1,
+          "/renderer/architecture-inspector-renderer.js": 1,
+          "/ui/sql-intelligence-bootstrap.js": 1,
+          "/renderer/optimizer-cardinality-renderer.js": 1,
+          "/renderer/ai-data-flow-renderer.js": 1,
+          "/ui/architecture-explorer.js": 1,
+          "/ui/sql-intelligence-lab.js": 1,
+          "/ui/optimizer-cardinality-lab.js": 1,
+          "/renderer/vector-search-renderer.js": 1,
+          "/content/architecture-challenges.js": 1,
+          "/simulation/performance-what-if-engine.js": 1,
+          "/renderer/hybrid-search-renderer.js": 1,
+          "/simulation/architecture-challenge-evaluator.js": 1,
+          "/renderer/performance-what-if-renderer.js": 1,
+          "/renderer/rag-renderer.js": 1,
+          "/renderer/challenge-feedback-renderer.js": 1,
+          "/ui/performance-what-if-lab.js": 1,
+          "/renderer/agentic-renderer.js": 1,
+          "/ui/architecture-challenges.js": 1,
+          "/renderer/nested-loops-renderer.js": 1,
+          "/renderer/hash-join-premium-renderer.js": 1,
+          "/ui/oracle-ai-internals-lab.js": 1,
+          "/ui/nested-loops-lab.js": 1,
+          "/ui/hash-join-premium-lab.js": 1,
+          "/renderer/premium-graphics-components.js": 1,
+          "/renderer/premium-execution-scene.js": 1,
+          "/renderer/premium-event-renderer.js": 1,
+          "/renderer/plan-premium-renderer.js": 1,
+          "/renderer/workarea-premium-renderer.js": 1,
+          "/renderer/optimizer-premium-renderer.js": 1,
+          "/renderer/performance-premium-renderer.js": 1,
+          "/renderer/sort-merge-premium-renderer.js": 1,
+          "/ui/premium-lab-runtime.js": 1,
+          "/ui/sort-merge-premium-lab.js": 1,
+          "/ui/premium-pair-controller.js": 1,
+          "/ui/premium-join-comparison.js": 1,
+          "/renderer/legacy-premium-renderer.js": 1,
+          "/ui/premium-legacy-views.js": 1,
+          "/ui/visual-execution-inspector.js": 1,
+          "/ui/premium-integration.js": 1,
+          "/content/premium-lab-catalog.js": 1,
+          "/ui/premium-catalog.js": 1,
+          "/renderer/premium-concept-graphics.js": 1,
+          "/renderer/premium-architecture-graphics.js": 1,
+          "/ui/premium-visual-focus.js": 1,
+          "/ui/premium-concept-guide.js": 1,
+          "/ui/premium-visual-unification.js": 1
+        },
+        "genericFlowDots": 0,
+        "chapterCount": 15,
+        "progressInBounds": true,
+        "allPaused": true,
+        "progressRestored": true
+      },
+      "nativeGraphKeyboard": {
+        "enter": true,
+        "tab": true,
+        "space": true,
+        "focusRetained": true
+      },
+      "nativeGuideKeyboard": {
+        "space": true,
+        "focusRetained": true
+      }
+    },
+    "finalColdLoad": {
+      "guide": [
+        {
+          "type": "INNER",
+          "rows": 3,
+          "nullRows": 0,
+          "controls": true
+        },
+        {
+          "type": "LEFT",
+          "rows": 4,
+          "nullRows": 1,
+          "controls": true
+        },
+        {
+          "type": "RIGHT",
+          "rows": 4,
+          "nullRows": 1,
+          "controls": true
+        },
+        {
+          "type": "FULL",
+          "rows": 5,
+          "nullRows": 2,
+          "controls": true
+        },
+        {
+          "type": "CROSS",
+          "rows": 12,
+          "nullRows": 0,
+          "controls": true
+        },
+        {
+          "type": "SELF",
+          "rows": 3,
+          "nullRows": 1,
+          "controls": true
+        }
+      ],
+      "architecture": [],
+      "responsive": [
+        {
+          "width": 1440,
+          "theme": "dark",
+          "page": 1440,
+          "overflow": []
+        },
+        {
+          "width": 1440,
+          "theme": "light",
+          "page": 1440,
+          "overflow": []
+        },
+        {
+          "width": 768,
+          "theme": "light",
+          "page": 768,
+          "overflow": []
+        },
+        {
+          "width": 768,
+          "theme": "dark",
+          "page": 768,
+          "overflow": []
+        },
+        {
+          "width": 375,
+          "theme": "dark",
+          "page": 375,
+          "overflow": []
+        },
+        {
+          "width": 375,
+          "theme": "light",
+          "page": 375,
+          "overflow": []
+        }
+      ],
+      "errors": [],
+      "duplicateIds": [],
+      "missingAria": [],
+      "chapterCount": 15,
+      "surfaces": 132,
+      "protectedRoots": {
+        "bufferCacheLab": true,
+        "nested-loops-join": true,
+        "hash-join-premium": true
+      },
+      "oldPrimaryVenn": 0,
+      "missingRouteEndpoints": 0
+    },
+    "readyState": {
+      "url": "http://127.0.0.1:8765/#como",
+      "theme": "dark",
+      "viewport": {
+        "width": 1553,
+        "height": 1195
+      },
+      "reducedMotion": false,
+      "sources": [
+        {
+          "name": "OracleHashJoinLab",
+          "index": 0,
+          "speed": 1,
+          "playing": false
+        },
+        {
+          "name": "OracleBufferCacheLab",
+          "index": 0,
+          "speed": 1,
+          "playing": false
+        },
+        {
+          "name": "OracleWorkareaTempLab",
+          "index": 0,
+          "speed": 1,
+          "playing": false
+        },
+        {
+          "name": "OracleArchitectureExplorer",
+          "index": 0,
+          "speed": 1,
+          "playing": false
+        },
+        {
+          "name": "OraclePlanDiagnosticsLab",
+          "index": 0,
+          "speed": 1,
+          "playing": false
+        },
+        {
+          "name": "OracleOptimizerCardinalityLab",
+          "index": 0,
+          "speed": 1,
+          "playing": false
+        },
+        {
+          "name": "OraclePerformanceWhatIfLab",
+          "index": 0,
+          "speed": 1,
+          "playing": false
+        },
+        {
+          "name": "OracleAiInternalsLab",
+          "index": 0,
+          "speed": 1,
+          "playing": false
+        },
+        {
+          "name": "OraclePremiumSortMergeLab",
+          "index": 0,
+          "speed": 1,
+          "playing": false
+        },
+        {
+          "name": "OracleJoinComparisonLab",
+          "index": 0,
+          "speed": 1,
+          "playing": false
+        },
+        {
+          "name": "OracleNestedLoopsLab",
+          "index": 0,
+          "speed": 1,
+          "playing": false
+        },
+        {
+          "name": "OraclePremiumHashJoinLab",
+          "index": 0,
+          "speed": 1,
+          "playing": false
+        }
+      ],
+      "guide": [
+        {
+          "type": "INNER",
+          "phase": 0,
+          "resultIndex": 0
+        },
+        {
+          "type": "LEFT",
+          "phase": 0,
+          "resultIndex": 0
+        },
+        {
+          "type": "RIGHT",
+          "phase": 0,
+          "resultIndex": 0
+        },
+        {
+          "type": "FULL",
+          "phase": 0,
+          "resultIndex": 0
+        },
+        {
+          "type": "CROSS",
+          "phase": 0,
+          "resultIndex": 0
+        },
+        {
+          "type": "SELF",
+          "phase": 0,
+          "resultIndex": 0
+        }
+      ],
+      "chapters": 15,
+      "surfaces": 132,
+      "missingRouteEndpoints": 0,
+      "protectedSurfaceCount": 0,
+      "helpers": [],
+      "videos": 0
+    },
+    "nativeFinalObservation": {
+      "url": "http://127.0.0.1:8765/#como",
+      "theme": "dark",
+      "guideHeadingVisible": true,
+      "innerJoinVisible": true,
+      "devtoolsClosed": true,
+      "deviceEmulationDisabled": true,
+      "downloadPopoverClosed": true
+    },
+    "notes": [
+      "La validación funcional completa precedió a los últimos ajustes de etiquetas, metadatos de rutas y superficies del flujo de arquitectura.",
+      "La carga final en frío verifica el código definitivo, seis JOINs, 132 superficies, seis combinaciones de ancho/tema y endpoints semánticos.",
+      "Las capturas son muestras representativas por capítulo y vistas adicionales; no son una captura individual de cada una de las 132 superficies.",
+      "La emulación de reduced motion quedó restaurada. No se cargan helpers de QA en el runtime del portal."
+    ]
+  },
+  "evidence": {
+    "directory": "/tmp/academy-visual-consistency",
+    "gallery": "/tmp/academy-visual-consistency/comparison.html",
+    "comparisonIndex": [
+      [
+        "01",
+        "Anatomía del JOIN",
+        "01-join-anatomy",
+        [
+          "01-join-anatomy"
+        ]
+      ],
+      [
+        "02",
+        "Guía visual JOIN",
+        "02-join-guide",
+        [
+          "02-inner",
+          "02-left",
+          "02-right",
+          "02-full",
+          "02-cross",
+          "02-self"
+        ]
+      ],
+      [
+        "03",
+        "Tablas del simulador",
+        "03-input-tables",
+        [
+          "03-input-tables"
+        ]
+      ],
+      [
+        "04",
+        "Operadores de plan",
+        "04-plan-operators",
+        [
+          "04-plan-operators"
+        ]
+      ],
+      [
+        "05",
+        "JOIN Comparison · vistas de apoyo",
+        "05-comparison-cards",
+        [
+          "05-comparison-cards"
+        ]
+      ],
+      [
+        "06",
+        "Casos de negocio",
+        "06-business-cases",
+        [
+          "06-business-case-1",
+          "06-business-case-2",
+          "06-business-case-3"
+        ]
+      ],
+      [
+        "07",
+        "Guía DBA",
+        "07-dba-algorithms",
+        [
+          "07-dba-nested",
+          "07-dba-hash",
+          "07-dba-merge"
+        ]
+      ],
+      [
+        "08",
+        "Métricas del motor",
+        "08-engine-metrics",
+        [
+          "08-engine-metrics"
+        ]
+      ],
+      [
+        "09",
+        "Diagnóstico de planes",
+        "09-diagnostics-tabs",
+        [
+          "09-diagnostics-tabs"
+        ]
+      ],
+      [
+        "10",
+        "AI Learning Lab",
+        "10-learning-cards",
+        [
+          "10-learning-cards"
+        ]
+      ],
+      [
+        "11",
+        "Evaluación",
+        "11-quiz",
+        [
+          "11-quiz"
+        ]
+      ],
+      [
+        "12",
+        "AI Database Internals",
+        "12-ai-tabs",
+        [
+          "12-ai-tabs"
+        ]
+      ],
+      [
+        "13",
+        "Grafo de arquitectura",
+        "13-architecture-canvas",
+        [
+          "13-architecture-canvas"
+        ]
+      ],
+      [
+        "14",
+        "Architecture Challenges",
+        "14-challenge-brief",
+        [
+          "14-challenge-brief"
+        ]
+      ],
+      [
+        "15",
+        "Database Performance",
+        "15-performance-header",
+        [
+          "15-performance-header"
+        ]
+      ]
+    ],
+    "screenshots": {
+      "before": [
+        {
+          "file": "before/01-join-anatomy.png",
+          "width": 2237,
+          "height": 702,
+          "sha256": "0a25efdf0032836e4626d98bbc32bf1c131af6cc4d0d524c500c5a4189f6282a"
+        },
+        {
+          "file": "before/02-join-guide.png",
+          "width": 2237,
+          "height": 1197,
+          "sha256": "dcd86adaeb89bcc3fb11d0a2abd5883cfe12ce62ef37bf3e4be7c54a56af2a00"
+        },
+        {
+          "file": "before/03-input-tables.png",
+          "width": 2153,
+          "height": 478,
+          "sha256": "ae3d05a7d9cdd54207f140d38a366864f9d046633b26b3c0e955d7bcf5c5ec4d"
+        },
+        {
+          "file": "before/04-plan-operators.png",
+          "width": 782,
+          "height": 1108,
+          "sha256": "63ae57ec447b58ff89023e50864a99f5531797bf2f144cbe2e30ad63b537bb3b"
+        },
+        {
+          "file": "before/05-comparison-cards.png",
+          "width": 1061,
+          "height": 883,
+          "sha256": "d2ba09bb1e2bfe1bcbd36b5179256f6664bd0e477b9a68c6b1e0dc71e0bedd36"
+        },
+        {
+          "file": "before/06-business-cases.png",
+          "width": 2153,
+          "height": 542,
+          "sha256": "c464df1f746be1b4e876eaeb27c60d6cccb8365bfe28aad0d3d04dea73b3038b"
+        },
+        {
+          "file": "before/07-dba-algorithms.png",
+          "width": 2237,
+          "height": 733,
+          "sha256": "f7a26815a6a0f8a05dd1ba5b2dc9facdf4a3e791bb7c1b8624eb6570ea852b66"
+        },
+        {
+          "file": "before/08-engine-metrics.png",
+          "width": 2153,
+          "height": 216,
+          "sha256": "f18629b414f1a0087ce054f968900755e9402b81190d339721dc3ffc50b5dc55"
+        },
+        {
+          "file": "before/09-diagnostics-tabs.png",
+          "width": 2153,
+          "height": 104,
+          "sha256": "befe2892bb9407a2d9dd63406dc008687e8171106b7566e9b4d9ccdc045981a9"
+        },
+        {
+          "file": "before/10-learning-cards.png",
+          "width": 2237,
+          "height": 578,
+          "sha256": "148748b8dc7f077a744ecd3a23499f4f39e2145bc63e1e16954813256cdf6378"
+        },
+        {
+          "file": "before/11-quiz.png",
+          "width": 2237,
+          "height": 609,
+          "sha256": "079b1ae903218586e1c64291324219733dce1d77927548fe6882df7adaa004cc"
+        },
+        {
+          "file": "before/12-ai-tabs.png",
+          "width": 2153,
+          "height": 116,
+          "sha256": "4f3e20b69354afee8ad3a6ee360dc30858f767a5f96a566031bdbee9e32f6e77"
+        },
+        {
+          "file": "before/13-architecture-canvas.png",
+          "width": 1498,
+          "height": 940,
+          "sha256": "f073ce727c82c7bf2f2fc09bd6d88355da225da91eae6138efad56589b241dbe"
+        },
+        {
+          "file": "before/14-challenge-brief.png",
+          "width": 2237,
+          "height": 1231,
+          "sha256": "d37ce237d6734c61f20ab95674f188fe5c4a2886a7227d50a250cae343f567f1"
+        },
+        {
+          "file": "before/15-performance-header.png",
+          "width": 2237,
+          "height": 623,
+          "sha256": "9da288127bffd6b59d8534198c301f671cf9ef771fd1d6d188509a8ff9af51a8"
+        }
+      ],
+      "after": [
+        {
+          "file": "after/01-join-anatomy.png",
+          "width": 2237,
+          "height": 1142,
+          "sha256": "0744c72f831891efaa8f1eeb4ccb4c83e8306cb30006669c090717031583c244"
+        },
+        {
+          "file": "after/02-cross.png",
+          "width": 2237,
+          "height": 1395,
+          "sha256": "81883a354a210465a1e3d21e6c86ad6533c3d3a081147126944b1a35c08690d9"
+        },
+        {
+          "file": "after/02-full.png",
+          "width": 2237,
+          "height": 1515,
+          "sha256": "9c286f3e2fe7e10db01fc6ffe9e0d531270ab5543eec1ccc0ac2fa7ba7839c2c"
+        },
+        {
+          "file": "after/02-inner.png",
+          "width": 2237,
+          "height": 1515,
+          "sha256": "87aa0e50e421fbcbbeea1e794b9b23c39fb5d1102cc8647c4a936398a0898bca"
+        },
+        {
+          "file": "after/02-left.png",
+          "width": 2237,
+          "height": 1515,
+          "sha256": "4592b2d6f2e368591ec58093fda32ab7d46433067efecf27fd0acb18a3cd7ce0"
+        },
+        {
+          "file": "after/02-right.png",
+          "width": 2237,
+          "height": 1515,
+          "sha256": "957a419b012b93ee4298fe79c69f608c0ff7e005f22bd1d877a9caeb3c6f2dfd"
+        },
+        {
+          "file": "after/02-self.png",
+          "width": 2237,
+          "height": 1395,
+          "sha256": "c0496f43030c5cf1011b55372c3b79f059016f29f6d524fc44e3be8af67ba609"
+        },
+        {
+          "file": "after/03-input-tables.png",
+          "width": 2153,
+          "height": 548,
+          "sha256": "825fb6717f7b06c65bb9ceedaa2eba26372e930a2abc6be85109694337710f16"
+        },
+        {
+          "file": "after/04-plan-operators.png",
+          "width": 1207,
+          "height": 982,
+          "sha256": "704870dbf9300bc4322956fb1451f705856dcec6efe989e68a267b12dbf90fc3"
+        },
+        {
+          "file": "after/05-comparison-cards.png",
+          "width": 1061,
+          "height": 885,
+          "sha256": "8b8d34edb8ed5bb0c8a72f13163cee5ebbee175c9b82b8c4fc82c9f6bb1a03d9"
+        },
+        {
+          "file": "after/06-business-case-1.png",
+          "width": 2153,
+          "height": 763,
+          "sha256": "0521b382b3acea936059d0269afcb8dfc1b84121b66b2bbba63bae20fa33dff4"
+        },
+        {
+          "file": "after/06-business-case-2.png",
+          "width": 2153,
+          "height": 872,
+          "sha256": "003789b429945687160a548b5834265725af5cae4d9b0f7c8604eae5498e10d8"
+        },
+        {
+          "file": "after/06-business-case-3.png",
+          "width": 2153,
+          "height": 763,
+          "sha256": "5255f6458b05df5b5f45fc0ed7f0589821b92e79e6e8dd552f33e7d2acd2e927"
+        },
+        {
+          "file": "after/07-dba-hash.png",
+          "width": 2237,
+          "height": 699,
+          "sha256": "14078f959323f243b86749638c91d13e6860675a4ee07da03519b7d7509c2162"
+        },
+        {
+          "file": "after/07-dba-merge.png",
+          "width": 2237,
+          "height": 699,
+          "sha256": "8ef3fe8058bbf18c2708bce37db8817ce5dac1b04977e46b7733bceae1aa6929"
+        },
+        {
+          "file": "after/07-dba-nested.png",
+          "width": 2237,
+          "height": 699,
+          "sha256": "7b1a437796eb7b10265699cb347e21e84fb0f8c5fd9fc68a75e03a14987ccc79"
+        },
+        {
+          "file": "after/08-engine-metrics.png",
+          "width": 2153,
+          "height": 380,
+          "sha256": "e3b5811a1a668def1156450fcaa5691bae4ccd5af4388f3c8804be757fb6b5ff"
+        },
+        {
+          "file": "after/09-diagnostics-tabs.png",
+          "width": 2153,
+          "height": 108,
+          "sha256": "77d9235e3a5e99c5696a4351027874d5a344ca2783cfc3a72989bffc9270150e"
+        },
+        {
+          "file": "after/10-learning-cards.png",
+          "width": 2237,
+          "height": 907,
+          "sha256": "21a72d19c5e8fc8e50d225cf7dc71b5cc5bd3bc49039ccb2c2453b6e79728970"
+        },
+        {
+          "file": "after/11-quiz.png",
+          "width": 2237,
+          "height": 611,
+          "sha256": "d826fc1f9b70fa925bbc214cdf7f621943adf9e83ef88208e4dd2bd120291e49"
+        },
+        {
+          "file": "after/12-ai-tabs.png",
+          "width": 2153,
+          "height": 118,
+          "sha256": "99d68dc84a141fadc263d8776ea2911df1536b344773331c455ec43037308f10"
+        },
+        {
+          "file": "after/13-architecture-canvas.png",
+          "width": 2160,
+          "height": 1300,
+          "sha256": "e1e263ed339e2302647c7c79099eabcee89a52ca7e179049ba9110073ca0711c"
+        },
+        {
+          "file": "after/14-challenge-brief.png",
+          "width": 2237,
+          "height": 1233,
+          "sha256": "92a02210a4d5405f9134495314071bb26433446d5da510108bc876195ffb4e3b"
+        },
+        {
+          "file": "after/15-performance-header.png",
+          "width": 2237,
+          "height": 625,
+          "sha256": "2fcd1968f552b7494515633158e25547d1e5f0fab4a9f6ea084c73a36b056572"
+        },
+        {
+          "file": "after/mobile-375-dark-left.png",
+          "width": 686,
+          "height": 2237,
+          "sha256": "9f7ab88a6818888cd0cdb31b19d183ff20dc5d519416bf4499dff8912306a1ae"
+        },
+        {
+          "file": "after/tablet-768-light-left.png",
+          "width": 1444,
+          "height": 1895,
+          "sha256": "3778cb1905d7a3c0edf7c7e9401c3429b0ae057df395b274a334dccd9b367397"
+        }
+      ]
+    },
+    "captureMethod": "Capturas reales de nodos de la página mediante Chrome DevTools. Sin recreaciones ni bitmaps generados como evidencia.",
+    "newVideoRecordingStarted": false,
+    "rawReports": [
+      "browser-validation.json",
+      "final-cold-browser-validation.json",
+      "ready-browser-validation.json",
+      "static-validation.json",
+      "final-node.txt"
+    ]
+  },
+  "reusedGraphics": [
+    "OraclePremiumGraphics",
+    "Materiales y recursos premium locales aprobados",
+    "Datasets JOIN existentes",
+    "Modelos, timeline y controladores existentes"
+  ],
+  "newGraphics": [
+    "Racks metálicos conceptuales",
+    "Filas tridimensionales identificables",
+    "Operador SQL y Results conceptual",
+    "Conductos compartidos y acoplamientos",
+    "Emblemas grabados",
+    "Compositor premium del grafo real con rutas que evitan cuerpos"
+  ],
+  "limits": [
+    "No se crean nuevos módulos educativos ausentes de subconsultas, CTEs o funciones de ventana.",
+    "B-Tree, ROWID y Unique/Range Scan conservan la brecha de modelo documentada.",
+    "Las mini demostraciones JOIN son snapshots manuales de resultados existentes, no una nueva simulación ni una traza física.",
+    "El plano vectorial conserva puntos semánticos, posiciones y ranking.",
+    "Un grafo editado con componentes solapados conserva relaciones seleccionables aunque no haya ruta gráfica válida.",
+    "Validación Chrome local; sin ejecución Oracle ni despliegue publicado ni pruebas Safari/Firefox.",
+    "Capturas en /tmp sujetas al ciclo de vida del almacenamiento temporal."
+  ]
+}

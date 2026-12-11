@@ -20,32 +20,26 @@
   let diagnosticIndex = -1;
   let selectedId = null;
   let expanded = new Set();
-  let intelligenceTimer = null;
+  let progress=1,playback=null,visual=null,premiumStage=null;
+  const project=p=>globalThis.OraclePremiumPlanRenderer?.project(diagnosticTimeline,Math.max(0,diagnosticIndex),p);
+  const controller=()=>playback ||= globalThis.OraclePremiumTimelinePlayback.create({context:'intelligence',getIndex:()=>diagnosticIndex,getEvents:()=>diagnosticTimeline.events,getProgress:()=>progress,getSpeed:()=>intelligenceSpeed,durationMs:()=>1800,onIndex:(i,p)=>setDiagnosticIndex(i,p),onProgress:p=>{progress=p;visual?.setProgress(p);globalThis.OraclePresentationMode?.refresh('intelligence');},onPlaying:()=>syncDiagnosticsControls(diagnosticState())});
+  function upgrade(){if(premiumStage||!globalThis.OraclePremiumPlanRenderer)return;root.classList.add('premium-lab');root.querySelector('.intelligence-illustration')?.remove();const f=document.createElement('figure');f.className='premium-architecture';f.innerHTML='<div class="premium-stage premium-tree-stage" tabindex="0" role="region" aria-label="Árbol de ejecución importado; use flechas para desplazar"></div><figcaption>Relaciones padre/hijo del plan. La iluminación sigue la revisión de evidencia; no transporta filas ni reproduce ejecución física.</figcaption>';root.querySelector('.diagnostics-controls').after(f);premiumStage=f.firstElementChild;visual=globalThis.OraclePremiumExecutionScene.mount(premiumStage,project,{progress,follow:false,onSelect:entity=>{const i=diagnostics.indexForOperator(diagnosticTimeline,entity.id);if(i>=0){stopIntelligencePlayback();setDiagnosticIndex(i);}}});renderPlan();}
   let intelligenceSpeed = 1;
 
   function stopIntelligencePlayback() {
-    if (intelligenceTimer) window.clearInterval(intelligenceTimer);
-    intelligenceTimer = null;
+    playback?.pause();
     byId("diagnosticsPlay")?.setAttribute("aria-pressed", "false");
     if (byId("diagnosticsPause")) byId("diagnosticsPause").disabled = true;
   }
 
-  function playIntelligencePlayback() {
-    if (intelligenceTimer || !diagnosticTimeline.events.length || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (diagnosticIndex >= diagnosticTimeline.events.length - 1) diagnosticIndex = 0;
-    byId("diagnosticsPlay")?.setAttribute("aria-pressed", "true");
-    if (byId("diagnosticsPause")) byId("diagnosticsPause").disabled = false;
-    intelligenceTimer = window.setInterval(() => {
-      if (diagnosticIndex >= diagnosticTimeline.events.length - 1) return stopIntelligencePlayback();
-      setDiagnosticIndex(diagnosticIndex + 1);
-    }, Math.round(1100 / intelligenceSpeed));
-  }
+  function playIntelligencePlayback(){if(diagnosticTimeline.events.length)controller().play();}
 
   function diagnosticState() {
     return diagnostics.stateAt(diagnosticTimeline, diagnosticIndex);
   }
 
-  function setDiagnosticIndex(nextIndex) {
+  function setDiagnosticIndex(nextIndex,nextProgress=1) {
+    progress=nextProgress;
     if (!diagnosticTimeline.events.length) return;
     diagnosticIndex = Math.max(0, Math.min(nextIndex, diagnosticTimeline.events.length - 1));
     selectedId = diagnosticState().node?.id || selectedId;
@@ -58,7 +52,7 @@
     byId("diagnosticsPrevious").disabled = !hasEvents || diagnosticIndex <= 0;
     byId("diagnosticsNext").disabled = !hasEvents || diagnosticIndex >= diagnosticTimeline.events.length - 1;
     byId("diagnosticsPlay").disabled = !hasEvents || reduced;
-    byId("diagnosticsPause").disabled = !intelligenceTimer;
+    byId("diagnosticsPause").disabled = !playback?.playing;
     byId("diagnosticsSpeed").value = String(intelligenceSpeed);
     byId("diagnosticsStatus").textContent = state.current ? `${state.current.step}/${diagnosticTimeline.events.length} · ${state.current.type} · ${state.current.label}${state.playbackLimited ? ` ${state.warnings.at(-1)}` : ""}` : "Importe un plan con operadores para iniciar el recorrido diagnóstico.";
     if (reduced) byId("diagnosticsPlay").title = "Reproducción automática desactivada por preferencia de movimiento reducido";
@@ -107,11 +101,13 @@
     if (!expanded.size) structure.byId.forEach((node) => { if (node.children.length) expanded.add(node.id); });
     byId("planTableView").innerHTML = planRenderer.renderTable(plan, selectedId);
     byId("planTreeView").innerHTML = planRenderer.renderTree(plan, selectedId, expanded);
-    byId("planGraphView").innerHTML = planRenderer.renderGraph(plan, selectedId);
+    byId("planGraphView").innerHTML = visual ? "<p>El árbol premium superior conserva todos los operadores del recorrido diagnóstico. La tabla importada mantiene todas las columnas disponibles.</p>" : planRenderer.renderGraph(plan, selectedId);
     byId("planNotes").textContent = `${plan.metadata.notes.length ? `Notas importadas: ${plan.metadata.notes.join(" ")}` : "No se importaron notas."}${diagnosticTimeline.warnings.length ? ` ${diagnosticTimeline.warnings.join(" ")}` : ""}`;
     renderInspector();
     byId("diagnosticsResults").innerHTML = renderer.renderDiagnosticRecord(state);
-    globalThis.OracleAnimatedDataFlow?.mount(root.querySelector(".intelligence-illustration"), { kind: "intelligence", events: diagnosticTimeline.events, index: diagnosticIndex, label: "AI SQL Intelligence · recorrido diagnóstico educativo", onSelect: (next) => { stopIntelligencePlayback(); setDiagnosticIndex(next); } });
+    // OracleAnimatedDataFlow is the only motion controller and native path sampler.
+    visual?.setProgress(progress);
+    if(premiumStage&&state.node){const n=project(progress).nodes.find(n=>n.id===state.node.id),svg=premiumStage.querySelector('svg');if(n&&svg){const scale=svg.clientWidth/project(progress).bounds.width;premiumStage.scrollTop=Math.max(0,(n.y+n.h/2)*scale-premiumStage.clientHeight/2);premiumStage.scrollLeft=Math.max(0,(n.x+n.w/2)*scale-premiumStage.clientWidth/2);}}
     syncDiagnosticsControls(state);
     globalThis.OraclePresentationMode?.refresh("intelligence");
   }
@@ -130,7 +126,7 @@
     plan = parser.parse(byId("planInput").value);
     analysis = analyzer.analyze(plan);
     diagnosticTimeline = diagnostics.createTimeline(plan, analysis);
-    diagnosticIndex = diagnosticTimeline.events.length ? 0 : -1;
+    diagnosticIndex = diagnosticTimeline.events.length ? 0 : -1;progress=1;
     selectedId = plan.nodes[0]?.id || null;
     expanded = new Set();
     writeStatus();
@@ -203,7 +199,7 @@
   byId("diagnosticsPlay").addEventListener("click", playIntelligencePlayback);
   byId("diagnosticsPause").addEventListener("click", () => { stopIntelligencePlayback(); syncDiagnosticsControls(diagnosticState()); });
   byId("diagnosticsReset").addEventListener("click", () => { stopIntelligencePlayback(); setDiagnosticIndex(0); });
-  byId("diagnosticsSpeed").addEventListener("change", () => { intelligenceSpeed = Number(byId("diagnosticsSpeed").value) || 1; if (intelligenceTimer) { stopIntelligencePlayback(); playIntelligencePlayback(); } });
+  byId("diagnosticsSpeed").addEventListener("change", () => { intelligenceSpeed = Number(byId("diagnosticsSpeed").value) || 1; playback?.setSpeed(); });
   byId("showRelatedSql").addEventListener("click", showRelatedSql);
   byId("analyzeSqlIntelligence").addEventListener("click", renderSqlAnalysis);
   byId("askIntelligenceTutor").addEventListener("click", tutorAnswer);
@@ -253,5 +249,9 @@
   });
   byId("planExample").dispatchEvent(new Event("change"));
   renderWhatIf();
-  globalThis.OraclePresentationMode?.register({ id: "intelligence", root, kind: "intelligence", title: "AI SQL Intelligence Lab", image: "assets/illustrations/sql-intelligence-tech.png", getState: () => { const state = diagnosticState(); return { events: diagnosticTimeline.events, index: Math.max(0, diagnosticIndex), event: state.current, speed: intelligenceSpeed, playing: Boolean(intelligenceTimer), component: state.node?.operation || "Plan importado", subtitle: plan.nodes.length ? `${plan.nodes.length} operador(es) importado(s)` : "Sin plan importado" }; }, actions: { play: playIntelligencePlayback, pause: () => { stopIntelligencePlayback(); syncDiagnosticsControls(diagnosticState()); globalThis.OraclePresentationMode?.refresh("intelligence"); }, previous: () => { stopIntelligencePlayback(); setDiagnosticIndex(diagnosticIndex - 1); }, next: () => { stopIntelligencePlayback(); setDiagnosticIndex(diagnosticIndex + 1); }, reset: () => { stopIntelligencePlayback(); setDiagnosticIndex(0); }, setSpeed: (value) => { intelligenceSpeed = Number(value) || 1; byId("diagnosticsSpeed").value = String(intelligenceSpeed); if (intelligenceTimer) { stopIntelligencePlayback(); playIntelligencePlayback(); } }, select: (next) => { stopIntelligencePlayback(); setDiagnosticIndex(next); } } });
+  const getState=()=>{const state=diagnosticState();return {events:diagnosticTimeline.events,index:Math.max(0,diagnosticIndex),event:state.current,progress,speed:intelligenceSpeed,playing:Boolean(playback?.playing),view:project(progress),component:state.node?.operation||'Plan importado',subtitle:`${plan.nodes.length} operadores importados · revisión diagnóstica`};};
+  const actions={play:playIntelligencePlayback,pause:stopIntelligencePlayback,previous:()=>{stopIntelligencePlayback();setDiagnosticIndex(diagnosticIndex-1);},next:()=>{stopIntelligencePlayback();setDiagnosticIndex(diagnosticIndex+1);},reset:()=>{stopIntelligencePlayback();setDiagnosticIndex(0);},setSpeed:value=>{intelligenceSpeed=[1,2,4].includes(Number(value))?Number(value):1;byId('diagnosticsSpeed').value=String(intelligenceSpeed);playback?.setSpeed();},select:i=>{stopIntelligencePlayback();setDiagnosticIndex(i);}};
+  globalThis.OraclePlanDiagnosticsLab=Object.freeze({...actions,getState,getTimeline:()=>diagnosticTimeline,upgrade,setVisualProgress:p=>{stopIntelligencePlayback();progress=Math.max(0,Math.min(1,Number(p)||0));visual?.setProgress(progress);},setScenario:id=>{byId('planExample').value=id;byId('planExample').dispatchEvent(new Event('change'));},show:()=>activateTab(byId('intelligencePlanTab'))});
+  window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',e=>{if(e.matches){stopIntelligencePlayback();}syncDiagnosticsControls(diagnosticState());});
+  globalThis.OraclePresentationMode?.register({id:'intelligence',root,kind:'intelligence',title:'Execution Plan Diagnostics',getState,actions,createPremiumScene:target=>globalThis.OraclePremiumExecutionScene.mount(target,project,{progress,follow:false})});
 })();
