@@ -4,6 +4,12 @@
 
 Cada sprint conserva la experiencia previa, entrega valor visible en GitHub Pages y no presenta métricas educativas como telemetría real. Las historias de simulación se aceptan solo si el modelo determinista, el contenido y las vistas sincronizadas están definidos antes del renderizado.
 
+## Master Release — Sprints 10–16 (autorizado, en implementación)
+
+Rama `feature/academy-master-release`, base publicada `b4c0ce8`. Alcance aceptado: A) B-Tree, siete accesos e índices/ROWID/comparación; B) nueve semánticas de subconsulta y NULL; C) WITH, recursión y transformaciones; D) once analíticas y marcos; E) agregación Hash/Sort y HAVING; F) PX y distribución; G) diagnóstico, What-If y challenges integrados; H) catálogo/RunBook/Inspector/Presentation/QA global. La solicitud master del 11-12-2026 sustituye la indicación histórica de no iniciar Sprint 10.
+
+Modelos deterministas antes de animación; fuentes Oracle oficiales y límites documentados. Recursos y runtime locales; reutilizar controladores y gráficos premium. Validación incremental, commits recuperables por bloque y revisión consolidada al terminar. Se autoriza push y PR consolidados tras auditoría favorable; **merge requiere aprobación final**. [Checkpoint de continuidad](docs/MASTER_RELEASE_PROGRESS.md).
+
 ## Sprint 9 — Premium Visual Execution & Data Flow
 
 **Estado vigente — INTEGRADO Y PUBLICADO (11-12-2026).** Sprint 9 se integró por Squash and Merge del [PR #12](https://github.com/Ptorresr/oracle-sql-engine-academy/pull/12), commit funcional `cdfff0b4e5500a8a4f041ce17d5fe6486c3c1ff3`. GitHub Pages completó el despliegue de ese commit y la [aplicación pública](https://ptorresr.github.io/oracle-sql-engine-academy/) fue validada directamente en Chrome. 116 archivos integrados; rama `feature/visual-data-flow` conservada. No se inicia Sprint 10.

@@ -848,3 +848,12 @@ Observación final de recursos: Chrome mostró «High memory usage · 828 MB» p
 **Limitaciones preservadas:** pausas ocasionales de cadencia, indicador orientativo de memoria alta de Chrome, mediciones limitadas al entorno evaluado; móvil físico no validado, WCAG exhaustivo pendiente, arranque frío offline no garantizado. Sin atribución de memoria/GC o diagnóstico de fuga. B-Tree/ROWID, Index Unique/Range Scan, subconsultas, CTEs y funciones de ventana dedicados continúan como trabajo futuro no implementado.
 
 Siguiente actividad: uso/revisión de la versión pública. No comenzar Sprint 10 sin una nueva solicitud.
+
+
+## 2026-12-11 — Master Release autorizado, bloque A
+
+La nueva solicitud sustituye la restricción histórica de no comenzar Sprint 10. Rama `feature/academy-master-release` desde main/origin/main `b4c0ce8`; bloques A–H autorizados, commits funcionales locales y PR consolidado al terminar. Sin merge final. Checkpoint detallado: `docs/MASTER_RELEASE_PROGRESS.md`.
+
+Base aditiva: semántica SQL ternaria, snapshots inmutables, metadatos/rutas y montaje perezoso con los controles y escenas premium existentes. Modelos S9 intactos. Índices: Btree/Unique/Range/Full/FastFull/Skip/ROWID/TableFull/Optimization/Comparison, tres datasets, cobertura y distribución configurables, caché FIFO respaldada por OracleBufferCacheEngine. ROWID y bloques son sintéticos; no simulan almacenamiento privado ni costes Oracle. Se corrigió un fallo de inicialización diferida detectado en Chrome y el orden lógico de resultados de FTS.
+
+Validación ejecutada: 56/56 suites antes de añadir prueba de integración (ésta también pasa individualmente); 785 posiciones SVG en Chrome con error cero, pausa exacta/reanudación, pasos/reset/velocidad. Viewports iframe reales 375/768/1440, ambos temas, sin overflow de página. Una captura real en `/tmp/academy-master-release/index-btree.png`. No son mediciones en móvil físico; contraste/teclado/reduced/lifecycle se validan de nuevo en H. Siguiente: B subconsultas, luego C–H sin aprobaciones individuales.

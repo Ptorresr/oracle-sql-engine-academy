@@ -1,0 +1,23 @@
+# Master Release — checkpoint operativo
+
+Base `b4c0ce811c32673e84ad4137411a2aef303e6c34`, rama `feature/academy-master-release`. Solicitud aceptada: desarrollar íntegramente bloques A–H, sprints 10–16, secuencialmente, sin aprobaciones por módulo. Push/PR consolidados al completar; no merge sin aprobación final.
+
+## Estado
+
+- Foundation: integrada para los módulos habilitados. Metadatos de siete capítulos nuevos; semántica SQL compartida; eventos con snapshots; montaje perezoso sobre PremiumLabRuntime/ExecutionScene/PlaybackLifecycle existentes.
+- A Index & Access: modelo e integración implementados (10 variantes / 3 datasets). 56/56 suites previas a la prueba de integración nueva; navegador: 785 posiciones nativas, error cero, Pause/Resume, Previous/Next/Reset/velocidad y responsive 375/768/1440 en temas claro/oscuro. Reduced motion y navegación rápida se repetirán globalmente.
+- B Subqueries: pendiente.
+- C CTE/Transformations: pendiente.
+- D Analytic/Frames: pendiente.
+- E Aggregation: pendiente.
+- F Parallel Execution: pendiente.
+- G Tuning/What-If/Challenges: pendiente.
+- H integración/QA/publicación rama: pendiente.
+
+## Decisiones vinculantes
+
+22 capítulos al terminar; conservar los primeros 15 y todas las rutas S9. Nuevos modelos en simulation/, contenido en content/, proyección premium en renderer/ y adaptación UI en ui/. No alterar los motores S9. Una secuencia lógica por track; estado de recepción solo al llegar. Claves/ROWID del modelo no son direcciones Oracle reales; costes/tiempos reales no se calculan. Las funciones analíticas que no admiten ventana no mostrarán una cláusula frame SQL inválida. FFS sin orden garantizado; broadcast de entrada pequeña no multiplica por DOP los resultados del JOIN. Fuentes oficiales en docs/MASTER_RELEASE_SOURCES.md. No incorporar el tracker externo de la skill de productos: contradice el contrato local y no está autorizado.
+
+## Evidencia y continuidad
+
+Baseline SHA-256 S9: `/tmp/academy-master-release/sprint9-baseline.json`. QA multimedia y datos temporales fuera del repositorio. Actualizar este archivo y SESSION_HANDOFF al cerrar cada bloque; documentar únicamente validaciones ejecutadas. No reconstruir trabajo completado ni volver a pedir autorizaciones ya dadas.

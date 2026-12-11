@@ -61,5 +61,6 @@ window.oracleAcademyModules = Object.freeze([
     action: "Resolver desafíos",
     target: "architecture-challenges",
     status: "lab"
-  }
+  },
+  ...(window.oracleMasterReleaseCatalog?.active()||[]).map(m=>({id:m.id,title:m.title,track:'MASTER RELEASE · LABORATORIO PREMIUM',description:m.why,action:'Abrir capítulo',target:m.id,status:'lab'}))
 ]);
