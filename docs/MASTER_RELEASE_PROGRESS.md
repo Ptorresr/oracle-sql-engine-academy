@@ -6,7 +6,7 @@ Base `b4c0ce811c32673e84ad4137411a2aef303e6c34`, rama `feature/academy-master-re
 
 - Foundation: integrada para los módulos habilitados. Metadatos de siete capítulos nuevos; semántica SQL compartida; eventos con snapshots; montaje perezoso sobre PremiumLabRuntime/ExecutionScene/PlaybackLifecycle existentes.
 - A Index & Access: modelo e integración implementados (10 variantes / 3 datasets). 56/56 suites previas a la prueba de integración nueva; navegador: 785 posiciones nativas, error cero, Pause/Resume, Previous/Next/Reset/velocidad y responsive 375/768/1440 en temas claro/oscuro. Reduced motion y navegación rápida se repetirán globalmente.
-- B Subqueries: pendiente.
+- B Subqueries: 9 variantes / 108 combinaciones semánticas, tres datasets. 58/58 suites. Chrome: 1.355 posiciones (271 transferencias), error cero; Pause/Resume y pausa al navegar; 375/768/1440 en ambos temas sin overflow. Conjunto interno completo visible en Developer.
 - C CTE/Transformations: pendiente.
 - D Analytic/Frames: pendiente.
 - E Aggregation: pendiente.

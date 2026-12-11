@@ -17,7 +17,7 @@
     function emit(type,source,target,{rowIds=[],blockIds=[],label=type,explanation=label,moves=[],active=[],absent=false,update=()=>{},detail={}}={}){
       update(state);const ev={step:events.length+1,type,source,target,rowIds:[...rowIds],blockIds:[...blockIds],label,explanation,illustrativeMetrics:{...state.metrics},moves:clone(moves),active:[...new Set([source,target,...active])],absent,...detail,snapshot:clone(state)};events.push(freeze(ev));return ev;
     }
-    const read=(row,source='input',target='engine')=>emit('ROW_READ',source,target,{rowIds:[row.id],label:`Leer ${row.id}`,moves:[{id:row.id,rowIds:[row.id],source,target,label:row.label||row.id}],update:s=>{s.metrics.rowsRead++;}});
+    const read=(row,source='input',target='engine')=>emit('ROW_READ',source,target,{rowIds:[row.id],label:`Leer ${row.id}`,moves:[{id:row.id,rowIds:[row.id],source,target,label:row.label||row.id}],update:s=>{s.metrics.rowsRead++;s.nodes[target]=[{...clone(row),received:true}];}});
     const result=(row,source='engine')=>emit('EMIT_ROW',source,'results',{rowIds:row.originIds||[row.id],label:`Recibir ${row.id}`,moves:[{id:row.id,rowIds:row.originIds||[row.id],source,target:'results',label:row.label||row.id}],update:s=>{s.output.push(clone(row));s.metrics.outputRows=s.output.length;}});
     function finish(extra={}){return freeze({id,title,sql,rows:clone(rows),reference:clone(reference),graph,limit,params:clone(params),initial:{nodes:{},output:[],metrics:{rowsRead:0,comparisons:0,outputRows:0},facts:{}},events,results:clone(state.output),...extra});}
     return {emit,read,result,finish,state};

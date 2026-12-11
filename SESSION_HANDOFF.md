@@ -857,3 +857,10 @@ La nueva solicitud sustituye la restricción histórica de no comenzar Sprint 10
 Base aditiva: semántica SQL ternaria, snapshots inmutables, metadatos/rutas y montaje perezoso con los controles y escenas premium existentes. Modelos S9 intactos. Índices: Btree/Unique/Range/Full/FastFull/Skip/ROWID/TableFull/Optimization/Comparison, tres datasets, cobertura y distribución configurables, caché FIFO respaldada por OracleBufferCacheEngine. ROWID y bloques son sintéticos; no simulan almacenamiento privado ni costes Oracle. Se corrigió un fallo de inicialización diferida detectado en Chrome y el orden lógico de resultados de FTS.
 
 Validación ejecutada: 56/56 suites antes de añadir prueba de integración (ésta también pasa individualmente); 785 posiciones SVG en Chrome con error cero, pausa exacta/reanudación, pasos/reset/velocidad. Viewports iframe reales 375/768/1440, ambos temas, sin overflow de página. Una captura real en `/tmp/academy-master-release/index-btree.png`. No son mediciones en móvil físico; contraste/teclado/reduced/lifecycle se validan de nuevo en H. Siguiente: B subconsultas, luego C–H sin aprobaciones individuales.
+
+
+### Master Release — bloque B integrado
+
+Subconsultas no correlacionadas/correlacionadas/escalares, EXISTS/NOT EXISTS/IN/NOT IN/ANY/ALL. Conjuntos declarado, único, vacío y con NULL; escalar múltiple produce error explícito sin resultado parcial. Correlación rotulada lógica, sin imponer ejecución física por fila. Recepción individual de resultados internos y Developer con ambas entradas completas. Core.read conserva la fila recibida en el operador.
+
+58/58 suites (108 configuraciones específicas). Chrome: 1.355 posiciones, error cero, Pause/Resume y navegación pausada; 375/768/1440, claro/oscuro sin overflow. Captura `/tmp/academy-master-release/subqueries.png`. Continuar bloque C y después D–H. Las validaciones globales de teclado/reduced motion/Presentation siguen pendientes.
