@@ -25,6 +25,7 @@
       routes: Object.freeze(["buffer-cache-io", "pga-workareas-temp", "optimizer-cardinality", "execution-plan-diagnostics", "performance-what-if"]),
       completionActivities: Object.freeze(["buffer-step-inspected", "workarea-case-compared", "cardinality-rule-reviewed", "plan-diagnostic-inspected", "performance-comparison-reviewed"])
     }
+    ,...(globalThis.oracleMasterReleaseCatalog?.active()||[]).map(m=>({id:m.id,order:m.order,label:m.title,title:m.title,route:'#'+m.id,routes:Object.freeze(m.variants.map(v=>v.route)),completionActivities:Object.freeze(['model-reviewed','challenge-passed'])}))
   ].map((chapter) => Object.freeze(chapter)));
 
   const getChapter = (id) => chapters.find((chapter) => chapter.id === id) || null;

@@ -1,5 +1,24 @@
 # Session Handoff — Oracle SQL & AI Database Engine Academy
 
+
+## Revisión final/publicación Master — continuación vigente
+
+La solicitud del11-12-2026 autoriza corregir inconsistencias importantes, integrar PR#14 por squash y verificar Pages, sin aprobación intermedia. MR-V01 corrige interiores gráficos y límites de clave conservando motores/rutas.65/65 suites;52archivos en alcance. Revalidación local:65/65,7+12lifecycle,7Presentation,28challenges,42viewport-temas,reduced nativo y0errores de aplicación. Retención estable en4recorridos;cadencia no garantizada. Merge/despliegue se registran en MASTER_RELEASE_PUBLICATION_AUDIT.md. No iniciar módulos nuevos. Esta sección y el cierre publicado posterior sustituyen las restricciones históricas de no merge de los checkpoints inferiores.
+
+
+## Master Release A–H — cierre integral vigente (11-12-2026)
+
+**Estado: implementado, READY WITH CONDITIONS para revisión en PR.** Rama `feature/academy-master-release`, base/main `b4c0ce811c32673e84ad4137411a2aef303e6c34`. Las secciones de sprints y checkpoints inferiores son registros históricos; no sustituyen este cierre.
+
+- A–G entregados en siete commits recuperables; H consolida integración, correcciones de QA y documentación.22 capítulos,62 variantes nuevas/69 rutas nuevas,19 fuentes Presentation y21 contextos. Se preservan15 capítulos, seisJOIN, motores/PNG S9. Sin dependencias/backend/SQL/LLM reales.
+- 64/64 suites locales; 191 JS+2 inline sintácticamente correctos.153 timelines/4.019 movimientos/4.851 segmentos en Node.8.118 posiciones Master nativas/error0; 1.046regresión S9+20 Presentation/error0; histórico1.434preservado por separado.
+- QA real:42 viewport-temas a375/768/1440,192 muestras seguidas,28 challenges,57 navegaciones rápidas, Back/Forward, Pause/Resume/pasos/reset/velocidad/selección,19 Presentation, Inspector y seisJOIN. Reduced motion nativo y teclado/foco modal. PX/Tuning se detienen al ocultar pestaña y no reanudan.
+- Auditoría:148 referencias locales válidas; 31 archivos protegidos S9/PNG intactos; 12gráficos10.726.392 bytes, no nuevos binarios. Sin secretos detectados, medios QA en Git, marcadores de merge ni llamadas runtime externas. Fetch confirmó origin/main esperado.
+- Condiciones:cadencia ocasional,1longtask53 ms en Tuning/2s, Chrome indicó hasta1,1 GB tras QA completo. Mediciones locales, no móvil físico/WCAG exhaustiva/offline frío/perfil prolongado. Modelos acotados, no implementación física Oracle ni intérprete SQL general.
+- Evidencia externa:`/tmp/academy-master-release/`. App local:`http://127.0.0.1:8765/#dashboard`; progreso original restaurado, pausada1×, tema claro/zoom previo80%, sin DevTools/helpers después de la revisión.
+- Consultar [modelos](docs/MASTER_RELEASE_MODELS.md),[validación](docs/MASTER_RELEASE_VALIDATION.md),[auditoría](docs/MASTER_RELEASE_PUBLICATION_AUDIT.md),[registro](docs/MASTER_RELEASE_PROGRESS.md),[inventario](docs/MASTER_RELEASE_INVENTORY.md). [PR #14](https://github.com/Ptorresr/oracle-sql-engine-academy/pull/14) abierto, rama publicada y CI del cierre funcional b6729bb: 4/4 SUCCESS con 64/64 suites. Commit documental posterior registra esta evidencia; consultar checks del último head. No hacer merge sin aprobación final; la versión pública sigue siendo S9.
+
+
 ## Sprint 8.7 — Database Performance Integration & Final QA
 
 - **Fecha:** 2026-11-20
@@ -848,3 +867,58 @@ Observación final de recursos: Chrome mostró «High memory usage · 828 MB» p
 **Limitaciones preservadas:** pausas ocasionales de cadencia, indicador orientativo de memoria alta de Chrome, mediciones limitadas al entorno evaluado; móvil físico no validado, WCAG exhaustivo pendiente, arranque frío offline no garantizado. Sin atribución de memoria/GC o diagnóstico de fuga. B-Tree/ROWID, Index Unique/Range Scan, subconsultas, CTEs y funciones de ventana dedicados continúan como trabajo futuro no implementado.
 
 Siguiente actividad: uso/revisión de la versión pública. No comenzar Sprint 10 sin una nueva solicitud.
+
+
+## 2026-12-11 — Master Release autorizado, bloque A
+
+La nueva solicitud sustituye la restricción histórica de no comenzar Sprint 10. Rama `feature/academy-master-release` desde main/origin/main `b4c0ce8`; bloques A–H autorizados, commits funcionales locales y PR consolidado al terminar. Sin merge final. Checkpoint detallado: `docs/MASTER_RELEASE_PROGRESS.md`.
+
+Base aditiva: semántica SQL ternaria, snapshots inmutables, metadatos/rutas y montaje perezoso con los controles y escenas premium existentes. Modelos S9 intactos. Índices: Btree/Unique/Range/Full/FastFull/Skip/ROWID/TableFull/Optimization/Comparison, tres datasets, cobertura y distribución configurables, caché FIFO respaldada por OracleBufferCacheEngine. ROWID y bloques son sintéticos; no simulan almacenamiento privado ni costes Oracle. Se corrigió un fallo de inicialización diferida detectado en Chrome y el orden lógico de resultados de FTS.
+
+Validación ejecutada: 56/56 suites antes de añadir prueba de integración (ésta también pasa individualmente); 785 posiciones SVG en Chrome con error cero, pausa exacta/reanudación, pasos/reset/velocidad. Viewports iframe reales 375/768/1440, ambos temas, sin overflow de página. Una captura real en `/tmp/academy-master-release/index-btree.png`. No son mediciones en móvil físico; contraste/teclado/reduced/lifecycle se validan de nuevo en H. Siguiente: B subconsultas, luego C–H sin aprobaciones individuales.
+
+
+### Master Release — bloque B integrado
+
+Subconsultas no correlacionadas/correlacionadas/escalares, EXISTS/NOT EXISTS/IN/NOT IN/ANY/ALL. Conjuntos declarado, único, vacío y con NULL; escalar múltiple produce error explícito sin resultado parcial. Correlación rotulada lógica, sin imponer ejecución física por fila. Recepción individual de resultados internos y Developer con ambas entradas completas. Core.read conserva la fila recibida en el operador.
+
+58/58 suites (108 configuraciones específicas). Chrome: 1.355 posiciones, error cero, Pause/Resume y navegación pausada; 375/768/1440, claro/oscuro sin overflow. Captura `/tmp/academy-master-release/subqueries.png`. Continuar bloque C y después D–H. Las validaciones globales de teclado/reduced motion/Presentation siguen pendientes.
+
+
+### Master Release — bloque C integrado
+
+WITH, CTEs múltiples/dependientes, dos referencias UNION ALL (inlining/materialización conceptual), recursión Oracle con SEARCH/CYCLE y profundidad acotada; pushdown/view merging para proyección simple y unnesting a semijoin, sin prometer decisiones del CBO. 59/59 suites; equivalencia por valores/identidad, duplicados, terminación y ciclos. Chrome: 890 posiciones/178 transferencias/error cero; controles, pausa al navegar, responsive/temas como B. Captura `/tmp/academy-master-release/cte-recursive.png`. Siguiente: D analíticas y marcos, después E–H.
+
+
+### Master Release — bloque D integrado
+
+Once funciones analíticas con identidad original, particiones, empate/ranking, NTILE con reparto de resto, vecinos, frames ROWS/RANGE numéricos ASC y límites explícitos. SQL filtra salary IS NOT NULL antes de OVER; RANGE compara unidades del salario y peers, ROWS posiciones con desempate staff_id. No se atribuyen frames a ranking/vecinos. 60/60 suites; Chrome 1.210 posiciones/error cero, controles y salida pausada, seis combinaciones viewport/tema sin overflow. Captura `/tmp/academy-master-release/window-frame.png`. Continuar E agregación/TEMP explícito y luego F–H.
+
+
+### Master Release — bloque E integrado
+
+Hash/Sort Group By, COUNT/SUM/AVG/MIN/MAX, DISTINCT global y HAVING. Memoria en unidades de grupos, FIFO de parciales reales y fase de combinación por clave con TEMP_WRITE/READ e identidades persistentes. No se presenta la fórmula de HASH_JOIN del motor S9 como agregación. Sort finaliza grupos contiguos y excluye explícitamente el coste/memoria del orden previo. Tubo TEMP alineado con datafilePort calibrado y recorrido inverso compartido; rutas genéricas reorganizadas para evitar cruces en la salida del engine.
+
+61/61 suites. Chrome 940 posiciones/error cero, pausa exacta/reanudación/salida pausada, 375/768/1440 claro/oscuro sin overflow. Captura `/tmp/academy-master-release/aggregate-temp.png`. Continuar F Parallel Execution, G Tuning, H integración/global QA. No push hasta auditoría favorable de todos los bloques.
+
+
+### Master Release — bloque F integrado
+
+QC, productores/consumidores, TQ declaradas, DOP 2/4, distribución HASH/BROADCAST/RANGE. Cada consumidor compara localmente con igualdad SQL ternaria; HASH de distribución no se confunde con algoritmo HASH JOIN. Asignación y hash/rangos locales documentados. BROADCAST crea copias identificadas solo de B; resultados preservan cada par serial, incluidos duplicados. Flujos simultáneos por ronda, enlaces de control QC sin paquetes.
+
+62/62 suites; 24 configuraciones y multiplicidad Warehouse 10 pares. Chrome: 815 posiciones/error cero, captura real de cuatro productores en `/tmp/academy-master-release/parallel-four-producers.png`; Pause/Resume/salida pausada y responsive/temas correctos. Siguiente G Masterclass con parser/analyzer y PairController existentes; luego H integral y PR.
+
+
+### Master Release — bloque G integrado / checkpoint para H
+
+Once casos Tuning A/B sobre nuevos motores y adaptadores de JOIN/Optimizer/Workarea S9 (eventos originales, sin alteración). OraclePlanParser/Analyzer reutilizados: fixture conceptual sin métricas observadas, texto local con origen no verificado, evidencia/hipótesis/comprobaciones separados. Gate de comparabilidad por población, pregunta e identidades/valores; diferencias solo de contadores compatibles, nunca speedup. Cuatro niveles de challenge y tres dominios por caso. Un PairController existente, un timeline por track; cambiar A conserva timeline/SVG/posición de B. UI retiene escenas genéricas y reconstruye escenas nativas JOIN solo al cambiar evento/modelo.
+
+Chrome detectó y se corrigió un conflicto de selector: el texto del panel data-phase seleccionaba el atributo SVG homónimo y borraba su contenido. Se renombraron únicamente atributos UI a data-track-phase/state; renderers S9 intactos. También se corrigió el adaptador routesFor(timeline,index) de Nested. Los 22 tracks de los once casos recorren sus eventos y posiciones nativas sin error; JSON largo de resultados se mostró truncado en AX, no se inventa un total numérico. H debe conservar resultados en memoria y emitir agregados compactos al repetir la validación global tras sus cambios.
+
+63/63 suites (repetir tras cierre H), responsive 375/768/1440 en claro/oscuro sin overflow. Pause/Resume/Reset, sync/independiente, B inmutable al configurar A, gate NO COMPARABLE, análisis de texto sin HTML inyectado y navegación pausada. Captura `/tmp/academy-master-release/tuning-access.png`. Todos A–G implementados en rama; no push todavía.
+
+**Pendiente H:** actualizar catálogo/portada que conserva textos S9 de brecha de índices; enriquecer resultados legibles/plan conceptual sincronizado si procede; documentación global (PROJECT_CONTEXT/ROADMAP/ARCHITECTURE/PREMIUM_CONTRACT/modelos/auditoría), pruebas de integración/rutas/recursos y CI existente (ya usa tests/*.test.js), QA completo de 22 capítulos/62 variantes + siete rutas principales nuevas, 19 fuentes Presentation al montar todos, lifecycle/BackForward/visibility/rapidnav, Inspector/challenges/teclado/reduced, escritorio/tablet/móvil, medición real de rendimiento, regresión S9 y baseline de 1.434. Escaneo secretos, diff/check/inventario, commits H, fetch/conflictos y auditoría final. Si favorable, push feature/academy-master-release y PR consolidado, CI real. No merge sin autorización final. Dejar localhost catálogo con todos pausados/1×, sin DevTools/QA helpers. Documentar límites reales (sin DB, subset numérico, memoria en grupos, muestras S9, sin físico móvil/WCAG/offline certificado).
+
+### Master Release — H en curso, no publicación todavía
+
+El checkpoint operativo ampliado y los próximos pasos exactos están en `docs/MASTER_RELEASE_PROGRESS.md` (sección final). 64/64 suites; CTE antes/después fortalecidas con evaluadores independientes y fases reales del modelo. 8.118 posiciones Master nativas sin error; 69 rutas Master, 22 capítulos, 19 fuentes Presentation montadas y 21 contextos; integración (146 recursos, IDs/ARIA), lifecycle nuevo7 y S9 12 correctos. Últimos ajustes de escala SVG/encuadre, contraste y defaults Tuning requieren recarga y QA restante; no declarar READY todavía. Documentación global/auditoría/commit H/push/PR/CI siguen pendientes. No merge sin aprobación final.

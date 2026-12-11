@@ -4,9 +4,19 @@
 
 Cada sprint conserva la experiencia previa, entrega valor visible en GitHub Pages y no presenta métricas educativas como telemetría real. Las historias de simulación se aceptan solo si el modelo determinista, el contenido y las vistas sincronizadas están definidos antes del renderizado.
 
+## Master Release — Sprints 10–16 (implementado, en revisión)
+
+Revisión consolidada: [PR #14](https://github.com/Ptorresr/oracle-sql-engine-academy/pull/14), rama publicada sin merge. CI funcional 64/64 suites y 4/4 checks SUCCESS; ver la auditoría para los enlaces y el estado del cierre documental.
+
+Rama `feature/academy-master-release`, base publicada `b4c0ce8`. Alcance aceptado: A) B-Tree, siete accesos e índices/ROWID/comparación; B) nueve semánticas de subconsulta y NULL; C) WITH, recursión y transformaciones; D) once analíticas y marcos; E) agregación Hash/Sort y HAVING; F) PX y distribución; G) diagnóstico, What-If y challenges integrados; H) catálogo/RunBook/Inspector/Presentation/QA global. La solicitud master del 11-12-2026 sustituye la indicación histórica de no iniciar Sprint 10.
+
+Modelos deterministas antes de animación; fuentes Oracle oficiales y límites documentados. Recursos y runtime locales; reutilizar controladores y gráficos premium. Validación incremental, commits recuperables por bloque y revisión consolidada al terminar. Se autoriza push y PR consolidados tras auditoría favorable; **merge requiere aprobación final**. [Registro de entrega](docs/MASTER_RELEASE_PROGRESS.md).
+
+A–H completos: siete capítulos nuevos, 62 variantes y 69 rutas nuevas, tres dominios sintéticos, 28 challenges de cuatro niveles y 19 fuentes Presentation. 64/64 suites locales, 8.118 posiciones nativas nuevas con error cero; regresión S9 adicional de 1.046 posiciones +20 Presentation sin error. [Modelos y límites](docs/MASTER_RELEASE_MODELS.md), [validación](docs/MASTER_RELEASE_VALIDATION.md), [auditoría](docs/MASTER_RELEASE_PUBLICATION_AUDIT.md). Se preserva main publicado; no se ejecuta merge sin aprobación final.
+
 ## Sprint 9 — Premium Visual Execution & Data Flow
 
-**Estado vigente — INTEGRADO Y PUBLICADO (11-12-2026).** Sprint 9 se integró por Squash and Merge del [PR #12](https://github.com/Ptorresr/oracle-sql-engine-academy/pull/12), commit funcional `cdfff0b4e5500a8a4f041ce17d5fe6486c3c1ff3`. GitHub Pages completó el despliegue de ese commit y la [aplicación pública](https://ptorresr.github.io/oracle-sql-engine-academy/) fue validada directamente en Chrome. 116 archivos integrados; rama `feature/visual-data-flow` conservada. No se inicia Sprint 10.
+**Estado vigente — INTEGRADO Y PUBLICADO (11-12-2026).** Sprint 9 se integró por Squash and Merge del [PR #12](https://github.com/Ptorresr/oracle-sql-engine-academy/pull/12), commit funcional `cdfff0b4e5500a8a4f041ce17d5fe6486c3c1ff3`. GitHub Pages completó el despliegue de ese commit y la [aplicación pública](https://ptorresr.github.io/oracle-sql-engine-academy/) fue validada directamente en Chrome. 116 archivos integrados; rama `feature/visual-data-flow` conservada. La indicación de no iniciar Sprint 10 corresponde al cierre histórico de S9; la solicitud Master posterior autoriza A–H.
 
 - 9.1 / 9.2.1 / 9.2.2: diseños premium conservados; callbacks de Presentation integrados sin alterar sus motores.
 - 9.2.3 / 9.2.4: Sort Merge y comparación de los tres métodos sobre resultados equivalentes, con geometría común y estados por track.
@@ -20,7 +30,7 @@ Cada sprint conserva la experiencia previa, entrega valor visible en GitHub Page
 
 **Límites preservados:** pausas ocasionales de cadencia, indicador de memoria alta de Chrome y mediciones limitadas al entorno evaluado. Sin validación en móviles físicos ni certificación WCAG exhaustiva; arranque frío offline no garantizado. Los checkpoints de auditoría anteriores conservan su corte previo a publicación.
 
-**Pendientes futuros, no implementados como laboratorios/modelos dedicados:** B-Tree y ROWID físicos, Index Unique Scan, Index Range Scan, subconsultas, CTEs y funciones de ventana. Su ausencia no se disfraza mediante primitivas gráficas u operadores de planes importados.
+**Pendientes al cerrar S9 (registro histórico, resueltos por los modelos educativos Master descritos arriba):** B-Tree y ROWID físicos, Index Unique Scan, Index Range Scan, subconsultas, CTEs y funciones de ventana. Su ausencia no se disfraza mediante primitivas gráficas u operadores de planes importados.
 
 ## Sprint 8 — Advanced Database Internals & Performance Lab
 

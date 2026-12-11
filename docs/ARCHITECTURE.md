@@ -1,6 +1,20 @@
 # Arquitectura técnica
 
-**Auditoría vigente: READY para publicar la rama.** 54 suites correctas. A01/A02 preservados; A03/A04 cerrados con superficies Comparison, resaltado por evento y CI Node. Las escenas de Comparison se conservan por timeline/evento; los paneles y textos solo cambian con su estado. Sin nuevo reloj ni modelos. Ver [auditoría definitiva](SPRINT9_PUBLICATION_AUDIT.md). B-Tree/ROWID, Unique/Range Scan, subconsultas, CTEs y ventanas dedicados siguen pendientes.
+**Versión en revisión: Master Release, 22 capítulos.** Conserva los motores y recursos premium S9. La auditoría y los límites vigentes están en [MASTER_RELEASE_PUBLICATION_AUDIT.md](MASTER_RELEASE_PUBLICATION_AUDIT.md); las secciones de Sprint 9 siguientes describen la base publicada.
+
+## Master Release — integración incremental
+
+`content/master-release-catalog.js` aporta siete metadatos habilitados/62 variantes; los primeros 15 capítulos conservan orden e IDs. RunBook y catálogo incorporan esos metadatos, y `assets/portal.js` reutiliza su cargador idempotente para montar cada modelo solo al visitar su ruta. El progreso mantiene la clave de almacenamiento existente.
+
+`simulation/sql-semantic-core.js` aporta NULL/3VL, agregación y un builder de eventos/snapshots inmutables. Siete motores puros construyen resultados antes de reproducirlos; no dependen de tiempo, DOM o red. El evento conserva los campos base y añade `moves`, `active` y `snapshot`. `stateAt` reconstruye el estado anterior durante tránsito; el receptor se actualiza al llegar. El motor Index compone el Buffer Cache existente; Tuning adapta los timelines S9 sin reemplazar sus eventos.
+
+`renderer/master-graphics-components.js` extiende OraclePremiumGraphics sin sustituir primitivas. `master-premium-renderer.js` guarda geometría inmutable en WeakMap por timeline: el mismo `route.d` dibuja el conducto y alimenta getPointAtLength. Los movimientos contienen procedencia e IDs; las conexiones de dependencia no transportan filas. `master-tuning-renderer.js` delega los adaptadores nativos y conserva el SVG del track sin cambios.
+
+`ui/master-release.js` y `ui/master-tuning-lab.js` reutilizan PremiumLabRuntime/PairController, PlaybackLifecycle, Inspector, parser/analyzer y Presentation Mode. Un reloj por track; un comparador coordina tracks sin volver a calcular resultados. Opciones aditivas (`reuseScene`, `deferInitialBuild`, callbacks de vistas, cámara con límites) conservan los defaults S9. Los paneles no se reconstruyen por frame cuando su estado no cambió.
+
+El diagrama Master ofrece tamaño natural con seguimiento del paquete y vista completa proporcional. Cambiar encuadre no cambia estado lógico; Reset vuelve al origen de la cámara. En móvil el panorama queda dentro del componente. Presentation usa la escena funcional y el controlador de origen. Hay 19 fuentes registradas y 21 contextos contando los dos controles narrativos heredados. Navegación, Back/Forward y visibilitychange pausan; nunca reanudan automáticamente. Reduced motion conserva selección y navegación manual. Los helpers `tests/browser-*.js` se cargan manualmente para QA y nunca desde runtime.
+
+Los algoritmos y límites educativos por módulo se especifican en [MASTER_RELEASE_MODELS.md](MASTER_RELEASE_MODELS.md). No hay SQL/Oracle/LLM real, backend, telemetría ni dependencias nuevas.
 
 ## Sprint 9 — Capa premium vigente
 

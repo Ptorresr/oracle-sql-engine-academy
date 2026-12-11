@@ -2,7 +2,18 @@
 
 Referencia aprobada por el usuario: **Buffer Cache & I/O, Sprint 9.1, 10 de diciembre de 2026**. Estándar obligatorio para nuevas visualizaciones y futuras migraciones. La autorización posterior de Sprint 9 permite las migraciones compatibles descritas en [validación final](SPRINT9_FINAL_VALIDATION.md). La aprobación de la dirección gráfica no equivale a revisión visual final de cada laboratorio nuevo.
 
-**Estado auditado: READY para publicación de la rama.** El estándar aprobado se conserva; los seis paneles secundarios de Comparison ya comparten materiales y semántica de actividad. Operador activo por tipo de evento, identidad y paths nativos preservados. 54/54 suites, 1.434 posiciones sin error de centro reportado. Ver [auditoría definitiva](SPRINT9_PUBLICATION_AUDIT.md); el PR registrará CI remoto. B-Tree/ROWID, Index Unique/Range Scan, subconsultas, CTEs y ventanas dedicados siguen pendientes.
+**Aplicación Master del estándar:** siete capítulos nuevos reutilizan la biblioteca/materiales premium; aprobación visual final del conjunto pendiente del usuario. [Validación real](MASTER_RELEASE_VALIDATION.md): 8.118 posiciones nuevas, error de centro cero. La evidencia histórica S9 de 1.434 posiciones se conserva separadamente.
+
+## Extensiones Master obligatorias
+
+- Roles reutilizables: Root, Branch, Leaf, ROWID Reference, Table Block/Index Entry, Filter/Subquery Engine, CTE/Dependency, Window Partition/Frame, Aggregation, QC/PX/Distribution/TQ y Results. Las funciones aprobadas y PNG locales S9 se preservan; no generar activos nuevos si los materiales existentes alcanzan el estándar.
+- Un bloque de índice permanece residente. La clave de búsqueda y la referencia ROWID son objetos tipados, identificados como abstracciones lógicas. Las copias BROADCAST y los parciales TEMP incluyen procedencia, no filas decorativas.
+- Geometría inmutable/cacheada por timeline; tubos, puertos, reversos y movimiento comparten `d`. El TEMP Datafile usa el puerto calibrado de la biblioteca. Las dependencias/control se diferencian del transporte de datos.
+- Antes de la llegada, memoria y Results conservan el snapshot anterior. La recepción actualiza la celda y el estado al 100 %. No sustituir identidad por un círculo genérico.
+- Perspectiva, metales, cristal, profundidad y paleta aprobados se conservan en ambos temas. Tablas/tableros oscuros usan texto/caption explícitos de alto contraste; el texto de la fase del comparador también es legible sobre su superficie.
+- Vista completa y seguimiento son opciones de cámara sin reloj ni modificación del evento. El tamaño natural conserva lectura; la vista completa sirve para composición global. Reset restaura cámara. Reduced motion permite pasos, selección y todos los resultados sin autoplay.
+- Inspector y Presentation comparten la fuente original; el foco regresa al control de apertura. Validar teclas, viewport/temas, evento/objeto/ruta y ausencia de reproducción fuera de contexto. La emulación no acredita dispositivos físicos ni certificación WCAG.
+
 
 ## Apariencia aprobada
 
@@ -77,7 +88,7 @@ Las filas móviles son tarjetas SVG tridimensionales de 36×25 unidades, escalad
 
 ## Consolidación Sprint 9
 
-`renderer/premium-graphics-components.js` extiende aditivamente la API congelada: mantiene las funciones originales de Buffer y añade `metalModule`, `premiumTable`, `memoryCell`, `dataCard`, `premiumDatafile`, `datafilePort` y roles de motores, buckets, memoria, Results, TEMP y nodo B-Tree. Los roles comparten materiales; el alias B-Tree es un primitivo gráfico disponible, no un laboratorio ni un modelo de acceso implementado.
+`renderer/premium-graphics-components.js` extiende aditivamente la API congelada: mantiene las funciones originales de Buffer y añade `metalModule`, `premiumTable`, `memoryCell`, `dataCard`, `premiumDatafile`, `datafilePort` y roles de motores, buckets, memoria, Results, TEMP y nodo B-Tree. Los roles comparten materiales; en Sprint9 el alias B-Tree era solo un primitivo gráfico. Master añade el modelo de acceso dedicado descrito arriba, sin cambiar esa biblioteca base.
 
 `OraclePremiumExecutionScene` compone escena, rutas semánticas, conectores, luz, objetos y selección. Cada instancia tiene un prefijo SVG único. `pathThrough` define curvas ortogonales una sola vez; `route.d` alimenta vidrio y muestreo del objeto. TEMP usa la misma ruta en sentido inverso. Los puertos del Datafile respetan la proporción y letterboxing del símbolo aprobado. Evitar recalibrar conexiones mediante coordenadas de pantalla independientes.
 
@@ -109,3 +120,8 @@ Las tarjetas adaptan su contraste al tema; el espacio gráfico tecnológico cons
 - Se cancelan RAF/timeouts pendientes y se invalidan callbacks obsoletos incluso después de Resume. Los callbacks comprueban propiedad antes de dibujar. No se actualizan escenas inactivas por reproducción ni se escriben decoraciones idénticas.
 - Comparison y What-If son contextos únicos con sus tracks originales; el modo sincronizado permite ambos, sin autorizar otros laboratorios.
 - El coordinador no añade reloj, eventos ni timeline. Cada nueva fuente debe registrar su pausa/estado/rutas y declarar su contexto al controlador existente. Medir cancelación, retorno, callbacks tardíos, visibilidad, hashes/historial y Presentation antes de aceptarla.
+
+
+### Interiores semánticos Master
+
+La carcasa compartida no basta para distinguir operadores. Los interiores específicos se habilitan solo con metadatos `masterVisual`: límites de clave, resultado ternario, almacenamiento/frontera CTE, filas y bracket de frame, y acumuladores. Siempre se derivan del snapshot anterior durante tránsito y del recibido al100%;sin eventos o relojes nuevos. S9 sin esos metadatos conserva su markup. Las filas repetidas como referencia del operador mantienen rowId y se identifican como referencia lógica.

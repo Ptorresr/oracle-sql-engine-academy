@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  const runtimeAssetVersion = "17";
+  const runtimeAssetVersion = "18";
 
   if (!document.querySelector('link[data-tech-illustrations]')) {
     const techStylesheet = document.createElement("link");
@@ -127,6 +127,8 @@
   });
 
   function resolveRoute(routeId) {
+    const master=globalThis.oracleMasterReleaseCatalog?.find(routeId);
+    if(master)return Object.freeze({id:routeId,chapterId:master.id,targetId:master.id,internal:routeId!==master.id,requiresPerformance:false});
     const chapter = runbook.getChapter(routeId);
     if (chapter) return Object.freeze({ id: routeId, chapterId: chapter.id, targetId: chapter.id, internal: false, requiresPerformance: false });
     if (routeId === "nested-loops-join") return Object.freeze({ id: routeId, chapterId: "comparison", targetId: "nested-loops-join", internal: true, requiresPerformance: false });
@@ -682,7 +684,7 @@
       byId("portalFeedback").textContent = "No se pudieron cargar los laboratorios premium de Sprint 9.";
     });
   }
-  loadPremiumSprint9().then(() => {window.OracleWorkareaTempLab?.upgrade();window.OracleOptimizerCardinalityLab?.upgrade();window.OraclePlanDiagnosticsLab?.upgrade();window.OraclePerformanceWhatIfLab?.upgrade();window.OracleAiInternalsLab?.upgrade();window.OracleHashJoinLab?.upgrade();window.OracleArchitectureExplorer?.upgrade();window.OraclePremiumIntegration?.connect();});
+  loadPremiumSprint9().then(() => {window.OracleWorkareaTempLab?.upgrade();window.OracleOptimizerCardinalityLab?.upgrade();window.OraclePlanDiagnosticsLab?.upgrade();window.OraclePerformanceWhatIfLab?.upgrade();window.OracleAiInternalsLab?.upgrade();window.OracleHashJoinLab?.upgrade();window.OracleArchitectureExplorer?.upgrade();window.OraclePremiumIntegration?.connect();ensureStylesheet('assets/master-release.css','master-release');return ['content/master-release-data.js','simulation/sql-semantic-core.js','renderer/master-graphics-components.js','renderer/master-premium-renderer.js','ui/master-release.js'].reduce((p,source)=>p.then(()=>loadScript(source)),Promise.resolve()).then(()=>window.OracleMasterRelease.install({loadScript}));});
   function loadOracleAiInternalsLab() {
     const stylesheet = document.createElement("link");
     stylesheet.rel = "stylesheet";

@@ -17,7 +17,8 @@
     architecture: [['architecture-explorer', 'architecture-retail', 'architecture-finance', 'architecture-operations'], '[data-architecture-action="play"]'],
     hash: [['hashjoin'], '#hashPlay'],
     'legacy-join': [['simulador'], '#autoPlay'],
-    'legacy-engine': [['internals'], '#enginePlay']
+    'legacy-engine': [['internals'], '#enginePlay'],
+    ...Object.fromEntries((globalThis.oracleMasterReleaseCatalog?.active()||[]).map(m=>[m.context,[[m.id,...m.variants.map(v=>v.route)],'[data-action="play"]']]))
   };
   const routeOwners = new Map(Object.entries(definitions).flatMap(([id, [routes]]) => routes.map(route => [route, id])));
   const entries = new Map();
