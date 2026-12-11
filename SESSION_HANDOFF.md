@@ -869,3 +869,8 @@ Subconsultas no correlacionadas/correlacionadas/escalares, EXISTS/NOT EXISTS/IN/
 ### Master Release — bloque C integrado
 
 WITH, CTEs múltiples/dependientes, dos referencias UNION ALL (inlining/materialización conceptual), recursión Oracle con SEARCH/CYCLE y profundidad acotada; pushdown/view merging para proyección simple y unnesting a semijoin, sin prometer decisiones del CBO. 59/59 suites; equivalencia por valores/identidad, duplicados, terminación y ciclos. Chrome: 890 posiciones/178 transferencias/error cero; controles, pausa al navegar, responsive/temas como B. Captura `/tmp/academy-master-release/cte-recursive.png`. Siguiente: D analíticas y marcos, después E–H.
+
+
+### Master Release — bloque D integrado
+
+Once funciones analíticas con identidad original, particiones, empate/ranking, NTILE con reparto de resto, vecinos, frames ROWS/RANGE numéricos ASC y límites explícitos. SQL filtra salary IS NOT NULL antes de OVER; RANGE compara unidades del salario y peers, ROWS posiciones con desempate staff_id. No se atribuyen frames a ranking/vecinos. 60/60 suites; Chrome 1.210 posiciones/error cero, controles y salida pausada, seis combinaciones viewport/tema sin overflow. Captura `/tmp/academy-master-release/window-frame.png`. Continuar E agregación/TEMP explícito y luego F–H.
