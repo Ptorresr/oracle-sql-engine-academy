@@ -1,6 +1,6 @@
 # Master Release — inventario de archivos
 
-Diferencia consolidada contra `origin/main` (`b4c0ce8`): **51 archivos**, 34 nuevos y 17 modificados. Sin eliminaciones. Incluye todos los commits A–H y documentación de cierre; multimedia de QA excluida.
+Diferencia consolidada contra `origin/main` (`b4c0ce8`): **52 archivos**, 35 nuevos y 17 modificados. Sin eliminaciones. Incluye todos los commits A–H y documentación de cierre; multimedia de QA excluida.
 
 | Estado | Archivo |
 | --- | --- |
@@ -48,6 +48,7 @@ Diferencia consolidada contra `origin/main` (`b4c0ce8`): **51 archivos**, 34 nue
 | Nuevo | `tests/master-subquery.test.js` |
 | Nuevo | `tests/master-tuning.test.js` |
 | Nuevo | `tests/master-window.test.js` |
+| Nuevo | `tests/master-visual-roles.test.js` |
 | Nuevo | `tests/sql-semantic-core.test.js` |
 | Nuevo | `ui/master-release-bootstrap.js` |
 | Nuevo | `ui/master-release.js` |

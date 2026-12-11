@@ -1,6 +1,11 @@
 # Session Handoff — Oracle SQL & AI Database Engine Academy
 
 
+## Revisión final/publicación Master — continuación vigente
+
+La solicitud del11-12-2026 autoriza corregir inconsistencias importantes, integrar PR#14 por squash y verificar Pages, sin aprobación intermedia. MR-V01 corrige interiores gráficos y límites de clave conservando motores/rutas.65/65 suites;52archivos en alcance. Revalidación local:65/65,7+12lifecycle,7Presentation,28challenges,42viewport-temas,reduced nativo y0errores de aplicación. Retención estable en4recorridos;cadencia no garantizada. Merge/despliegue se registran en MASTER_RELEASE_PUBLICATION_AUDIT.md. No iniciar módulos nuevos. Esta sección y el cierre publicado posterior sustituyen las restricciones históricas de no merge de los checkpoints inferiores.
+
+
 ## Master Release A–H — cierre integral vigente (11-12-2026)
 
 **Estado: implementado, READY WITH CONDITIONS para revisión en PR.** Rama `feature/academy-master-release`, base/main `b4c0ce811c32673e84ad4137411a2aef303e6c34`. Las secciones de sprints y checkpoints inferiores son registros históricos; no sustituyen este cierre.

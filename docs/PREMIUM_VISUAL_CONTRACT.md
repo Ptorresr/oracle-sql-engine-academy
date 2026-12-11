@@ -120,3 +120,8 @@ Las tarjetas adaptan su contraste al tema; el espacio gráfico tecnológico cons
 - Se cancelan RAF/timeouts pendientes y se invalidan callbacks obsoletos incluso después de Resume. Los callbacks comprueban propiedad antes de dibujar. No se actualizan escenas inactivas por reproducción ni se escriben decoraciones idénticas.
 - Comparison y What-If son contextos únicos con sus tracks originales; el modo sincronizado permite ambos, sin autorizar otros laboratorios.
 - El coordinador no añade reloj, eventos ni timeline. Cada nueva fuente debe registrar su pausa/estado/rutas y declarar su contexto al controlador existente. Medir cancelación, retorno, callbacks tardíos, visibilidad, hashes/historial y Presentation antes de aceptarla.
+
+
+### Interiores semánticos Master
+
+La carcasa compartida no basta para distinguir operadores. Los interiores específicos se habilitan solo con metadatos `masterVisual`: límites de clave, resultado ternario, almacenamiento/frontera CTE, filas y bracket de frame, y acumuladores. Siempre se derivan del snapshot anterior durante tránsito y del recibido al100%;sin eventos o relojes nuevos. S9 sin esos metadatos conserva su markup. Las filas repetidas como referencia del operador mantienen rowId y se identifican como referencia lógica.

@@ -1,6 +1,6 @@
 # Master Release — auditoría de publicación
 
-**Resultado: READY WITH CONDITIONS para publicar la rama y abrir el PR de revisión.** No hay defectos bloqueantes abiertos en el alcance comprobado. No equivale a aprobación visual final, merge ni despliegue del Master. Fecha: 11-12-2026, America/Mexico_City.
+**Resultado: READY WITH CONDITIONS para integrar el PR #14 y verificar publicación.** No hay defectos bloqueantes abiertos en el alcance comprobado. La solicitud posterior autoriza Squash and Merge tras revisión sin bloqueantes. El despliegue debe verificarse por separado. Fecha: 11-12-2026, America/Mexico_City.
 
 ## Alcance y base
 
@@ -12,8 +12,8 @@ A–H implementados incrementalmente en `feature/academy-master-release`. Base `
 
 | Área | Resultado y alcance |
 | --- | --- |
-| Node | 64/64 archivos de suite, cero fallos; 54 originales preservados +10 nuevos |
-| Sintaxis |191 JS y2 scripts inline correctos |
+| Node | 65/65 archivos de suite, cero fallos; 54 originales preservados +11 nuevos |
+| Sintaxis |192 JS y2 scripts inline correctos |
 | Geometría |8.118 posiciones Master +1.046 regresión S9 +20 Presentation S9, error máximo0; histórico1.434 conservado por separado |
 | Modelos/rutas |153 timelines/4.019 movimientos/4.851 segmentos en Node; 18.954 muestras nativas de obstáculos frontales |
 | UI |22 capítulos,69 rutas nuevas, seis JOIN,19 fuentes Presentation, Inspector/challenges/controles/lifecycle verificados |
@@ -56,10 +56,24 @@ El Master no está publicado en Pages: requiere revisión/merge autorizado y des
 
 ## Git y CI
 
-[PR #14](https://github.com/Ptorresr/oracle-sql-engine-academy/pull/14) abierto hacia main desde feature/academy-master-release, sin conflictos. Commit funcional H: `b6729bb8dce5ce5820e2816f2080e9776b053344`. Push completado sin force push. Inventario final: 51 archivos (34 nuevos,17 modificados); árbol limpio después de cada commit.
+[PR #14](https://github.com/Ptorresr/oracle-sql-engine-academy/pull/14) abierto hacia main desde feature/academy-master-release, sin conflictos. Commit funcional H: `b6729bb8dce5ce5820e2816f2080e9776b053344`. Push completado sin force push. Inventario final: 52 archivos (35 nuevos,17 modificados); árbol limpio después de cada commit.
 
 CI real del commit funcional: **4/4 checks SUCCESS** (estático + Node en push y pull_request), incluidas **64/64 suites**. Ejecuciones [push 48871849575](https://github.com/Ptorresr/oracle-sql-engine-academy/actions/runs/48871849575) y [PR 48872043313](https://github.com/Ptorresr/oracle-sql-engine-academy/actions/runs/48872043313), ambas success. El cierre documental posterior se valida de nuevo automáticamente; el [estado del PR](https://github.com/Ptorresr/oracle-sql-engine-academy/pull/14/checks) muestra los checks del último head.
 
 Aviso heredado no bloqueante de Actions: checkout@v4 declara Node20 y el runner fuerza Node24. Se ejecutaron sintaxis y pruebas correctamente. Actualizar esa acción queda como mantenimiento futuro revisado; no se añadió una dependencia ni se cambió el workflow para ocultar el aviso.
 
 Recomendación: revisión visual integral del PR con las condiciones documentadas; técnicamente preparado para considerar integración después de la aprobación del usuario. No merge ni despliegue del Master realizados.
+
+
+## Revisión final autorizada antes de publicación
+
+MR-V01 (media, corregido): los interiores de Subqueries/CTE/Window/Aggregation eran demasiado uniformes. Se conservan geometrías, materiales y motores. Ahora los nodos muestran exclusivamente información de snapshots: tres indicadores TRUE/FALSE/UNKNOWN, frontera recursiva con profundidad/CYCLE, filas ACTUAL/IN/PEER con bracket de frame y acumuladores de grupo con presupuesto/contadores TEMP. Root/Branch añaden límites de clave derivados del árbol. Subtítulos breves evitan recortar la explicación larga, que permanece en el texto y nombre accesible. Tuning hereda estas composiciones al delegar sus modelos; los diseños S9 mantienen su contenido por defecto. `master-visual-roles.test.js` verifica identidad, recepción, valores del modelo, escaping y aislamiento legacy.65/65 suites.
+
+Retención local: cuatro recorridos por los siete módulos con Play/Pause/pasos/Reset y abrir/cerrar Presentation, tras calentamiento. En cada punto final:35.259 nodos,66 SVG,mismos listeners observados en window/document/roots/stages y todas las fuentes detenidas. Heap JS sin forzar GC:22.731.575 /24.410.031 /28.923.949 /27.371.299bytes. No se reprodujo crecimiento de DOM/listeners ni reproducción huérfana; no es prueba exhaustiva de ausencia de fuga. Maps de escenas/variantes son acotados; geometría usa WeakMap. Código y suites de control confirman cancelación/token de generación y un único rAF pendiente por controlador. No se añaden timers o listeners gráficos.
+
+Resume PX: una aserción manual fija a160ms no observó dos callbacks. Medición real a1× durante1,5s:42 callbacks, separación máxima80ms, progreso0,2→0,5983 y pestaña visible. Se conserva la condición de cadencia; el helper ahora espera hasta3s por avance real en lugar de suponer dos frames en160ms. No se cambió duración ni controlador para hacer pasar la prueba.
+
+Revisión educativa: los modelos y SQL conservan NULL/3VL,escalar/vacíos,recursión,ROWS/RANGE/peers,DISTINCT/HAVING,parciales TEMP,distribución y comparabilidad. Reconsultados [Access Paths](https://docs.oracle.com/en/database/oracle/oracle-database/26/tgsql/optimizer-access-paths.html),[Analytic Functions](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/Analytic-Functions.html) e [IN Condition](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/IN-Condition.html). No se modifica ningún motor educativo ni se amplía el subconjunto.
+
+
+Revalidación final local tras MR-V01:65/65 suites,192JS+2inline,148referencias locales,sin faltantes/indicadores de secretos/marcadores/diff whitespace. Los31motores S9/PNG protegidos conservan hash. Browser:7lifecycle Master,12S9,7Presentation Master,28challenges,seisJOIN y Comparison/What-If A/B correctos,0errores de aplicación. Reduced motion nativo7+12,42combinaciones responsive/tema sin overflow. Las esperas del helper para Back/Forward ahora comprueban ruta+owner hasta3s;el destino real correcto se observó tras agotar la antigua espera fija180ms. Revisión visual directa de siete módulos y comparación con Buffer/Hash aprobados completada;sin nueva transformación general.

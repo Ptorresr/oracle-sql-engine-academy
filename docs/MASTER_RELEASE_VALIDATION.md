@@ -4,7 +4,7 @@ Fecha: 11-12-2026, America/Mexico_City. Rama `feature/academy-master-release`, b
 
 ## Automatización
 
-`node --test tests/*.test.js`: **64/64 archivos de prueba correctos**, cero fallos/cancelaciones/omitidos. Conserva los 54 originales y añade diez: semantic-core, index, subquery, CTE, window, aggregate, parallel, tuning, integration y geometry. Node informa 64 tests de archivo; no se afirma que sean solo 64 aserciones internas. CI reutiliza `.github/workflows/static-check.yml`: sintaxis de todos los JS versionados y el wildcard de todas las pruebas. CI del commit funcional b6729bb completó 4/4 checks SUCCESS y 64/64 suites; ejecuciones enlazadas en la auditoría. El cierre documental se verifica de nuevo en el PR.
+`node --test tests/*.test.js`: **65/65 archivos de prueba correctos**, cero fallos/cancelaciones/omitidos. Conserva los 54 originales y añade once: semantic-core, index, subquery, CTE, window, aggregate, parallel, tuning, integration, geometry y visual-roles. Node informa 65 tests de archivo; no se afirma que sean solo 64 aserciones internas. CI reutiliza `.github/workflows/static-check.yml`: sintaxis de todos los JS versionados y el wildcard de todas las pruebas. CI del commit funcional b6729bb completó 4/4 checks SUCCESS y 64/64 suites; ejecuciones enlazadas en la auditoría. El cierre documental se verifica de nuevo en el PR.
 
 Los tests cubren determinismo/inmutabilidad, identidad, NULL/vacíos/duplicados, cardinalidad escalar, equivalencias, recursión/ciclo, frames/ties, DISTINCT global con parciales, resultados serial/PX y comparabilidad A/B. Geometría Node: **153 timelines, 4.019 movimientos del modelo, 4.851 segmentos definidos**; igualdad de d/points, rutas/eventos/tipos, geometría congelada/cacheada y muestreo de segmentos evitando rectángulos no terminales. No sustituye la evaluación nativa de curvas.
 
@@ -68,3 +68,6 @@ Resource Timing registró14 cargas gráficas locales con duraciones3,5–1.808 m
 ## Límites de validación
 
 No se ejecutó SQL en Oracle, no CBO/AWR/SQL Monitor, no benchmark de producción. Sin dispositivos móviles físicos, auditoría WCAG completa, arranque frío offline garantizado, perfil de memoria de larga duración ni comprobación pública del Master antes de merge. La versión pública sigue siendo S9. Revisión visual final y merge quedan en manos del usuario.
+
+
+Revisión final: interiores semánticos diferenciados y límites de clave verificados por una suite nueva;192JS+2inline. Las8.118 posiciones originales se preservan como evidencia de aquel corte. La repetición previa al merge sobre configuraciones por defecto midió8.093 posiciones (incluye22tracks Tuning),todas con error0;el total cambia según parámetros y estado de los tracks, no por la geometría. Retención y Resume PX documentados en la auditoría. No hay nuevos binarios, dependencias o motores.
