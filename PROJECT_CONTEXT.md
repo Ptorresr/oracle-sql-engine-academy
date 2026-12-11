@@ -2,6 +2,8 @@
 
 **Estado vigente: Master Release A–H implementado en `feature/academy-master-release`, pendiente de revisión y merge.** 22 capítulos (15 preservados +7), 62 variantes nuevas/69 rutas nuevas, 19 fuentes Presentation Mode y 64/64 suites Node locales. Índices/ROWID sintéticos, subconsultas, CTEs, ventanas, agregación, PX y tuning cuentan ahora con modelos educativos dedicados. No son implementación física de Oracle ni un intérprete SQL general. Ver [modelos](docs/MASTER_RELEASE_MODELS.md), [validación](docs/MASTER_RELEASE_VALIDATION.md) y [auditoría](docs/MASTER_RELEASE_PUBLICATION_AUDIT.md).
 
+Revisión consolidada: [PR #14](https://github.com/Ptorresr/oracle-sql-engine-academy/pull/14), rama publicada sin merge. CI funcional 64/64 suites y 4/4 checks SUCCESS; ver la auditoría para los enlaces y el estado del cierre documental.
+
 **Versión pública hasta aprobar este PR:** Sprint 9, integrado por [PR #12](https://github.com/Ptorresr/oracle-sql-engine-academy/pull/12), squash `cdfff0b4e5500a8a4f041ce17d5fe6486c3c1ff3`; cierre documental [PR #13](https://github.com/Ptorresr/oracle-sql-engine-academy/pull/13), main `b4c0ce811c32673e84ad4137411a2aef303e6c34`. No se declara desplegado el Master Release antes de su merge y verificación pública. Las secciones por sprint que siguen son históricas.
 
 **Base publicada:** Sprints 0–8, Visual Design System 2.0 y Animated 3D Data Flow están integrados en `main`. Sprint 8 se incorporó mediante el PR #10 (**MERGED**) y el squash commit `9926ba4`; el capítulo 15 y sus cinco actividades educativas están disponibles en GitHub Pages.

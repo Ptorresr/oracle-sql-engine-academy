@@ -3,15 +3,15 @@
 
 ## Master Release A–H — cierre integral vigente (11-12-2026)
 
-**Estado: implementado, READY WITH CONDITIONS para revisión en PR.** Rama `feature/academy-master-release`,base/main `b4c0ce811c32673e84ad4137411a2aef303e6c34`. Las secciones de sprints y checkpoints inferiores son registros históricos;no sustituyen este cierre.
+**Estado: implementado, READY WITH CONDITIONS para revisión en PR.** Rama `feature/academy-master-release`, base/main `b4c0ce811c32673e84ad4137411a2aef303e6c34`. Las secciones de sprints y checkpoints inferiores son registros históricos; no sustituyen este cierre.
 
-- A–G entregados en siete commits recuperables;H consolida integración,correcciones de QA y documentación.22 capítulos,62 variantes nuevas/69rutas nuevas,19 fuentes Presentation y21 contextos. Se preservan15 capítulos,seisJOIN,motores/PNG S9. Sin dependencias/backend/SQL/LLM reales.
-- 64/64 suites locales;191JS+2inline sintácticamente correctos.153timelines/4.019movimientos/4.851segmentos en Node.8.118posiciones Master nativas/error0;1.046regresión S9+20Presentation/error0;histórico1.434preservado por separado.
-- QA real:42viewport-temas a375/768/1440,192muestras seguidas,28challenges,57navegaciones rápidas,Back/Forward,Pause/Resume/pasos/reset/velocidad/selección,19Presentation,Inspector y seisJOIN. Reduced motion nativo y teclado/foco modal. PX/Tuning se detienen al ocultar pestaña y no reanudan.
-- Auditoría:148referencias locales válidas;31archivos protegidos S9/PNG intactos;12gráficos10.726.392bytes,no nuevos binarios. Sin secretos detectados,medios QA en Git,marcadores de merge ni llamadas runtime externas. Fetch confirmó origin/main esperado.
-- Condiciones:cadencia ocasional,1longtask53ms en Tuning/2s,Chrome indicó hasta1,1GB tras QA completo. Mediciones locales,no móvil físico/WCAG exhaustiva/offline frío/perfil prolongado. Modelos acotados,no implementación física Oracle ni intérprete SQL general.
-- Evidencia externa:`/tmp/academy-master-release/`. App local:`http://127.0.0.1:8765/#dashboard`;progreso original restaurado,pausada1×,tema claro/zoom previo80%,sin DevTools/helpers después de la revisión.
-- Consultar [modelos](docs/MASTER_RELEASE_MODELS.md),[validación](docs/MASTER_RELEASE_VALIDATION.md),[auditoría](docs/MASTER_RELEASE_PUBLICATION_AUDIT.md),[registro](docs/MASTER_RELEASE_PROGRESS.md),[inventario](docs/MASTER_RELEASE_INVENTORY.md). Push/PR/CI finales se registran en la auditoría. No hacer merge sin aprobación final;la versión pública sigue siendo S9.
+- A–G entregados en siete commits recuperables; H consolida integración, correcciones de QA y documentación.22 capítulos,62 variantes nuevas/69 rutas nuevas,19 fuentes Presentation y21 contextos. Se preservan15 capítulos, seisJOIN, motores/PNG S9. Sin dependencias/backend/SQL/LLM reales.
+- 64/64 suites locales; 191 JS+2 inline sintácticamente correctos.153 timelines/4.019 movimientos/4.851 segmentos en Node.8.118 posiciones Master nativas/error0; 1.046regresión S9+20 Presentation/error0; histórico1.434preservado por separado.
+- QA real:42 viewport-temas a375/768/1440,192 muestras seguidas,28 challenges,57 navegaciones rápidas, Back/Forward, Pause/Resume/pasos/reset/velocidad/selección,19 Presentation, Inspector y seisJOIN. Reduced motion nativo y teclado/foco modal. PX/Tuning se detienen al ocultar pestaña y no reanudan.
+- Auditoría:148 referencias locales válidas; 31 archivos protegidos S9/PNG intactos; 12gráficos10.726.392 bytes, no nuevos binarios. Sin secretos detectados, medios QA en Git, marcadores de merge ni llamadas runtime externas. Fetch confirmó origin/main esperado.
+- Condiciones:cadencia ocasional,1longtask53 ms en Tuning/2s, Chrome indicó hasta1,1 GB tras QA completo. Mediciones locales, no móvil físico/WCAG exhaustiva/offline frío/perfil prolongado. Modelos acotados, no implementación física Oracle ni intérprete SQL general.
+- Evidencia externa:`/tmp/academy-master-release/`. App local:`http://127.0.0.1:8765/#dashboard`; progreso original restaurado, pausada1×, tema claro/zoom previo80%, sin DevTools/helpers después de la revisión.
+- Consultar [modelos](docs/MASTER_RELEASE_MODELS.md),[validación](docs/MASTER_RELEASE_VALIDATION.md),[auditoría](docs/MASTER_RELEASE_PUBLICATION_AUDIT.md),[registro](docs/MASTER_RELEASE_PROGRESS.md),[inventario](docs/MASTER_RELEASE_INVENTORY.md). [PR #14](https://github.com/Ptorresr/oracle-sql-engine-academy/pull/14) abierto, rama publicada y CI del cierre funcional b6729bb: 4/4 SUCCESS con 64/64 suites. Commit documental posterior registra esta evidencia; consultar checks del último head. No hacer merge sin aprobación final; la versión pública sigue siendo S9.
 
 
 ## Sprint 8.7 — Database Performance Integration & Final QA

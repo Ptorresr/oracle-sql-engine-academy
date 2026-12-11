@@ -4,7 +4,7 @@ Fecha: 11-12-2026, America/Mexico_City. Rama `feature/academy-master-release`, b
 
 ## Automatización
 
-`node --test tests/*.test.js`: **64/64 archivos de prueba correctos**, cero fallos/cancelaciones/omitidos. Conserva los 54 originales y añade diez: semantic-core, index, subquery, CTE, window, aggregate, parallel, tuning, integration y geometry. Node informa 64 tests de archivo; no se afirma que sean solo 64 aserciones internas. CI reutiliza `.github/workflows/static-check.yml`: sintaxis de todos los JS versionados y el wildcard de todas las pruebas. El resultado remoto se registra en la auditoría después del push.
+`node --test tests/*.test.js`: **64/64 archivos de prueba correctos**, cero fallos/cancelaciones/omitidos. Conserva los 54 originales y añade diez: semantic-core, index, subquery, CTE, window, aggregate, parallel, tuning, integration y geometry. Node informa 64 tests de archivo; no se afirma que sean solo 64 aserciones internas. CI reutiliza `.github/workflows/static-check.yml`: sintaxis de todos los JS versionados y el wildcard de todas las pruebas. CI del commit funcional b6729bb completó 4/4 checks SUCCESS y 64/64 suites; ejecuciones enlazadas en la auditoría. El cierre documental se verifica de nuevo en el PR.
 
 Los tests cubren determinismo/inmutabilidad, identidad, NULL/vacíos/duplicados, cardinalidad escalar, equivalencias, recursión/ciclo, frames/ties, DISTINCT global con parciales, resultados serial/PX y comparabilidad A/B. Geometría Node: **153 timelines, 4.019 movimientos del modelo, 4.851 segmentos definidos**; igualdad de d/points, rutas/eventos/tipos, geometría congelada/cacheada y muestreo de segmentos evitando rectángulos no terminales. No sustituye la evaluación nativa de curvas.
 
@@ -30,7 +30,7 @@ Regresión S9 nativa adicional: Nested151, Hash175, Sort135, Workarea30, Optimiz
 ## Integración y controles
 
 - 22 capítulos; 44 enlaces de catálogo principal/tour; 69 rutas Master (7 principales +62 variantes) resueltas con ownership correcto. Los primeros15 conservan sus IDs y orden. No son 69 rutas totales de la academia: se añaden a las S9.
-- Tras montaje completo, 19 fuentes Presentation/Inspector y21 contextos de reproducción (incluye dos narrativos heredados). Cero IDs SVG/DOM duplicados ni referencias ARIA ausentes en el recorrido integrado;146 recursos locales HEAD200, incluyendo helpers manuales de QA.
+- Tras montaje completo, 19 fuentes Presentation/Inspector y 21 contextos de reproducción (incluye dos narrativos heredados). Cero IDs SVG/DOM duplicados ni referencias ARIA ausentes en el recorrido integrado; 146 recursos locales HEAD200, incluyendo helpers manuales de QA.
 - Pause exacto, Resume, Previous/Next/Reset, velocidad y selección directa en los siete nuevos y las doce fuentes S9. Velocidad conserva estado lógico. Resultados y recepción se reconstruyen desde snapshots; paquete oculto al100 %, receptor actualizado al llegar.
 - Siete pruebas lifecycle Master y doce S9: APIs Play inactivas denegadas, **0 mutaciones DOM fuera de contexto**, navegación sin autoplay, Back/Forward y estado preservado. Cambio de variante restaura escenario/configuración/índice/progreso/velocidad. Navegación rápida:21 cambios Master +36 S9 sin reproductores huérfanos.
 - Ocultación real de pestaña mediante una nueva pestaña propia y regreso: PX y Tuning A/B se detuvieron y mantuvieron exactamente el estado capturado al ocultar; no auto-resume. No se inspeccionaron otras pestañas.
@@ -40,7 +40,7 @@ Regresión S9 nativa adicional: Nested151, Hash175, Sort135, Workarea30, Optimiz
 
 ## Visual, responsive y accesibilidad comprobada
 
-42 comprobaciones (7 módulos ×375/768/1440 px ×claro/oscuro): sin overflow del documento;192 posiciones de seguimiento permanecieron visibles; Reset devuelve el encuadre al origen. El diagrama conserva tamaño natural o vista completa proporcional, sin cambiar timeline ni progreso. Se corrigió letterboxing medido y contraste de tablas/casos nuevos. Los SVG usan recursos premium locales, metal/cristal, objetos identificados y semántica cian/ámbar/esmeralda/coral/metálico. No se sustituyeron por infografías rasterizadas.
+42 comprobaciones (7 módulos ×375/768/1440 px ×claro/oscuro): sin overflow del documento; 192 posiciones de seguimiento permanecieron visibles; Reset devuelve el encuadre al origen. El diagrama conserva tamaño natural o vista completa proporcional, sin cambiar timeline ni progreso. Se corrigió letterboxing medido y contraste de tablas/casos nuevos. Los SVG usan recursos premium locales, metal/cristal, objetos identificados y semántica cian/ámbar/esmeralda/coral/metálico. No se sustituyeron por infografías rasterizadas.
 
 Reduced motion se emuló con el ajuste **nativo de DevTools**, no un mock: siete nuevos +doce S9 preservan estado, bloquean Play y permiten pasos/reset; también las seis tarjetas y controles legacy; cero animaciones independientes en ejecución. Se restauró la preferencia normal después.
 
@@ -52,18 +52,18 @@ Capturas reales representativas en `/tmp/academy-master-release/`, fuera de Git:
 
 Muestras finales aisladas de ~2 segundos, Play1×, Chrome/macOS local, DevTools abierto, viewport1553 CSSpx para métricas (las capturas posteriores usan otro encuadre). Sin loops de QA concurrentes. rAF mide cadencia de callbacks, no tiempo de GPU ni ejecución Oracle. Un muestreo breve no acredita estabilidad prolongada.
 
-| Escena | Duración ms | Intervalos rAF | p95 ms | Máximo ms | Intervalos >50ms | Long tasks |
+| Escena | Duración ms | Intervalos rAF | p95 ms | Máximo ms | Intervalos >50 ms | Long tasks |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Btree | 2.055,0 | 195 | 10,9 | 39,1 | 0 | 0 |
 | PX | 2.050,8 | 136 | 30,0 | 61,0 | 2 | 0 |
-| Tuning | 2.030,6 | 183 | 10,9 | 89,6 | 2 | 1 (53ms) |
+| Tuning | 2.030,6 | 183 | 10,9 | 89,6 | 2 | 1 (53 ms) |
 | Comparison S9 | 2.023,9 | 168 | 20,3 | 110,9 | 2 | 0 |
 
 Mutaciones DOM observadas (registros de MutationObserver, no nodos únicos): Btree10.651, PX6.199, Tuning10.294. Heap JS orientativo antes/después, sin forzar GC: Btree16.078.530→16.118.817 bytes; PX17.657.586→17.339.512; Tuning18.402.169→18.739.863; Comparison21.800.862→20.973.634. El contador global de nodos Comparison34.294→34.301 incluye todos los laboratorios montados por QA. No demuestra fuga ni ausencia de fuga.
 
-Chrome mostró «High memory usage» de932/942MB y1,1GB después del recorrido artificial intensivo de todos los módulos. Se preserva como limitación; su indicador no equivale al heap JS de Performance.memory. No se afirma mejora de rendimiento respecto a S9 ni se extrapola a móviles. Refactorizar/desmontar escenas globales y perfilar sesiones prolongadas queda como trabajo futuro; no se sacrificó calidad o precisión para reducir contadores.
+Chrome mostró «High memory usage» de932/942 MB y1,1 GB después del recorrido artificial intensivo de todos los módulos. Se preserva como limitación; su indicador no equivale al heap JS de Performance.memory. No se afirma mejora de rendimiento respecto a S9 ni se extrapola a móviles. Refactorizar/desmontar escenas globales y perfilar sesiones prolongadas queda como trabajo futuro; no se sacrificó calidad o precisión para reducir contadores.
 
-Resource Timing registró14 cargas gráficas locales con duraciones3,5–1.808ms en esa sesión, con caché y QA incluidos. No es carga fría controlada, PageSpeed ni garantía de red pública. La carga perezosa, cache de geometría, conservación de escenas y actualización de paneles solo al cambiar estado están implementadas; no se les atribuye un porcentaje de mejora no medido.
+Resource Timing registró14 cargas gráficas locales con duraciones3,5–1.808 ms en esa sesión, con caché y QA incluidos. No es carga fría controlada, PageSpeed ni garantía de red pública. La carga perezosa, cache de geometría, conservación de escenas y actualización de paneles solo al cambiar estado están implementadas; no se les atribuye un porcentaje de mejora no medido.
 
 ## Límites de validación
 

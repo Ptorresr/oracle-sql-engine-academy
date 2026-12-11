@@ -75,10 +75,10 @@ No se añaden ni modifican binarios. Referencias revisadas por nombre en runtime
 | `assets/illustrations/sql-intelligence-tech.png` | 1,234,244 | `365a8a943848074b` |
 | `assets/illustrations/workarea-temp-tech.svg` | 4,345 | `4ee41972ea1f89c9` |
 
-Total12 archivos:10.726.392bytes (10,23MiB),7PNG y5SVG. Los SVG conceptuales legacy siguen referenciados como fallback; no se borran recursos aprobados para reducir artificialmente tamaño.
+Total12 archivos:10.726.392 bytes (10,23MiB),7 PNG y5 SVG. Los SVG conceptuales legacy siguen referenciados como fallback; no se borran recursos aprobados para reducir artificialmente tamaño.
 
 ## Cambios compartidos y protección S9
 
-Se modifican cargadores/catálogos/ownership para registrar metadatos Master; Scene y Runtime reciben opciones aditivas de componente,cámara y reutilización. Sus defaults S9 se mantienen. Ningún motor educativo S9 ni PNG aprobado cambia. Los helpers browser se actualizan para reconocer capítulos nuevos y resolver una aserción Resume al cruzar un evento.
+Se modifican cargadores/catálogos/ownership para registrar metadatos Master; Scene y Runtime reciben opciones aditivas de componente, cámara y reutilización. Sus defaults S9 se mantienen. Ningún motor educativo S9 ni PNG aprobado cambia. Los helpers browser se actualizan para reconocer capítulos nuevos y resolver una aserción Resume al cruzar un evento.
 
-Baseline240archivos;31 protegidos (simulation S9 yPNG),cero cambios protegidos. QA en `/tmp/academy-master-release/`;no MP4,capturas,credenciales,dependencias ni archivos temporales en este inventario.
+Baseline240 archivos; 31 protegidos (simulation S9 yPNG), cero cambios protegidos. QA en `/tmp/academy-master-release/`; no MP4, capturas, credenciales, dependencias ni archivos temporales en este inventario.
