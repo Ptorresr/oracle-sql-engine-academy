@@ -10,7 +10,7 @@
   async function ensure(m,force=false){
     if(entries.has(m.id))return entries.get(m.id);
     if(!pending.has(m.id))pending.set(m.id,loader(m.file).then(async()=>{
-      if(m.id==='performance-masterclass'){for(const id of ['index-access','subqueries','ctes-transformations','analytic-windows','aggregation-internals','parallel-execution']){const other=catalog.modules.find(n=>n.id===id);await loader(other.file);}await loader('ui/master-tuning-lab.js');return globalThis.OracleMasterTuningLab.create(m);}
+      if(m.id==='performance-masterclass'){for(const id of ['index-access','subqueries','ctes-transformations','analytic-windows','aggregation-internals','parallel-execution']){const other=catalog.modules.find(n=>n.id===id);await loader(other.file);}await loader('renderer/master-tuning-renderer.js');await loader('ui/master-tuning-lab.js');return globalThis.OracleMasterTuningLab.create(m);}
       return null;
     }).then(special=>{
       if(!force&&catalog.find(location.hash.slice(1))?.id!==m.id&&!special)return null;

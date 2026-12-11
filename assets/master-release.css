@@ -35,3 +35,13 @@ html[data-theme=light] .master-chapter :is(summary,.master-education strong) { c
 html[data-theme=light] .master-chapter [data-master-feedback] { color:#254660; }
 @media(max-width:768px) { .master-education,.master-use-cases { grid-template-columns:minmax(0,1fr); } .master-chapter .premium-stage { max-height:650px;min-height:390px; } .master-variants .btn { font-size:.76rem;padding:.5rem; } }
 @media(prefers-reduced-motion:reduce) { .master-chapter * { animation:none!important;transition:none!important;scroll-behavior:auto!important; } }
+.master-tuning-lab textarea { width:100%;resize:vertical;min-height:180px;background:#071827;color:#ddf5ff;border:1px solid #618aa4;padding:.8rem;font:14px/1.6 ui-monospace,monospace; }
+.master-tuning-lab [data-track] { min-width:0;padding:1rem;border:1px solid #65859c;border-top:3px solid #76dff5;border-radius:12px;background:linear-gradient(140deg,#15364b,#071b2c);color:#def1fa;box-shadow:inset 0 1px #c4edff55,0 12px 22px #0004; }
+.master-tuning-lab [data-track] :is(h3,h4,summary) { color:#dcf3ff!important; }
+.master-tuning-lab [data-track] details { padding:.8rem 0;border-bottom:1px solid #3d617a; }
+.master-tuning-lab [data-track] .premium-architecture { margin:0; }
+.master-tuning-lab [data-scenes].is-stacked { grid-template-columns:minmax(0,1fr); }
+.master-tuning-lab [data-sync] { min-height:20px;accent-color:#ffc857; }
+.master-tuning-lab [data-comparison] { border-left:4px solid #ffc857;padding:.8rem; }
+.master-tuning-lab [data-diagnosis] article { border-left:3px solid #67e8f9;padding:.4rem 1rem;margin:.8rem 0; }
+.master-tuning-lab :is([data-phase],[data-plan-provenance]) { line-height:1.7;overflow-wrap:anywhere; }
