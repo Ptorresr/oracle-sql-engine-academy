@@ -88,7 +88,7 @@
   function svgMarkup(id, scenario) {
     const g = globalThis.OraclePremiumGraphics;
     return `<title>Nested Loops Join · filas, búsqueda y resultados</title><desc>Flujo lógico educativo de filas. Outer Table, Inner Table, operador Nested Loops, unidad de comparación y Results. Los tubos comparten la geometría de los paquetes; no representan transporte físico entre memorias.</desc>${g.definitions(id)}<g transform="scale(1 1.17)">${g.technologyBackground(id)}</g>
-      <text x="38" y="37" class="nl-eyebrow">ORACLE SQL ENGINE ACADEMY / PREMIUM INTERACTIVE LAB</text><text x="38" y="80" class="nl-title">Nested Loops Join</text><text x="40" y="106" class="nl-subtitle">Una fila externa. Una búsqueda interna. Cada coincidencia conserva su origen.</text>
+      <text x="38" y="37" class="nl-eyebrow">ORACLE AI DATABASE ACADEMY / PREMIUM INTERACTIVE LAB</text><text x="38" y="80" class="nl-title">Nested Loops Join</text><text x="40" y="106" class="nl-subtitle">Una fila externa. Una búsqueda interna. Cada coincidencia conserva su origen.</text>
       <g transform="translate(795 29)"><rect width="442" height="94" rx="8" fill="#071b30" stroke="#356581"/><text x="17" y="24" class="nl-eyebrow">CONDICIÓN JOIN · IGUALDAD</text><text x="17" y="52" class="nl-condition">outer.${esc(scenario.left.key)} = inner.${esc(scenario.right.key)}</text><text x="17" y="76" class="nl-mini">NULL no satisface esta igualdad · duplicados conservan multiplicidad</text></g>
       ${source(id, scenario, "left", 155)}${source(id, scenario, "right", 435)}
       ${hardware(id,475,225,230,200)}${hardware(id,805,300,210,220)}${hardware(id,1035,580,198,145)}

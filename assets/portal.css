@@ -110,3 +110,6 @@ button.module-card { cursor: pointer; font: inherit; }
   .module-card, .progress-track span { transition: none; }
   .module-card[data-status="available"]:hover, .module-card[data-status="lab"]:hover { transform: none; }
 }
+
+/* Product identity; existing route/progress keys intentionally remain stable. */
+.academy-tagline { color:var(--text);font-weight:650;letter-spacing:.04em;line-height:1.55; }

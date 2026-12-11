@@ -293,7 +293,7 @@
     if (chapter && historyMode === "push" && routeHash && window.location.hash !== routeHash) window.history.pushState({ chapterId: chapter.id, routeId: route.id }, "", routeHash);
     if(!chapter&&historyMode==='push'&&location.hash!==`#${targetId}`)history.pushState({routeId:targetId},'',`#${targetId}`);
     if (previousHash !== window.location.hash) window.dispatchEvent(new CustomEvent('academy:route-change', { detail: { portal: true } }));
-    if(['dashboard','premium-tour'].includes(targetId))document.title='Oracle SQL Engine Academy · Catálogo Premium';
+    if(['dashboard','premium-tour'].includes(targetId))document.title='Oracle AI Database Academy · Catálogo Premium';
     syncStickyHeaderOffset();
     target.scrollIntoView({ block: "start", behavior: reduceMotion || historyMode === "none" ? "auto" : "smooth" });
     settleTargetPosition(target, revision);
@@ -328,7 +328,7 @@
     previous.textContent = previousChapter ? `← ${previousChapter.label}` : "← Volver al catálogo";
     next.href = nextChapter ? `#${nextChapter.id}` : `#${chapters.at(-1).id}`;
     next.textContent = nextChapter ? `${nextChapter.label} →` : "Finalizar recorrido ✓";
-    document.title = `${window.location.hash === "#sort-merge-join" ? "Premium Sort Merge Join" : window.location.hash === "#hash-join-premium" && chapter.id === "hashjoin" ? "Premium Hash Join" : window.location.hash === "#nested-loops-join" && chapter.id === "comparison" ? "Premium Nested Loops Join" : chapter.title} · Oracle SQL Academy`;
+    document.title = `${window.location.hash === "#sort-merge-join" ? "Premium Sort Merge Join" : window.location.hash === "#hash-join-premium" && chapter.id === "hashjoin" ? "Premium Hash Join" : window.location.hash === "#nested-loops-join" && chapter.id === "comparison" ? "Premium Nested Loops Join" : chapter.title} · Oracle AI Database Academy`;
   }
 
   function bindChapterNavigation() {
