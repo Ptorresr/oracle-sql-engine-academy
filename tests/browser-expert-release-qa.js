@@ -76,5 +76,14 @@
     verify(!result.obstacles.length,'Paths avoid third component depth');api.select(api.getTimeline().events.findIndex(e=>e.moves.length));api.setVisualProgress(.2);api.play();await until(()=>api.getState().progress>.2,'Domain Play');api.pause();const paused=api.getState().progress;await frame();await frame();verify(api.getState().progress===paused,'Exact Pause');api.play();await until(()=>api.getState().progress>paused,'Domain Resume');api.pause();
     const index=api.getState().index,progress=api.getState().progress;location.hash='que';await OracleExpertRelease.route();verify(!api.getState().playing&&!api.mount.paths.size,'Inactive playback and SVG released');location.hash=meta.variants.at(-1).route;await OracleExpertRelease.route();verify(api.getState().index===index&&api.getState().progress===progress&&!api.getState().playing,'Return preserves paused state');api.reset();api.setSpeed(1);return result;
   }
-  globalThis.OracleExpertBrowserQa=Object.freeze({normalization,vector,domain});
+  async function responsive(id){
+    const meta=globalThis.oracleExpertReleaseCatalog.active().find(m=>m.id===id);if(!meta)throw Error('Unknown Expert chapter '+id);const results=[];
+    for(const width of [375,768,1440])for(const theme of ['light','dark']){
+      const iframe=document.createElement('iframe');iframe.title='Temporary local QA viewport';iframe.style.cssText='position:fixed;top:0;left:0;z-index:999999;width:'+width+'px;height:900px;border:0';iframe.src=location.pathname+'#'+meta.variants[0].route;document.body.append(iframe);
+      try{await new Promise(resolve=>iframe.onload=resolve);const w=iframe.contentWindow,start=performance.now();while(!w.OracleExpertRelease?.get(id)&&performance.now()-start<8000)await frame();const entry=w.OracleExpertRelease?.get(id);if(!entry)throw Error('Frame did not load '+id);const select=[...w.document.querySelectorAll('select')].find(s=>[...s.options].some(o=>o.value==='dark'));if(!select)throw Error('Theme selector missing');select.value=theme;select.dispatchEvent(new w.Event('change',{bubbles:true}));await frame();const ids=[...entry.api.root.querySelectorAll('[id]')].map(n=>n.id);results.push({width,theme,overflow:w.document.documentElement.scrollWidth>w.document.documentElement.clientWidth+1,duplicateIds:ids.length-new Set(ids).size});}
+      finally{iframe.remove();}
+    }
+    return results;
+  }
+  globalThis.OracleExpertBrowserQa=Object.freeze({normalization,vector,domain,responsive});
 })();

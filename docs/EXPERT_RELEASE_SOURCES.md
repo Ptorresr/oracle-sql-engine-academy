@@ -76,3 +76,11 @@ Los scripts se revisaron estáticamente contra estas referencias. No se probaron
 - [26ai Data concurrency and consistency](https://docs.oracle.com/en/database/oracle/oracle-database/26/cncpt/data-concurrency-and-consistency.html):lectura consistente,bloqueos,deadlocks,latches/mutexes.
 - [26ai Process architecture](https://docs.oracle.com/en/database/oracle/oracle-database/26/cncpt/process-architecture.html):LGWR/DBWn ywrite-ahead logging.
 - [26ai Instance recovery](https://docs.oracle.com/en/database/oracle/oracle-database/26/cncpt/oracle-database-instance.html):checkpoint,rollforward/rollback. SQL estático ymodelo local,no probado eninstancia.
+
+## H.3 / H.4 — Particiones y materialización
+
+- [26ai Partitioning concepts](https://docs.oracle.com/en/database/oracle/oracle-database/26/vldbg/partition-concepts.html):range/list/hash/composite.
+- [26ai Partition availability/pruning](https://docs.oracle.com/en/database/oracle/oracle-database/26/vldbg/partition-availability.html):pruningporclaves,planes ylimitaciones.
+- [26ai Refreshing MVs](https://docs.oracle.com/en/database/oracle/oracle-database/26/dwhsg/refreshing-materialized-views.html):C/F/P/L,logs,trackingyrefrescos.
+- [26ai Advanced MVs](https://docs.oracle.com/en/database/oracle/oracle-database/26/dwhsg/advanced-materialized-views.html):requisitosPCT,agrupación/clave/marker yrestricciones.
+- [Autonomous LPCT](https://docs.oracle.com/en-us/iaas/autonomous-database-serverless/doc/logical-partition-change-tracking.html):DDLtrackingRANGE/INTERVALdeunaclave,metadatos,freshnessyqueryrewrite. No se afirmaequivalenciadeversiones/serviciosnisintaxisprobadaeninstancia.

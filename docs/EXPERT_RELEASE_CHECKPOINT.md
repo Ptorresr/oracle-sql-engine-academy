@@ -1,5 +1,13 @@
 # Oracle AI Database Academy — checkpoint de implementación
 
+## H.3 / H.4 — integrados localmente; H.5–H.8 e I pendientes (vigente)
+
+H.1/H.2 guardados en06c2d75,G en17e3ddd,F en59dce45. Capítulo34partitioning-expert:range/list/hash/composite/pruning,seisfilas,trescasos,predicadosigualdadperiodo/región/key. Distribuciónúnica ypruningporclavescontrastados exhaustivamente contra scancompleto. HASHlocalmod2≠Oracle. Capítulo35materialized-expert:initial/complete/fast/pct/lpct/rewrite/comparison;SUM/COUNTnoNULL,DMLupdate/insert/delete,deltaolog/recomputaciónfísica/lógica,gate decapacidades yfreshness. Requisitomissingrechazarefresco yfallbackbase;rewritepuedeusarunalcancefresco,sinmezclaparcial nioptimizadorreal. SQLLPCT26aiconCREATE LOGICAL PARTITION TRACKING yREFRESH L,revisadooficialmente,noejecutado.
+
+91/91suiteslocales enblock-h3-h4-node.txt. 279JS+2inlineválidos,209recursos presentes,31archivosS9protegidos sin cambios,patrones sin indicadores conocidos. ChromeH.3:5.524checks/1.365posiciones;H.4finaltrascompactarencuadre:7.708checks/1.905posiciones;amboserror0/sincruces. Controles/identidad/ciclo devida y12vistas375/768/1440×claro/oscuro,sinoverflow/IDsduplicados. Capturas reales completasinspeccionadas partitioning-composite.png ymaterialized-lpct.png fuera delrepo. HelperQAmanual incorpora responsive(),no runtime. UnintentodeQAusócopiaencachéantigua sinresponsive;se cargóno-store yrepitiócorrectamente. No erroredelaaplicación. Reduced/Presentation/visibilidad se repiten globalmente.
+
+Siguiente:H.5DataGuard,H.6GoldenGate,H.7RAC,H.8Exadata (modelos/arquitecturasdistintas),despuésI14áreas/8LearningPaths/validaciónintegral/CI/evidencias/pushPRsinmerge. A–G yH.1–H.4funcionaleslocalmente(35capítulos);públicosigueMaster22. Sinpush/PRExpert. Backup progresooriginal ensessionStorageexpert-qa-storage-backup hasta cierreQA. Servidor8765,aplicaciónpausada1×. AlcanceíntegroEXPERT_RELEASE_SCOPE.md;no pediraprobacionesniespecificacionesdenuevo. Checkpointsinferioreshistóricos.
+
 ## H.1 / H.2 — integrados localmente; H.3–H.8 e I pendientes (vigente)
 
 G guardado en17e3ddd. Capítulos32transactions-expert(7variantes:COMMIT,ROLLBACK,SAVEPOINT,MVCC,locks,deadlock,latch/mutexconceptual) y33redo-expert(COMMIT,checkpoint,recovery),tres datasets empresariales sintéticos. Modelos específicos de versiones privadas/comprometidas,UNDO,esperas,ciclo ysentencia rechazada,decisión de rollback de aplicación. REDOse persiste antes deCOMMITack/DBWR;datafile puede conservar valoranterior;DBWRpuede escribir no confirmadas;recovery reaplica ambasTXy deshaceTX2sinCOMMIT. UNDOse supone persistente enrecovery;se omiten sus escrituras físicas detalladas. SCN/LSNdiscretos,nointernals reales.

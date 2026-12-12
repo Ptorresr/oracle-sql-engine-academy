@@ -68,6 +68,14 @@ Dos sesiones/dos filas conREAD COMMITTED,imágenesUNDO,versiones privadas,bloque
 
 REDOconLSNlocal:TX1confirmado yTX2no confirmado. LGWRpersiste cambio/COMMITantes delack;datafileno necesita actualizarse. Checkpoint escribe ambosbuffers trasREDOdurable;no confirmaTX2. Fallo deinstancia pierdeRAM;rollforwardreaplicaTX1/TX2,UNDOdeshaceTX2. Se suponeUNDOrecuperable/persistente yse omite detalle de sus propias escrituras. Sinmediarecovery,archivelog,temporizaciónni métricasOracle.
 
+## H.3 — Partitioning
+
+Seis filas,igualdadesperiodo/región/key;rangeperiodo<3,listN/S/OTHER,hashkeymod2ycomposite range-hash. Asignaciónúnica,selecciónporclaves de partición independiente deldataset yfiltrado residual. Todas combinacionescontrastadas contra scancompleto;sin podarfalsosnegativos. Hashlocalno reproduceOracle,SQLusaHASHrealconotraasignaciónposible. Noprimingdinámico,NULLs,índicesoSQLobservado. Conteos≠tiempo.
+
+## H.4 — Materialized Views
+
+SUM/COUNTpor periodo noNULL. BUILDinicial,ONDEMAND,DMLupdate/insert/delete. COMPLETEreagrupatodo;FASTaplicadeltaSUM/COUNT;PCTrecomputaparticiónfísicaH1/H2;LPCTrecomputarangodeunperiodo,sinmoverfilasfísicamente. Freshnessgranular solo sihaycapacidadtrackingdeclarada;faltarequisitomarcaglobalSTALEyrechazarefrescoincremental. QueryRewriteusaMVsolo si todo elalcanceestáfresco;deotro modoagregabase. Noimplementarewriteparcialmixtonicostes. Resultadorealderivado delaMVsecontrastaconagregaciónindependiente,no sesustituyeporla referencia esperada. SQL26aiincluyegrupos/COUNT/logopcional/LPCTdeunaclave yREFRESH C/F/P/Lsegúncaso,conprerrequisitos,noejecutado. NoPMOPSniunvalidadorOraclecompletodecapacidades.
+
 ## Pendiente de implementación
 
-H.3–H.8 e I. No hay publicación Expert, validaciónCI niPR consolidado todavía. Mantener limitaciones históricas: cadencia ocasional, indicador Chrome de memoria alta, mediciones locales, móvil físico sin evaluar, certificaciónWCAG exhaustiva y arranque frío offline pendientes.
+H.5–H.8 e I. No hay publicación Expert, validaciónCI niPR consolidado todavía. Mantener limitaciones históricas: cadencia ocasional, indicador Chrome de memoria alta, mediciones locales, móvil físico sin evaluar, certificaciónWCAG exhaustiva y arranque frío offline pendientes.
