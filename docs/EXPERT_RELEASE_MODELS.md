@@ -44,6 +44,12 @@ MBRde unaventana circular filtra puntos por boundingbox antes de distancia exact
 
 SQL26ai de referencia:SDO_GEOM.SDO_DISTANCE,SDO_CONTAINS,SDO_ANYINTERACT. No se ejecuta ni se afirmausodeíndice en la consulta matemática. OracleJVMesrequisitodeSDO_ANYINTERACTenAutonomousAIServerlesssegúndocumentación consultada. RequisitosdeSRID,metadatos,tolerancia,servicio yprivilegios deben revisarse en unentornoreal.
 
+## E.3 — JSON Relational Duality
+
+Reutiliza caso9/datos comerciales yfunciones deA. `dualityUpdate` recibeorderopcional(default1001) para trabajar pedidos1001/1002/1003sin alterarA. Un documento conserva_id/pedidoId,cliente ylíneas con identificadores; las referencias muestran PK/FK/origen de cada campo. UPDATEsolo cantidad,en línea existente yentero positivo; otroscampos/INSERT/DELETEse deniegan. Cambioaplicado aDETALLE_PEDIDOse refleja al volveraleer eldocumento. Lapantalla puede conservar la respuesta previa,muy claramente etiquetada; no representa almacenamientofísicoduplicado.
+
+TablasHTMLySVGse actualizan conelestado deltimeline. Un gate visual noescontroldeseguridadgeneral; mapeo limitado,requisitosdeprivilegios de tablas/vista no certificados. _metadata/etag,conflictos yconcurrencia no simulados. SQL26ai utiliza la definición delcaso9yJSON_TRANSFORMenunaactualizaciónpermitidaconrollback. No probadoenOracle. Campos deidentidad/datoscompartidos permanecenprotegidos por elcontratode la vista educativa.
+
 ## Pendiente de implementación
 
-BloquesE–I. No hay publicación Expert, validaciónCI niPR consolidado todavía. Mantener limitaciones históricas: cadencia ocasional, indicador Chrome de memoria alta, mediciones locales, móvil físico sin evaluar, certificaciónWCAG exhaustiva y arranque frío offline pendientes.
+BloquesF–I. No hay publicación Expert, validaciónCI niPR consolidado todavía. Mantener limitaciones históricas: cadencia ocasional, indicador Chrome de memoria alta, mediciones locales, móvil físico sin evaluar, certificaciónWCAG exhaustiva y arranque frío offline pendientes.

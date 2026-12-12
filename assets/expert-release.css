@@ -36,3 +36,5 @@ html[data-theme=light] .normalization-lesson section { background:#d7e8f288; }
 html[data-theme=light] .normalization-challenges h4,html[data-theme=light] .normalization-verdicts h4 { color:#dcf5ff; }
 @media(max-width:768px) { .normalization-lesson,.normalization-columns { grid-template-columns:minmax(0,1fr); }.normalization-panel { padding:.8rem; }.normalization-steps .btn { flex:1 1 130px; }.normalization-diagram { max-height:540px; } }
 @media(prefers-reduced-motion:reduce) { .expert-chapter * { animation:none!important;transition:none!important;scroll-behavior:auto!important; } }
+
+.expert-chapter :is(p,li,summary,td,dd) { overflow-wrap:anywhere; }

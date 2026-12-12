@@ -10,7 +10,7 @@ Fuente completa: [EXPERT_RELEASE_SCOPE.md](docs/EXPERT_RELEASE_SCOPE.md). Rama `
 | B | Embeddings, búsqueda exacta/aproximada, HNSW e IVF | Implementado localmente; auditoría global pendiente |
 | C | RAG, Hybrid Search y Select AI | Implementado localmente; auditoría global pendiente |
 | D | Clasificación, regresión, clustering y anomalías | Implementado localmente; auditoría global pendiente |
-| E | Property Graph, Spatial y JSON Relational Duality | Graph/Spatial implementados localmente; ampliaciónDuality pendiente |
+| E | Property Graph, Spatial y JSON Relational Duality | Graph/Spatial/Duality implementados localmente; auditoría global pendiente |
 | F | Blockchain Tables e Immutable Tables | Pendiente |
 | G | Agentic Applications y simulador MCP local | Pendiente |
 | H | Transacciones, REDO, particiones, MV, Data Guard, GoldenGate, RAC y Exadata | Pendiente |

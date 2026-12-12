@@ -51,3 +51,10 @@ Los scripts se revisaron estáticamente contra estas referencias. No se probaron
 - [26ai SDO_CONTAINS](https://docs.oracle.com/en/database/oracle/oracle-database/26/spatl/sdo_contains.html):contención y requisitosdeloperador.
 - [26ai SDO_ANYINTERACT](https://docs.oracle.com/en/database/oracle/oracle-database/26/spatl/sdo_anyinteract.html):contacto/intersección; ejemplo conrectángulo yWHEREboolean; OracleJVMrequerido enAutonomousAIServerless.
 - [26ai SDO_GEOM.SDO_DISTANCE](https://docs.oracle.com/en/database/oracle/oracle-database/26/spatl/sdo_geom-sdo_distance.html):firma(tol),SRID,unidades ydistancia mínima. SQLrevisadoestáticamente,noprobadoenOracle.
+
+## E.3 — JSON Relational Duality
+
+- [26ai overview](https://docs.oracle.com/en/database/oracle/oracle-database/26/jsnvu/overview-json-relational-duality-views.html):documentos generados sobre lasmismas tablas,no requisito de copiafísica completa.
+- [26ai updating documents/data](https://docs.oracle.com/en/database/oracle/oracle-database/26/jsnvu/updating-documents-data-duality-views.html):UPDATEdata/JSON_TRANSFORM/SETylecturaantes/trascambio.
+- [26ai annotations](https://docs.oracle.com/en/database/oracle/oracle-database/26/jsnvu/annotations-no-update-no-insert-no-delete-allow-disallow-updating-operations.html):anotación de columnaUPDATEfrente a operaciones protegidas.
+- [26ai rules](https://docs.oracle.com/en/database/oracle/oracle-database/26/jsnvu/rules-updating-duality-views.html):compatibilidad de cambios yETAG. El modeloomite concurrencia explícitamente; no pretende certificar estasreglas.

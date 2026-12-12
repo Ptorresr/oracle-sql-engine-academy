@@ -37,10 +37,10 @@
     const lines=rows.filter(r=>r.pedido_id===order),first=lines[0];if(!first)return null;
     return {_id:order,pedidoId:order,cliente:{id:first.cliente_id,nombre:first.nombre_cliente},productos:lines.map(r=>({id:r.producto_id,nombre:r.nombre_producto,cantidad:r.cantidad}))};
   }
-  function dualityUpdate(rows,{field='cantidad',product='P01',value=3}={}){
+  function dualityUpdate(rows,{field='cantidad',product='P01',value=3,order=1001}={}){
     if(field!=='cantidad'||!Number.isInteger(Number(value))||Number(value)<=0)return {allowed:false,rows:clone(rows),reason:'Solo cantidad admite UPDATE en este mapeo; debe ser un entero positivo.'};
-    if(!rows.some(r=>r.pedido_id===1001&&r.producto_id===product))return {allowed:false,rows:clone(rows),reason:'La línea indicada no existe; INSERT no está habilitado.'};
-    return {allowed:true,rows:rows.map(r=>r.pedido_id===1001&&r.producto_id===product?{...r,cantidad:Number(value)}:{...r}),reason:'UPDATE de cantidad permitido; cambio conceptual en la fila de DETALLE_PEDIDO.'};
+    if(!rows.some(r=>r.pedido_id===order&&r.producto_id===product))return {allowed:false,rows:clone(rows),reason:'La línea indicada no existe; INSERT no está habilitado.'};
+    return {allowed:true,rows:rows.map(r=>r.pedido_id===order&&r.producto_id===product?{...r,cantidad:Number(value)}:{...r}),reason:'UPDATE de cantidad permitido; cambio conceptual en la fila de DETALLE_PEDIDO.'};
   }
   function prepare(data,params={}){
     let rows=clone(data.rows),target=params.target||data.target,tables=clone(data.tables),rule='FDs declaradas',formalStatus='fd-proof';

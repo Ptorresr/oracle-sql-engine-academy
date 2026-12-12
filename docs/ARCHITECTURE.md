@@ -377,3 +377,7 @@ El catálogo/bootstrap Expert añade capítulos de forma aditiva antes de inicia
 ## Expert A–C (incremental)
 
 Catálogo Expert alimenta capítulos/rutas/fuentes lifecycle. Los módulos específicos mantienen datos, motor determinista y renderer separados. `ui/expert-domain-runtime.js` comparte controles, parámetros, lecciones, casos, challenges ySQL sin imponer una misma composición. Cada renderer cachea geometría por timeline inmutable; tubos y movimientos usan las mismas rutas. Montajes Expert inactivos y Presentation cerrado liberan SVG; se conserva estado lógico sin autoplay. Inspector incluye runKey para evitar selección obsoleta tras cambiar parámetros. Referencias y límites en EXPERT_RELEASE_MODELS.md. D–I pendientes.
+
+## Expert D–E
+
+ML separa ajuste/holdout/inferencia;Graphtransporta uncursor sobrearistasdirectas ybacktracking;Spatialrepresentageometríasinmóviles yreferencias porconductos;Dualityreutiliza elcaso9yactualiza tablas/documento desdeelmismoestado. Renderers específicos conWeakMappara geometrías/modelos de vista. Ninguna librería/dependencia nueva. Modelos/límites yfuentes documentados enEXPERT_RELEASE_MODELS.md/EXPERT_RELEASE_SOURCES.md. F–I todavía pendientes.
