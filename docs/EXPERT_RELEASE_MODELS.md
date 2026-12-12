@@ -36,6 +36,14 @@ Grafo dirigido de2–9vértices y hasta16aristas; datasets de fraude/AML/cliente
 
 SQLGRAPH_TABLE/CREATEPROPERTYGRAPH26ai se genera con rutas de longitudfija y predicados correspondientes al subconjunto; sinSQLreal ni motorPGQgeneral. Los pesos solo tienen sentido dentro del caso/relación; no comparar sumas de unidades diferentes. Patrones no demuestran fraude,lavado,afinidad,causalidad ni autorización. Los resultados necesitan interpretación y evidencia humana. Mapas Spatial y ampliaciónDuality pendientes.
 
+## E.2 — Spatial
+
+Plano cartesiano2D,SRIDNULL y unidades sintéticas. Hasta30geometrías: puntos,polilíneas(2–16vértices) yrectángulos con límitesno degenerados. No mapas/ubicaciones reales. DistanciaEuclidiana,TopKdistancia/ID,contención estricta(INSIDEvsBOUNDARYvsOUTSIDE) yclippingLiang–Barsky de cada segmento. Un contacto en esquina cuenta como interacción; tramos recortados conservan coordenadas e intervalosparamétricos. EpsilonJS1e−10; no equivale a tolerancias/topología completas deOracle.
+
+MBRde unaventana circular filtra puntos por boundingbox antes de distancia exacta; descartados no calculan distancia. La prueba contrasta resultados con scanexacto ydemuestra falsospositivos. NoR-Tree,páginas,almacenamiento,filtrosOracleprivados ni porcentajesde rendimiento. En vecinos,radio nointerviene ycolor de recepción esperaalTopK. Enintersección,la consulta esZ1,nounpuntoconradio. Tubos transportan referencias; ninguna geometría se traslada por elmapa.
+
+SQL26ai de referencia:SDO_GEOM.SDO_DISTANCE,SDO_CONTAINS,SDO_ANYINTERACT. No se ejecuta ni se afirmausodeíndice en la consulta matemática. OracleJVMesrequisitodeSDO_ANYINTERACTenAutonomousAIServerlesssegúndocumentación consultada. RequisitosdeSRID,metadatos,tolerancia,servicio yprivilegios deben revisarse en unentornoreal.
+
 ## Pendiente de implementación
 
 BloquesE–I. No hay publicación Expert, validaciónCI niPR consolidado todavía. Mantener limitaciones históricas: cadencia ocasional, indicador Chrome de memoria alta, mediciones locales, móvil físico sin evaluar, certificaciónWCAG exhaustiva y arranque frío offline pendientes.

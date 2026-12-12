@@ -44,3 +44,10 @@ Los scripts se revisaron estáticamente contra estas referencias. No se probaron
 - [26ai GRAPH_TABLE](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/graph_table-operator.html):MATCH,condiciones,COLUMNS y patrones dirigidos. SQLestático; no se ejecuta ni se afirma equivalencia de planes/ordenDFSconOracle.
 
 - [26ai Value Expressions forGRAPH_TABLE](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/value-expressions-graph_table.html):COLUMNS/WHERE admiten expresionesSQL y propiedades; concatenación y sumas del generador deformas fijas.
+
+## E.2 — Spatial
+
+- [26ai Spatial relationships/filtering](https://docs.oracle.com/en/database/oracle/oracle-database/26/spatl/spatial-relationships-and-filtering.html):relaciones,contención,proximidad yvecinos.
+- [26ai SDO_CONTAINS](https://docs.oracle.com/en/database/oracle/oracle-database/26/spatl/sdo_contains.html):contención y requisitosdeloperador.
+- [26ai SDO_ANYINTERACT](https://docs.oracle.com/en/database/oracle/oracle-database/26/spatl/sdo_anyinteract.html):contacto/intersección; ejemplo conrectángulo yWHEREboolean; OracleJVMrequerido enAutonomousAIServerless.
+- [26ai SDO_GEOM.SDO_DISTANCE](https://docs.oracle.com/en/database/oracle/oracle-database/26/spatl/sdo_geom-sdo_distance.html):firma(tol),SRID,unidades ydistancia mínima. SQLrevisadoestáticamente,noprobadoenOracle.

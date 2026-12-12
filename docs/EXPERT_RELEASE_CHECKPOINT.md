@@ -1,5 +1,14 @@
 # Oracle AI Database Academy — checkpoint de implementación
 
+## Bloque E.2 — Spatial integrado localmente (vigente)
+
+Capítulo28 `spatial-expert`, cinco rutas:distancia,vecinos,contención,intersección yMBR. Tres casos locales(logística,sucursales,cobertura). MapaSVGinteractivo específico con puntos/cubos,polilíneas,rectángulos,consulta,ventanaMBRytramos recortados. Referencias viajan por conductos; geometrías delmapa se mantienen fijas. DistanciaEuclidiana/TopK,frontera explícita yclippingLiang–Barsky calculados; MBRdescarta sin medir distancia yconserva losresultados exactos. SinR-TreeOracle,geodesia niAPImapas.
+
+80/80suites locales en`/tmp/academy-expert-release/block-e-spatial-node.txt`. Chrome:3.644checks/895posiciones/error0/sin cruces;15combinaciones variante/caso,30challenges ycontroles/salida-retorno. Seis vistas375/768/1440×claro/oscuro sin overflow niIDsduplicados. BordeZ1=[2,4.5] validado comoBOUNDARYcon0resultados; intersección oculta controles/punto irrelevantes. Captura real completa inspeccionada:`/tmp/academy-expert-release/spatial-mbr.png`. sessionStorage`expert-qa-block-e-spatial` y`expert-qa-block-e-spatial-responsive`. Reduced/Presentation/visibilidadSpatial pendientes de rondaglobal. Registrar recursoOracleJVMparaSDO_ANYINTERACTenAutonomousAIServerlesssegún26ai.
+
+Graph guardado endfd6695,D45e42ba,C60b3608,B6d7f353,A c8b4ff7. E.2listo para checkpoint:239JS+2inline correctos,180recursos presentes,31archivosS9 protegidos sin cambios,escaneo porpatrones sin indicadores conocidos; no push/PRparcial. SiguienteE.3:ampliarDualityreutilizando helpers deA(`dualityDocument`,`dualityUpdate`) ydatos comerciales,con órdenes1001/1002/1003,mapeoPK/FK,lectura,petición de cambio,gate de permisos,cantidadpermitida/otroscamposprotegidos,relectura. `dualityDocument(rows,order)` yaadmiteorden; `dualityUpdate`fija1001 ynecesita parámetroopcionalorder=1001preservandodefaults. Renderer específico:cuatrotablas→proyector→documento, retorno porgate haciaDETALLE, sin copiar físicamenteJSON. F/G/H/I siguen pendientes. No pedir nuevamentealcance niaprobaciones porbloque. Restaurarbackuporiginaldeprogresolocal alfinaldetodoQA.
+
+
 ## Bloque E.1 — Property Graph integrado localmente
 
 Capítulo27 `property-graph-expert`, tres rutas recorrido/caminos/patrón, cuatro casos sintéticos:fraude,AML,clientes,recomendaciones. Vértices/aristas/propiedades/dirección explícitos. DFS simple acotado1–3saltos con filtros de relación/peso; patrónexacto2aristas. El cursor conservaID`graph-query`, avanza/retrocede continuamente por la misma geometría, y cada resultado conserva su secuencia de aristas y vértices. SQLGRAPH_TABLE generado con formas fijas1–3saltos y filtros del caso, revisado estáticamente, no ejecutado.
