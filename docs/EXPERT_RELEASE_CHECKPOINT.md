@@ -1,5 +1,17 @@
 # Oracle AI Database Academy — checkpoint de implementación
 
+## Bloque A — integración local implementada (11-12-2026)
+
+Alcance íntegro en [EXPERT_RELEASE_SCOPE.md](EXPERT_RELEASE_SCOPE.md); no falta información del usuario. Normalization Visual Studio está en el capítulo23 `data-modeling`, con20 rutas específicas más la ruta de capítulo. Nueve formas/etapas y nueve casos, diseñador ER con tres dominios/1:1/1:N/N:M, cierre y claves, cobertura mínima, síntesis3NF/BCNF, validación acotada, SQL copiable/descargable y18 challenges. Núcleo/escenas inmutables; utiliza el controlador/timeline premium existente. Las referencias de atributos conservan identidad y reciben solo al100%. Temporal y dimensional tienen composiciones específicas; las conexiones ER no se presentan como tráfico físico.
+
+- 70/70 suites Node locales en el checkpoint funcional, incluidas las65 publicadas y cinco suites nuevas desde la base main. El núcleo previo ya aportaba una de las cinco. El conteo actual incluye `relational-dependency-core`, algoritmos de normalización, casos, modelado y renderer.
+- Chrome real:20 rutas,18 challenges,1.190 comprobaciones/385 posiciones con error máximo0, sin cruces por terceros; Pause/Resume/pasos/Reset/velocidad/navegación, Presentation y ocultación real de pestaña. Seis combinaciones375/768/1440 ×claro/oscuro sin overflow ni IDs duplicados. Reduced motion nativo desactivaPlay y mantieneNext.
+- Descarga real `academy-normalization-domains.sql`,1.657bytes, verificada. Cinco capturas0/25/50/75/100% inspeccionadas en `/tmp/academy-expert-release/normalization-*.png`. Capturas seleccionadas de temporal/Snowflake resultaron parciales por recorte de Chrome; repetirlas con el botón Vista completa antes de la auditoría final. No usar esas dos como evidencia completa.
+- Límite de pruebas:FDs bajo premisas declaradas; MVD/JD explícitas justifican los casos correspondientes. 5NF/6NF/DKNF generales no certificadas. SQL26ai revisado contra documentación, no ejecutado. No hay estimaciones inventadas de rendimiento. Benchmark y auditoría global pendientes al completar A–I.
+- Cambios:contenido `normalization-{cases,forms}`, motores `relational-modeling`/`normalization` y ampliación del núcleo; renderer dedicado; catálogo/bootstrap/UI/CSS Expert, integraciones aditivas de rutas/lifecycle y opciones del runtime compartido. Ningún PNG ni motor educativo previo modificado.
+- Siguiente paso exacto: verificar en Chrome las últimas mejoras de Vista completa, tablas vivas de desnormalización/duality y selección de caso por URL; luego implementar B (exacta/HNSW/IVF) reutilizando distancias existentes. B–I continúan pendientes; no publicar un PR parcial ni hacer merge. El consentimiento vigente autoriza completar todos los bloques sin aprobaciones intermedias.
+
+
 ## Checkpoint vigente — alcance recibido (11-12-2026)
 
 La especificación completa está preservada sin cambios en [EXPERT_RELEASE_SCOPE.md](EXPERT_RELEASE_SCOPE.md). Se verificaron los nueve bloques, nueve etapas/formas y nueve casos. El impedimento de información descrito más abajo está resuelto; ese texto queda como registro histórico. Se preservan `b48872b` y `5cb8d05`. Implementación actual: bloque A, Normalization Visual Studio, con ampliación formal y casos aprobados. B–I pendientes. No hay push/PR de esta rama todavía. Siguiente paso: clasificador formal, cobertura mínima, síntesis 3NF/BCNF y contratos de datos de los nueve casos.

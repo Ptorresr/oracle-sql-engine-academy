@@ -366,3 +366,10 @@ La carga se integra al loader idempotente del portal, versión de recursos 15. L
 El portal y las variantes AI/arquitectura notifican `academy:route-change` tras pushState/replaceState. Hashchange/popstate duplicados no reinician la simulación. Navegar pausa todas las fuentes y cierra Presentation; visibilitychange/pagehide y reduced motion también pausan, sin reanudación automática. Se conservan pausa y progreso al entrar/salir de Presentation y el controlador original sigue alimentando la escena modal.
 
 El scheduler existente invalida callbacks por generación y verifica actividad antes de dibujar. Buffer invalida además timeouts de avance; los pares conservan sus dos tracks y verifican generación al completar. Explorer usa rutas exactas y conserva el grafo elegido al volver desde Challenges. Los ajustes tardíos de foco/scroll del portal comprueban la revisión de navegación; el decorador visual no reescribe clases/datos iguales en capítulos inactivos. Ni la geometría ni los contratos educativos cambian.
+
+
+## Expert Release · Normalization Visual Studio
+
+El catálogo/bootstrap Expert añade capítulos de forma aditiva antes de iniciar el portal. Sus recursos pesados se cargan al abrir la ruta; una carga que termina fuera del contexto no crea un laboratorio. El núcleo relacional es puro y acotado. `normalization-engine` genera snapshots/eventos; el renderer comparte `route.d` entre vidrio y muestreo nativo. `schema-attribute` es una referencia educativa de metadatos, no una fila o bloque físico.
+
+`PremiumLabRuntime` incorpora opciones aditivas de texto de métricas/casos para no describir contadores de diseño como benchmarks. Los valores por defecto conservan el comportamiento previo. El lifecycle registra las rutas Expert explícitas y Presentation conserva el mismo controlador. La biblioteca gráfica delega sus roles anteriores y añade carcasas relacionales; geometría inmutable enWeakMap, sin reloj ni listeners nuevos en renderers. Los diagramas ER, temporales y dimensionales conservan su semántica específica.

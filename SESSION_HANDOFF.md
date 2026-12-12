@@ -1,5 +1,12 @@
 # Session Handoff — Oracle SQL & AI Database Engine Academy
 
+## Expert Release — Normalization Visual Studio integrado (vigente)
+
+Leer `docs/EXPERT_RELEASE_SCOPE.md` íntegro y `docs/EXPERT_RELEASE_CHECKPOINT.md`. A–I autorizado; rama `feature/oracle-ai-database-academy`; no solicitar otra vez alcance ni aprobaciones por bloque. Base2b8f0aa; commits de identidad/núcleo preservados; `ee8d889` guarda alcance exacto.
+
+BloqueA implementado localmente:capítulo23,20 variantes/rutas,cinco etapas,nueve formas y nueve casos,ER→relacional,clasificadorFD/cobertura/síntesis/chase,SQLdescargable,18challenges yPresentation.70/70 suites; QAChrome1.190checks/385posiciones/error0,20rutas,18challenges,6responsive-temas,reduced yvisibilidad. Detalle y límites en checkpoint. Capturas5posiciones reales en `/tmp/academy-expert-release/`; dos capturas conceptuales parciales deben repetirse al cierre. Últimos ajustes UI (Vista completa de figuras y tablas vivas) requieren revisión real antes de cerrarA. Después continuarB–I; no entregarA como releasecompleto. Sin push/PR todavía, sin merge. Backup de progreso local previo al QA en sessionStorage `expert-qa-storage-backup`: restaurarlo y eliminarlo al finalizar toda la validación; no borrar datos del usuario.
+
+
 ## Expert Release — alcance recuperado y persistido (11-12-2026)
 
 El usuario proporcionó la especificación completa A–I, nueve formas/etapas y nueve casos. Está guardada íntegramente en [docs/EXPERT_RELEASE_SCOPE.md](docs/EXPERT_RELEASE_SCOPE.md); lectura obligatoria junto con el checkpoint. La falta de alcance del registro anterior está resuelta. No volver a solicitar esta información. Continuar desde `5cb8d05`, empezando por Normalization Visual Studio y luego B–I. Commits incrementales autorizados; push/PR consolidado al completar, sin merge final.

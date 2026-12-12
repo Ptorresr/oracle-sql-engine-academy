@@ -125,3 +125,8 @@ Las tarjetas adaptan su contraste al tema; el espacio gráfico tecnológico cons
 ### Interiores semánticos Master
 
 La carcasa compartida no basta para distinguir operadores. Los interiores específicos se habilitan solo con metadatos `masterVisual`: límites de clave, resultado ternario, almacenamiento/frontera CTE, filas y bracket de frame, y acumuladores. Siempre se derivan del snapshot anterior durante tránsito y del recibido al100%; sin eventos o relojes nuevos. S9 sin esos metadatos conserva su markup. Las filas repetidas como referencia del operador mantienen rowId y se identifican como referencia lógica.
+
+
+## Expert Release · referencias de diseño
+
+`ATTRIBUTE_PROJECTED` anima una referencia persistente de atributo en la descomposición; se identifica como metadato educativo. No debe interpretarse como movimiento físico, fila SQL ni ejecución de DDL. La recepción aparece al100%, con el snapshot previo durante tránsito. ER utiliza conexiones PK/FK; temporalidad usa intervalos[desde,hasta), y Star/Snowflake una composición dimensional específica. Mantener panorama legible y Vista completa opcional. La clasificaciónFD, las premisasMVD/JD, las comprobaciones sobre datos y las propiedades no verificadas requieren rótulos distintos.

@@ -1,6 +1,6 @@
 # Normalization Visual Studio — núcleo formal
 
-Estado al 11-12-2026: fundamento implementado y probado; todavía sin interfaz, casos empresariales ni publicación. API local en `simulation/relational-dependency-core.js`, pruebas en `tests/relational-dependency-core.test.js`.
+Estado al 11-12-2026: núcleo ampliado e integrado en Normalization Visual Studio con los nueve casos aprobados; validación local, sin publicación de Expert Release todavía. API local en `simulation/relational-dependency-core.js`, pruebas en `tests/relational-dependency-core.test.js`.
 
 ## Qué demuestra
 
@@ -31,8 +31,8 @@ Las pruebas incluyen 960 contrastes del chase contra el criterio formal binario 
 - La garantía formal se refiere a las dependencias funcionales declaradas. No deduce reglas empresariales de una muestra ni comprueba dependencias multivaluadas, dependencias de reunión u otras restricciones no declaradas.
 - Una muestra que satisface una dependencia o reconstruye bien tiene alcance `provided-instance-only`. Las pruebas formales se etiquetan `all-relations-under-declared-fds`. La UI deberá conservar esta distinción.
 - Límites actuales: 12 atributos, 64 dependencias, 12 fragmentos, 200 filas de entrada y 10.000 filas por etapa de reconstrucción. Al superar el límite de JOIN, devuelve `limit-exceeded` y `equal:null`, sin certificar un resultado parcial. Las infracciones se cuentan completas; se conservan hasta 200 pares testigo para acotar memoria. Los límites se revisarán frente a los esquemas de los nueve casos aprobados.
-- Todavía no clasifica formas normales ni genera una descomposición, SQL o eventos de simulación. Esas entregas requieren las formas y casos aprobados que faltan en el contexto disponible. No se ha ejecutado SQL contra Oracle Database.
+- `normalForms` comprueba 2NF/3NF/BCNF sobre F+ dentro del límite de atributos, condicionadas a atomicidad declarada. `minimalCover`, `synthesize3NF` y `decomposeBCNF` aportan derivaciones y verificaciones. `verifyMultivaluedDependency` comprueba MVDs sobre una instancia. No implementa implicación mixta FD/MVD ni una decisión general de 5NF, 6NF o DKNF. No se ha ejecutado SQL contra Oracle Database.
 
 ## Integración posterior
 
-Este archivo aún no está en el cargador de runtime. No añade temporizadores, listeners, rutas, fuentes Presentation ni otro timeline. La futura experiencia deberá convertir las derivaciones en eventos educativos del contrato existente y usar los controladores y geometría compartida premium. Se preservan los motores y recursos de la versión publicada.
+El cargador Expert lo incorpora de forma diferida al abrir el capítulo 23. `normalization-engine.js` convierte las operaciones soportadas en un único timeline. `ATTRIBUTE_PROJECTED` transporta referencias de atributos mediante rutas compartidas; no representa I/O físico. La interfaz usa PremiumLabRuntime, Presentation e Inspector existentes. Se preservan motores y recursos publicados.

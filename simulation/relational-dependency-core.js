@@ -210,6 +210,101 @@
       duplicateRowsRemoved:data.length-original.length,projections,joined,spurious,missing});
   }
 
+  function subsets(values) {
+    return Array.from({length:2**values.length},(_,mask) => values.filter((_,i) => mask & 2**i));
+  }
+  function normalForms(model,{atomic=false}={}) {
+    requireModel(model);
+    const keys = candidateKeys(model), prime = ordered(model,keys.flat()), violations = {second:[],third:[],bcnf:[]};
+    const counts = {second:0,third:0,bcnf:0};
+    for (const left of subsets(model.attributes)) {
+      const proof = close(model,left), superkey = proof.attributes.length === model.attributes.length;
+      for (const right of proof.attributes.filter(x => !left.includes(x))) {
+        const item = {left,right,proof:proof.derivation};
+        const partial = !prime.includes(right) && keys.some(key => left.length < key.length && subset(left,key));
+        for (const [kind,fails] of Object.entries({second:partial,third:!superkey && !prime.includes(right),bcnf:!superkey})) {
+          if (fails) { counts[kind]++; if (violations[kind].length < 128) violations[kind].push(item); }
+        }
+      }
+    }
+    return freeze({scope:'all-relations-under-declared-fds',atomicity:atomic?'declared-domain-atomicity':'not-verified',
+      keys,prime,nonprime:model.attributes.filter(x => !prime.includes(x)),
+      first:atomic?true:null,second:atomic?!counts.second:null,third:atomic?!counts.third:null,bcnf:atomic?!counts.bcnf:null,
+      violations,violationCounts:counts,higherForms:'not-verified-by-fd-classifier'});
+  }
+  function minimalCover(model) {
+    requireModel(model);
+    let work = model.dependencies.flatMap(fd => fd.right.filter(attr => !fd.left.includes(attr)).map(attr => ({left:[...fd.left],right:[attr]})));
+    work = [...new Map(work.map(fd => [JSON.stringify([fd.left,fd.right]),fd])).values()];
+    const derivation = [];
+    let changed = true;
+    while (changed) {
+      changed = false;
+      for (let i=0;i<work.length;i++) {
+        const fd = work[i];
+        for (const attr of [...fd.left]) {
+          const reduced = fd.left.filter(x => x !== attr);
+          if (close({...model,dependencies:work},reduced).attributes.includes(fd.right[0])) {
+            derivation.push({operation:'remove-extraneous',attribute:attr,before:[...fd.left],right:[...fd.right],after:reduced});
+            fd.left = reduced; changed = true;
+          }
+        }
+      }
+      for (let i=work.length-1;i>=0;i--) {
+        const fd = work[i], remaining = work.filter((_,j) => j !== i);
+        if (close({...model,dependencies:remaining},fd.left).attributes.includes(fd.right[0])) {
+          derivation.push({operation:'remove-redundant',left:[...fd.left],right:[...fd.right]});
+          work.splice(i,1); changed = true;
+        }
+      }
+    }
+    return freeze({scope:'all-relations-under-declared-fds',dependencies:work.map((fd,i) => ({id:`cover${i+1}`,...fd})),derivation});
+  }
+  function synthesize3NF(model) {
+    requireModel(model);
+    const cover = minimalCover(model), grouped = new Map();
+    for (const fd of cover.dependencies) {
+      const key = JSON.stringify(fd.left);
+      grouped.set(key,ordered(model,[...(grouped.get(key)||[]),...fd.left,...fd.right]));
+    }
+    let fragments = [...grouped.values()].filter((part,i,all) => !all.some((other,j) => i!==j && subset(part,other) && (part.length<other.length || j<i)));
+    const keys = candidateKeys(model);
+    if (!keys.some(key => fragments.some(part => subset(key,part)))) fragments.push([...keys[0]]);
+    // A schema entirely fixed by empty determinants still needs its nonempty relation.
+    if (!fragments.length || fragments.every(part => !part.length)) fragments = [[...model.attributes]];
+    if (fragments.length > limits.fragments) throw new RangeError('Synthesis exceeds the supported fragment limit.');
+    return freeze({fragments,cover,lossless:losslessDecomposition(model,fragments),preservation:dependencyPreservation(model,fragments)});
+  }
+  function decomposeBCNF(model) {
+    requireModel(model);
+    let fragments = [[...model.attributes]];
+    const derivation = [];
+    for (let i=0;i<fragments.length;i++) {
+      const part = fragments[i];
+      const violation = subsets(part).map(left => ({left,closure:close(model,left).attributes.filter(x => part.includes(x))}))
+        .find(fd => fd.closure.length < part.length && fd.closure.some(x => !fd.left.includes(x)));
+      if (!violation) continue;
+      const removed = violation.closure.filter(x => !violation.left.includes(x));
+      const a = violation.closure, b = part.filter(x => !removed.includes(x));
+      derivation.push({before:part,left:violation.left,right:removed,after:[a,b]});
+      fragments.splice(i,1,a,b); i--;
+      if (fragments.length > limits.fragments) throw new RangeError('BCNF decomposition exceeds the supported fragment limit.');
+    }
+    return freeze({fragments,derivation,lossless:losslessDecomposition(model,fragments),preservation:dependencyPreservation(model,fragments)});
+  }
+  function verifyMultivaluedDependency(model,rows,left,right) {
+    requireModel(model);
+    const data = unique(instance(model,rows),model.attributes), x = attributes(model,left,'MVD determinant'), y = attributes(model,right,'MVD dependent');
+    const z = model.attributes.filter(attr => !x.includes(attr) && !y.includes(attr));
+    const keys = new Set(data.map(row => tupleKey(row,model.attributes))), missing = new Map();
+    for (const a of data) for (const b of data) if (x.every(attr => sameValue(a[attr],b[attr]))) {
+      const row = Object.fromEntries(model.attributes.map(attr => [attr,z.includes(attr)?b[attr]:a[attr]]));
+      const key = tupleKey(row,model.attributes);
+      if (!keys.has(key)) missing.set(key,row);
+    }
+    return freeze({scope:'provided-instance-only',satisfies:!missing.size,trivial:subset(y,x)||!z.length,missingCount:missing.size,
+      missing:[...missing.values()].slice(0,limits.violationWitnesses)});
+  }
   globalThis.OracleRelationalDependencyCore = freeze({limits,createModel,closure,entails,candidateKeys,
-    dependencyPreservation,losslessDecomposition,verifyInstance,reconstructInstance});
+    dependencyPreservation,losslessDecomposition,verifyInstance,reconstructInstance,normalForms,minimalCover,synthesize3NF,decomposeBCNF,verifyMultivaluedDependency});
 })();

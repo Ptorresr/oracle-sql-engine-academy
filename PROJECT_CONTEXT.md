@@ -1,5 +1,10 @@
 # Project Context — Oracle SQL & AI Database Engine Academy
 
+## Desarrollo vigente — Expert Release A–I
+
+Rama `feature/oracle-ai-database-academy`, desde main publicado2b8f0aa. [Alcance íntegro](docs/EXPERT_RELEASE_SCOPE.md) y [checkpoint](docs/EXPERT_RELEASE_CHECKPOINT.md) son obligatorios para continuidad. Normalization Visual Studio del bloqueA está integrado localmente;23capítulos en desarrollo, nueve casos/nueve formas y20rutas específicas nuevas.70suites locales. B–I pendientes. La versión pública sigue siendo Master Release de22capítulos. Completar, auditar y abrir un PR consolidado; no hacer merge sin aprobación final.
+
+
 **Estado vigente: Master Release A–H integrado y publicado.** [PR #14](https://github.com/Ptorresr/oracle-sql-engine-academy/pull/14) MERGED mediante squash en `652b36f178e24680c6b57ee4120d2f60847f9203`. GitHub Pages desplegó ese commit y se validó directamente la aplicación pública. 22 capítulos (15 preservados +7), 62 variantes nuevas, 69 rutas nuevas y 19 fuentes Presentation/Inspector. 65/65 suites posteriores al merge y CI correcta. 52 archivos integrados; `feature/academy-master-release` conservada.
 
 **Publicación verificada:**150 archivos runtime HTTP200, idénticos por SHA-256 al squash; controles, rutas, 7 módulos nuevos y 12 fuentes S9, Presentation y challenges sin errores de aplicación registrados. [Modelos y límites](docs/MASTER_RELEASE_MODELS.md), [validación](docs/MASTER_RELEASE_VALIDATION.md), [auditoría](docs/MASTER_RELEASE_PUBLICATION_AUDIT.md). ROWID/índices son sintéticos, no internals físicos Oracle ni un intérprete SQL general. Las secciones anteriores por sprint y checkpoints inferiores son registros históricos.

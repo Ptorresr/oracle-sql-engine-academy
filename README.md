@@ -1,5 +1,8 @@
 # Oracle SQL & AI Database Engine Academy
 
+> **Desarrollo Expert Release:** `feature/oracle-ai-database-academy`. [Alcance A–I](docs/EXPERT_RELEASE_SCOPE.md) · [Checkpoint](docs/EXPERT_RELEASE_CHECKPOINT.md). Normalization Visual Studio está integrado localmente; los bloques restantes siguen en implementación. La URL pública conserva Master Release hasta completar la validación y obtener aprobación final de merge.
+
+
 Academia estática para aprender SQL, planes e internos de Oracle mediante modelos educativos deterministas y gráficos premium interactivos. HTML/CSS/JavaScript/SVG locales, sin dependencias de runtime externas, backend, conexión a Oracle ni ejecución real de SQL/LLM.
 
 La [versión pública](https://ptorresr.github.io/oracle-sql-engine-academy/) incluye **Master Release A–H**, integrado por el [PR #14](https://github.com/Ptorresr/oracle-sql-engine-academy/pull/14), squash `652b36f178e24680c6b57ee4120d2f60847f9203`. Ofrece **22 capítulos**, 62 variantes nuevas, 69 rutas nuevas y 19 fuentes Presentation/Inspector. **65/65 suites Node** locales y en CI. Los 15 capítulos y laboratorios premium de Sprint 9 se conservan.
