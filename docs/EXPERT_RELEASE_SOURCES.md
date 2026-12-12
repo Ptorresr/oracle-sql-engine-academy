@@ -30,3 +30,10 @@ Los scripts se revisaron estáticamente contra estas referencias. No se probaron
 - [26ai UTL_TO_CHUNKS](https://docs.oracle.com/en/database/oracle/oracle-database/26/vecse/utl_to_chunks-dbms_vector_chain.html): firma, metadatos, offsets1-based y límites de `by=words/max=50/split=sentence`. El chunkerJS es distinto.
 - [26ai Hybrid Search](https://docs.oracle.com/en/database/oracle/oracle-database/26/vecse/understand-hybrid-search.html) y [SEARCH](https://docs.oracle.com/en/database/oracle/oracle-database/26/vecse/search.html): ramas,UNION,RRF y normalización de scores. El ejemplo documental usaUNION/RRF; el scoreJS sin normalizar no se equipara al producto.
 - [Autonomous AI Database · SelectAI](https://docs.oracle.com/en-us/iaas/autonomous-database-serverless/doc/select-ai-examples.html): SHOWSQL, perfiles, contexto y acciones. La academia no configura perfiles ni evalúa inferencia. SQL y resultados se verifican estáticamente y con el modelo local; no con una instancia Oracle.
+
+## D — Machine Learning
+
+- [26ai DBMS_DATA_MINING](https://docs.oracle.com/en/database/oracle/oracle-database/26/arpls/DBMS_DATA_MINING.html): funciones, algoritmos, ajustes, privilegios y firmaCREATE_MODEL.
+- [26ai PREDICTION](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/PREDICTION.html): clasificación/regresión/anomalías,USING y codificación0anómalo/1típico.
+- [26ai CLUSTER_ID](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/CLUSTER_ID.html): scoring de un modelo de clustering existente.
+- Ningún algoritmoJS se equipara a su homónimoOracle. Ejemplos estáticos, sin prueba en instancia ni declaración universal de disponibilidad/licencia por edición.

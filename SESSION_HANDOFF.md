@@ -1,5 +1,14 @@
 # Session Handoff — Oracle SQL & AI Database Engine Academy
 
+## Bloque D — implementado localmente (vigente)
+
+Capítulo26 `machine-learning-expert`, cuatro rutas: abandono/clasificación, ventas/regresión, segmentación/k-means y transacciones/anomalías; tres contextos empresariales. Ajuste real de stump/OLS/k-means/z-scoreJS, preparación solo con training, holdout separado, métricas derivadas yNEW-1sin verdad de referencia. ModelosSVG específicos:árbol de umbral, recta/observaciones, scattercentroides y bandaμ±zσ. Flujos/recepción y controles comparten timeline,Inspector yPresentation.
+
+76/76suites locales correctas (dos nuevas deML), log `/tmp/academy-expert-release/block-d-node.txt`. Chrome:7.972checks/1.980posiciones,error0,sin cruces; cuatro variantes×tres casos,24challenges,pasos/reset/velocidad/Pause/Resume/salida-retorno pausado. Tercer segmentoK3:cinco posiciones adicionales/error0. Presentation avanzó y pausó exactamente. Seis vistas375/768/1440×claro/oscuro,sin overflow ni IDs duplicados. Evidencia en sessionStorage `expert-qa-block-d`, `expert-qa-block-d-extra`, `expert-qa-block-d-responsive`. Nueva proyección comprobada:NEW-1no aparece al ajustar modelo y sí tras inferencia; métricas coinciden con el estado. Se corrigió wrap de tokensJSON largos. CapturaML parcial en`/tmp/academy-expert-release/ml-regression.png` (nodecaptureChrome recortó el inicio; no evidencia completa). Repetir captura global conviewport. Reduced motion/visibilidad y QAglobal pendientes.
+
+C guardado en60b3608; A/B preservados. D validado para checkpoint:227JS+2inline correctos,172recursos locales presentes,31archivos protegidosS9 sin cambios y sin indicadores conocidos en el escaneo estático. E–I pendientes; siguienteE:PropertyGraph/Spatial y ampliaciónDuality del caso9. No push/PR parcial ni merge. Alcance íntegro enEXPERT_RELEASE_SCOPE.md. Mantener backup local del progreso para restauración al finalizarQA.
+
+
 ## Bloque C — integrado localmente (vigente)
 
 Capítulo25 `generative-ai-expert`, rutas RAG/Hybrid/SelectAI, tres casos empresariales cada una. Arquitecturas diferenciadas, chunks con offset/procedencia, contexto/prompt/citas y respuesta extractiva simulada; dos ramas con filtro común y RRF verificable; cuatro candidatos SQL con validación limitada de metadatos/política/intención y evaluaciónJS. Rechazos sin resultados, sin LLM ni SQL real. Ver `docs/EXPERT_RELEASE_MODELS.md` y referencias oficiales.

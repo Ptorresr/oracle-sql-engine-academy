@@ -22,6 +22,14 @@ SelectAI tiene tres casos empresariales con metadatos y funciones de evaluación
 
 Los tres laboratorios tienen composiciones propias y un timeline compartido con controles/Presentation/Inspector. Las referencias animadas son lógicas; no se presentan como tráfico de red, embeddings generados ni bloques físicos.
 
+## D — Machine Learning
+
+Cuatro tareas por escenario sintético: abandono (stump binario1D), ventas (OLS1D), segmentación (k-means2D), transacciones (baselinez-score1D). Diez filas por tarea; training4/6filas, resto holdout. Imputación con media de training; clustering estandariza usando desviación poblacional de training (escala1si constante). La partición se define por orden declarado, no se aleatoriza ni optimiza con holdout. Nunca usar las etiquetas de referencia como features de clustering/anomalías.
+
+El stump evalúa umbrales de training y ambos sentidos y minimiza errores con desempate determinista. OLS estima coeficientes con training;X constante produce pendiente0/mediaY. K-means usa puntos alejados, asignaciónL2/medias y hasta12iteraciones; un grupo vacío conserva su centro anterior. No se certifica óptimo global. El baseline ajustaμ/σ;|z|≥umbral marca1=alerta;σ0yvalor diferente genera alerta conzNULL. OraclePREDICTION de anomalías usa0=anómalo/1=típico: la diferencia está visible.
+
+Holdout calcula confusionmatrix/accuracy/precision/recall,MAE/RMSE/R² o distancias cuadráticas/inercia según la tarea. Denominadores vacíos producenNULL. Inercia no es accuracy. NEW-1no tiene target y no forma parte de ninguna métrica. Los charts representan observaciones/modelo; las alertas y la predicción nueva solo se muestran después del evento correspondiente. No se inventan probabilidades ni intervalos de confianza. Estos algoritmosJS no son los algoritmos privados/ajustes deOracleML. SQL26ai es material estático con tablas de prácticas y privilegios como prerrequisitos; no ejecutado. No se aplica a datos privados ni determina resultados sobre personas reales.
+
 ## Pendiente de implementación
 
-BloquesD–I. No hay publicación Expert, validaciónCI niPR consolidado todavía. Mantener limitaciones históricas: cadencia ocasional, indicador Chrome de memoria alta, mediciones locales, móvil físico sin evaluar, certificaciónWCAG exhaustiva y arranque frío offline pendientes.
+BloquesE–I. No hay publicación Expert, validaciónCI niPR consolidado todavía. Mantener limitaciones históricas: cadencia ocasional, indicador Chrome de memoria alta, mediciones locales, móvil físico sin evaluar, certificaciónWCAG exhaustiva y arranque frío offline pendientes.
