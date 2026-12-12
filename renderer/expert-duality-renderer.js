@@ -16,7 +16,7 @@
       if(n.id==='policy')text='Permitido: cantidad WITH UPDATE\nProtegidos:IDs,cliente,nombreproducto,INSERT/DELETE\n'+(f.request?'Solicitud: '+f.request.field+' = '+f.request.value+'\n':'')+(f.reason||'Esperando solicitud');
       return {...n,rows,lines:[],active:event.active.includes(n.id),state:event.absent&&event.target===n.id?'absent':'',expertVisual:{kind:n.kind,text,caption,empty:'Sin referencias recibidas'}};
     });
-    return {timelineKey:t.runKey,title:t.title,subtitle:'Lectura,proyección y cambio autorizado sobre las mismas tablas del caso9 · los trazosPK/FK son relaciones; los conductos transportan referencias.',legendNote:'MODELO LOCAL · SIN SQL / ETAG REALES',bounds:{width:g.width,height:g.height},nodes,routes:g.routes,zones:g.zones,objects:event.moves.map(m=>({...m,routeId:m.source+'--'+m.target,progress:p,hide:p===1})),event,state,output:state.output,logicalRelations:true,optimizeIdleRoutes:true,phase:event.label,detail:event.explanation,limit:t.limit};
+    return {timelineKey:t.runKey,inspectorRows:tables.flatMap(table=>table.rows.map(row=>({id:row.id,containerId:table.name,...row.values}))),title:t.title,subtitle:'Lectura,proyección y cambio autorizado sobre las mismas tablas del caso9 · los trazosPK/FK son relaciones; los conductos transportan referencias.',legendNote:'MODELO LOCAL · SIN SQL / ETAG REALES',bounds:{width:g.width,height:g.height},nodes,routes:g.routes,zones:g.zones,objects:event.moves.map(m=>({...m,routeId:m.source+'--'+m.target,progress:p,hide:p===1})),event,state,output:state.output,logicalRelations:true,optimizeIdleRoutes:true,phase:event.label,detail:event.explanation,limit:t.limit};
   }
   globalThis.OracleExpertDualityRenderer=Object.freeze({geometry,project});
 })();
