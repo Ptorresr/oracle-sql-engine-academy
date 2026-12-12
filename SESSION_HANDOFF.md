@@ -1,5 +1,10 @@
 # Session Handoff — Oracle SQL & AI Database Engine Academy
 
+## Expert Release — alcance recuperado y persistido (11-12-2026)
+
+El usuario proporcionó la especificación completa A–I, nueve formas/etapas y nueve casos. Está guardada íntegramente en [docs/EXPERT_RELEASE_SCOPE.md](docs/EXPERT_RELEASE_SCOPE.md); lectura obligatoria junto con el checkpoint. La falta de alcance del registro anterior está resuelta. No volver a solicitar esta información. Continuar desde `5cb8d05`, empezando por Normalization Visual Studio y luego B–I. Commits incrementales autorizados; push/PR consolidado al completar, sin merge final.
+
+
 ## Expert Release — checkpoint vigente (11-12-2026)
 
 Solicitud actual autoriza implementar Complete AI, Data Modeling & Database Expert Release A–I, commits incrementales y, al completar, push/PR consolidado. **No autoriza merge.** Sustituye la instrucción histórica de no iniciar módulos del Master Release cerrado.

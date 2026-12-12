@@ -2,6 +2,8 @@
 
 ## Objetivo y alcance
 
+Durante Expert Release, leer obligatoriamente `docs/EXPERT_RELEASE_SCOPE.md` y `docs/EXPERT_RELEASE_CHECKPOINT.md` antes de implementar o solicitar información de alcance. La especificación A–I y los nueve casos están preservados íntegramente allí; continuar desde el checkpoint sin volver a pedirlos.
+
 Este repositorio publica una academia estática en GitHub Pages para aprender Oracle SQL, optimización y componentes internos de Oracle AI Database. La experiencia actual en `index.html` es una demo educativa funcional; conservarla y extenderla de forma incremental. No implementar conexiones a Oracle Database, LLMs ni nuevas simulaciones sin una historia aceptada en el roadmap.
 
 ## Arquitectura acordada

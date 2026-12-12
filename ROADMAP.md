@@ -1,5 +1,24 @@
 # Roadmap — Oracle SQL & AI Database Engine Academy
 
+## Expert Release A–I — implementación autorizada vigente
+
+Fuente completa: [EXPERT_RELEASE_SCOPE.md](docs/EXPERT_RELEASE_SCOPE.md). Rama `feature/oracle-ai-database-academy`, base publicada `2b8f0aa`. Preservar commits `b48872b` y `5cb8d05`. Publicar un PR consolidado al completar; merge requiere autorización final.
+
+| Bloque | Alcance aceptado | Estado |
+| --- | --- | --- |
+| A | Diseño relacional, núcleo formal, nueve formas/etapas y nueve casos, Normalization Visual Studio y SQL | En implementación |
+| B | Embeddings, búsqueda exacta/aproximada, HNSW e IVF | Pendiente |
+| C | RAG, Hybrid Search y Select AI | Pendiente |
+| D | Clasificación, regresión, clustering y anomalías | Pendiente |
+| E | Property Graph, Spatial y JSON Relational Duality | Pendiente |
+| F | Blockchain Tables e Immutable Tables | Pendiente |
+| G | Agentic Applications y simulador MCP local | Pendiente |
+| H | Transacciones, REDO, particiones, MV, Data Guard, GoldenGate, RAC y Exadata | Pendiente |
+| I | Áreas del catálogo, ocho Learning Paths, integración y validación global | Pendiente |
+
+Consultar [checkpoint](docs/EXPERT_RELEASE_CHECKPOINT.md) para resultados y siguiente paso exacto. Las secciones siguientes registran releases previos.
+
+
 ## Principios de entrega
 
 Cada sprint conserva la experiencia previa, entrega valor visible en GitHub Pages y no presenta métricas educativas como telemetría real. Las historias de simulación se aceptan solo si el modelo determinista, el contenido y las vistas sincronizadas están definidos antes del renderizado.

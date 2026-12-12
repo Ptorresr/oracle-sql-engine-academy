@@ -1,5 +1,10 @@
 # Oracle AI Database Academy — checkpoint de implementación
 
+## Checkpoint vigente — alcance recibido (11-12-2026)
+
+La especificación completa está preservada sin cambios en [EXPERT_RELEASE_SCOPE.md](EXPERT_RELEASE_SCOPE.md). Se verificaron los nueve bloques, nueve etapas/formas y nueve casos. El impedimento de información descrito más abajo está resuelto; ese texto queda como registro histórico. Se preservan `b48872b` y `5cb8d05`. Implementación actual: bloque A, Normalization Visual Studio, con ampliación formal y casos aprobados. B–I pendientes. No hay push/PR de esta rama todavía. Siguiente paso: clasificador formal, cobertura mínima, síntesis 3NF/BCNF y contratos de datos de los nueve casos.
+
+
 Fecha: 11-12-2026. Rama: `feature/oracle-ai-database-academy`. Base verificada por fetch: `2b8f0aad2b6ce3c54424d2e9dcbc522a880d99eb`.
 
 ## Estado real
