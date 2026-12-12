@@ -62,6 +62,12 @@ Agente basado en reglas: plan fijo, política seleccionada por caso (sin score i
 
 MCP fijado a especificación2025-11-25. Gate local,noOAuth;sin conexiones. Negociación/capacidades,notificación initialized sinid,descubrimiento y operación por tools/resources/prompts. Solicitudes y respuestas id1/2/3,identidad visual messageId separada. Método desconocido -32601;fallo de herramienta result.isError. El host sigue siendo responsable de consentimiento y contexto. No se implementa todo el protocolo,transporte,seguridad,sampling,cancelación oservidor productivo. Guía de presentación estática local complementa aldashboard integrado; sin telemetría o librerías adicionales.
 
+## H.1 / H.2 — Transactions / REDO & Recovery
+
+Dos sesiones/dos filas conREAD COMMITTED,imágenesUNDO,versiones privadas,bloqueos,esperas ySCNeducativos. COMMITpublica ambos cambios;ROLLBACKrevierte;SAVEPOINTmantiene el cambio previo yel ejemplo termina conrollbackcompleto. LecturaBduranteA usa versión comprometida anterior;la siguiente sentencia después deCOMMITve nuevos valores. Espera deescritura no impide lectura ordinaria. Deadlock rechaza sentenciaBsin deshacer su trabajo previo;la aplicación haceROLLBACKdeB,liberarecursos yAcontinúa. Latch/mutex es representación conceptual separada,no rowlock ni scheduler.
+
+REDOconLSNlocal:TX1confirmado yTX2no confirmado. LGWRpersiste cambio/COMMITantes delack;datafileno necesita actualizarse. Checkpoint escribe ambosbuffers trasREDOdurable;no confirmaTX2. Fallo deinstancia pierdeRAM;rollforwardreaplicaTX1/TX2,UNDOdeshaceTX2. Se suponeUNDOrecuperable/persistente yse omite detalle de sus propias escrituras. Sinmediarecovery,archivelog,temporizaciónni métricasOracle.
+
 ## Pendiente de implementación
 
-BloquesH–I. No hay publicación Expert, validaciónCI niPR consolidado todavía. Mantener limitaciones históricas: cadencia ocasional, indicador Chrome de memoria alta, mediciones locales, móvil físico sin evaluar, certificaciónWCAG exhaustiva y arranque frío offline pendientes.
+H.3–H.8 e I. No hay publicación Expert, validaciónCI niPR consolidado todavía. Mantener limitaciones históricas: cadencia ocasional, indicador Chrome de memoria alta, mediciones locales, móvil físico sin evaluar, certificaciónWCAG exhaustiva y arranque frío offline pendientes.

@@ -69,3 +69,10 @@ Los scripts se revisaron estáticamente contra estas referencias. No se probaron
 - [Oracle · Getting Started Select AI Agent](https://docs.oracle.com/en-us/iaas/autonomous-database-serverless/doc/getting-started-select-ai-agent.html): DBMS_CLOUD_AI_AGENT con agentes,herramientas,tareas y equipos;revisar prerrequisitos. No se ejecuta.
 - [Capability matrix](https://docs.oracle.com/en/database/oracle/oracle-database/26/saicm/index.html): disponibilidad por versión/servicio,no universal.
 - MCP2025-11-25:[arquitectura](https://modelcontextprotocol.io/specification/2025-11-25/architecture),[tools](https://modelcontextprotocol.io/specification/2025-11-25/server/tools),[resources](https://modelcontextprotocol.io/specification/2025-11-25/server/resources),[prompts](https://modelcontextprotocol.io/specification/2025-11-25/server/prompts),[autorización](https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization). Versión fijada como contrato educativo,sin afirmarla última revisión.
+
+## H.1 / H.2 — Concurrencia y recuperación
+
+- [26ai Transactions](https://docs.oracle.com/en/database/oracle/oracle-database/26/cncpt/transactions.html):ACID,COMMIT,ROLLBACK,SAVEPOINTy sentencia frente a transacción.
+- [26ai Data concurrency and consistency](https://docs.oracle.com/en/database/oracle/oracle-database/26/cncpt/data-concurrency-and-consistency.html):lectura consistente,bloqueos,deadlocks,latches/mutexes.
+- [26ai Process architecture](https://docs.oracle.com/en/database/oracle/oracle-database/26/cncpt/process-architecture.html):LGWR/DBWn ywrite-ahead logging.
+- [26ai Instance recovery](https://docs.oracle.com/en/database/oracle/oracle-database/26/cncpt/oracle-database-instance.html):checkpoint,rollforward/rollback. SQL estático ymodelo local,no probado eninstancia.

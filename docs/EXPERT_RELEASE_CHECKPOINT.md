@@ -1,5 +1,11 @@
 # Oracle AI Database Academy — checkpoint de implementación
 
+## H.1 / H.2 — integrados localmente; H.3–H.8 e I pendientes (vigente)
+
+G guardado en17e3ddd. Capítulos32transactions-expert(7variantes:COMMIT,ROLLBACK,SAVEPOINT,MVCC,locks,deadlock,latch/mutexconceptual) y33redo-expert(COMMIT,checkpoint,recovery),tres datasets empresariales sintéticos. Modelos específicos de versiones privadas/comprometidas,UNDO,esperas,ciclo ysentencia rechazada,decisión de rollback de aplicación. REDOse persiste antes deCOMMITack/DBWR;datafile puede conservar valoranterior;DBWRpuede escribir no confirmadas;recovery reaplica ambasTXy deshaceTX2sinCOMMIT. UNDOse supone persistente enrecovery;se omiten sus escrituras físicas detalladas. SCN/LSNdiscretos,nointernals reales.
+
+89/89 suites locales. ChromeH1:3.628checks/885posiciones;H2:2.440checks/600posiciones;amboserror0/sincruces ycontroles/identidad/ciclo devida. Doce vistas375/768/1440×claro/oscuro sin overflow/IDsduplicados. Capturas reales completas inspeccionadas transactions-deadlock.png yredo-recovery.png fuera delrepo. Reduced/Presentation/visibilidad se repiten globalmente. Sharedhelpers nuevos database-expert-core/scene/components reutilizanúnicoS.builder/controlador,rutas cacheadas;arquitecturasinteriores propias. No push/PR parcial. FaltaimplementarH.3partitioning,H.4MV(incluirLPCToficialmente documentado),H.5DG,H.6GG,H.7RAC,H.8Exadata eI14áreas/8paths/QA/CI/PRsinmerge. No pedir másaprobaciones. Backup progresooriginal sigue ensessionStorageexpert-qa-storage-backup hasta cierreQA.
+
 ## Bloque G — integrado localmente; H–I pendientes (vigente)
 
 F guardado en59dce45. G añade capítulo31 agentic-applications-expert, tres variantes (workflow,authorization,mcp),tres casos sintéticos y guía docs/academy-agent-presenter.html. Agentes con objetivo/plan/KB/vector/SQL/validación/respuesta, errores prefijados y doble gate persona+permiso. MCP2025-11-25 local con initialize/capabilities/initialized/list/call/read/get, IDs correlacionados, errores de protocolo y herramienta diferenciados. SinLLM,red,SQLreal oMCPexterno. Skill oracle-ai-agents aplicada solo en patrones compatibles; no beacon/telemetría,Chart.js ni cifras inventadas por restricciones superiores del usuario. Referencias oficiales contradicen APIs antiguas de la skill: se documenta DBMS_CLOUD_AI_AGENT, sin inventar CREATE_AGENT_PROFILE.
