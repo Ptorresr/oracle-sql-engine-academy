@@ -63,3 +63,9 @@ Los scripts se revisaron estáticamente contra estas referencias. No se probaron
 
 - [26ai Managing Tables](https://docs.oracle.com/en/database/oracle/oracle-database/26/admin/managing-tables.html): capítulos Immutable/Blockchain, retención, versiones, restricciones y borrado de expiradas mediante paquetes con privilegios; anclas/digests y límites ante recuperación. SQL de referencia v1 y SHA2_512, distinto del modelo.
 - [26ai Tables and Table Clusters](https://docs.oracle.com/en/database/oracle/oracle-database/26/cncpt/tables-and-table-clusters.html): tablas protegidas e integridad; no sustituyen veracidad de datos ni revisión de seguridad.
+
+## G — Agentic Applications / MCP
+
+- [Oracle · Getting Started Select AI Agent](https://docs.oracle.com/en-us/iaas/autonomous-database-serverless/doc/getting-started-select-ai-agent.html): DBMS_CLOUD_AI_AGENT con agentes,herramientas,tareas y equipos;revisar prerrequisitos. No se ejecuta.
+- [Capability matrix](https://docs.oracle.com/en/database/oracle/oracle-database/26/saicm/index.html): disponibilidad por versión/servicio,no universal.
+- MCP2025-11-25:[arquitectura](https://modelcontextprotocol.io/specification/2025-11-25/architecture),[tools](https://modelcontextprotocol.io/specification/2025-11-25/server/tools),[resources](https://modelcontextprotocol.io/specification/2025-11-25/server/resources),[prompts](https://modelcontextprotocol.io/specification/2025-11-25/server/prompts),[autorización](https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization). Versión fijada como contrato educativo,sin afirmarla última revisión.

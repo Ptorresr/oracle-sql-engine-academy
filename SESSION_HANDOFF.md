@@ -1,5 +1,13 @@
 # Session Handoff — Oracle SQL & AI Database Engine Academy
 
+## Bloque G — integrado localmente; H–I pendientes (vigente)
+
+F guardado en59dce45. G añade capítulo31 agentic-applications-expert, tres variantes (workflow,authorization,mcp),tres casos sintéticos y guía docs/academy-agent-presenter.html. Agentes con objetivo/plan/KB/vector/SQL/validación/respuesta, errores prefijados y doble gate persona+permiso. MCP2025-11-25 local con initialize/capabilities/initialized/list/call/read/get, IDs correlacionados, errores de protocolo y herramienta diferenciados. SinLLM,red,SQLreal oMCPexterno. Skill oracle-ai-agents aplicada solo en patrones compatibles; no beacon/telemetría,Chart.js ni cifras inventadas por restricciones superiores del usuario. Referencias oficiales contradicen APIs antiguas de la skill: se documenta DBMS_CLOUD_AI_AGENT, sin inventar CREATE_AGENT_PROFILE.
+
+Chrome real:1.780checks/435posiciones,error0,sin cruces;9combinaciones,18challenges y controles/ciclo de vida. Seis vistas375/768/1440×claro/oscuro sin overflow ni IDsduplicados. Captura completa inspeccionada agentic-workflow.png fuera del repo. Test específico detectó y corrigió colisión entre ID interno del mensaje y JSON-RPC: messageId separado;initialized no llevaid. Repetir web tras este fix en QAglobal; geometría intacta. Nuevas pruebas exploran todas decisiones/permisos/errores y capacidades. Ver log block-g-node.txt para conteo final. G listo para checkpoint tras auditoría estática; no push/PR parcial.
+
+H siguiente: ocho áreas aceptadas, con modelos y composiciones distintas para transacciones/REDO/particiones/MV/DataGuard/GoldenGate/RAC/Exadata. Icatálogo14áreas/8learningpaths yvalidación integral/CI/evidencias/pushPR,sinmerge. Backup progreso original permanece en sessionStorage expert-qa-storage-backup hasta terminar QA. Alcance completo enEXPERT_RELEASE_SCOPE.md. Aplicación local8765 pausada1×. Los checkpoints inferiores son históricos.
+
 ## Bloque F — integrado localmente; G–I pendientes (vigente)
 
 A–F funcionales en la rama Expert; público sigue Master de 22 capítulos. F es capítulo30 `data-integrity-expert`, tres variantes blockchain/immutable/comparison y tres datasets sintéticos (AML, comercio, operaciones). SHA-256 propio contrastado con Nodecrypto; cadena por registro, verificación de contenido/enlaces/secuencia y ancla previa. Rehash puede restaurar integridad interna pero falla frente al ancla. Oracle usa SHA2-512/formato distinto. Retención discreta edad>16/30, días10/40; UPDATE protegido y purga educativa de expiradas con auditoría local. Comparación conserva IDs por instancia y procedencia común. Ninguna conexión, SQL real o certificación de seguridad.

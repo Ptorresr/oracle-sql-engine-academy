@@ -56,6 +56,12 @@ Tres casos sintéticos: AML, comercio y operaciones; cuatro registros por caso. 
 
 La retención usa reloj discreto día10/40 y edad estrictamente mayor a16/30; no certifica límites timestamp reales. UPDATE convencional permitido, protegido denegado. Purga del lote solo elimina expiradas en protegidas, suponiendo privilegio educativo y dejando auditoría local. Blockchain individual conserva el lote para verificar y muestra elegibilidad sin purgar. Comparación utiliza instancias regular/immutable/chain con IDs separados y procedencia compartida; evita mezclar versiones en Inspector. Oracle impone requisitos de versión/COMPATIBLE/privilegios, retención y APIs; backup/recovery y reloj siguen siendo relevantes. SQL estático Blockchain VERSION v1, SHA2_512, NO DROP40 y NO DELETE16/30; no ejecutado.
 
+## G — Agentic Applications / MCP
+
+Agente basado en reglas: plan fijo, política seleccionada por caso (sin score inventado),consulta de un registro de catálogo,evidencia y validación. Pending/reject impiden acción;approve exige además write. Errores de herramienta/validación bloquean la propuesta. La acción registra solo una revisión local,no pagos ni decisiones sobre personas. Traza de reglas explícita,no pensamiento privado/inferencia deLLM. SelectAI Agent real administra agentes,herramientas,tareas/equipos medianteDBMS_CLOUD_AI_AGENT; requisitos y flujos de datos dependen de perfil/versión/servicio. No se promete cero egreso.
+
+MCP fijado a especificación2025-11-25. Gate local,noOAuth;sin conexiones. Negociación/capacidades,notificación initialized sinid,descubrimiento y operación por tools/resources/prompts. Solicitudes y respuestas id1/2/3,identidad visual messageId separada. Método desconocido -32601;fallo de herramienta result.isError. El host sigue siendo responsable de consentimiento y contexto. No se implementa todo el protocolo,transporte,seguridad,sampling,cancelación oservidor productivo. Guía de presentación estática local complementa aldashboard integrado; sin telemetría o librerías adicionales.
+
 ## Pendiente de implementación
 
-BloquesG–I. No hay publicación Expert, validaciónCI niPR consolidado todavía. Mantener limitaciones históricas: cadencia ocasional, indicador Chrome de memoria alta, mediciones locales, móvil físico sin evaluar, certificaciónWCAG exhaustiva y arranque frío offline pendientes.
+BloquesH–I. No hay publicación Expert, validaciónCI niPR consolidado todavía. Mantener limitaciones históricas: cadencia ocasional, indicador Chrome de memoria alta, mediciones locales, móvil físico sin evaluar, certificaciónWCAG exhaustiva y arranque frío offline pendientes.

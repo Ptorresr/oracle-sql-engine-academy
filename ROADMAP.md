@@ -12,7 +12,7 @@ Fuente completa: [EXPERT_RELEASE_SCOPE.md](docs/EXPERT_RELEASE_SCOPE.md). Rama `
 | D | Clasificación, regresión, clustering y anomalías | Implementado localmente; auditoría global pendiente |
 | E | Property Graph, Spatial y JSON Relational Duality | Graph/Spatial/Duality implementados localmente; auditoría global pendiente |
 | F | Blockchain Tables e Immutable Tables | Implementado localmente; auditoría global pendiente |
-| G | Agentic Applications y simulador MCP local | Pendiente |
+| G | Agentic Applications y simulador MCP local | Implementado localmente; auditoría global pendiente |
 | H | Transacciones, REDO, particiones, MV, Data Guard, GoldenGate, RAC y Exadata | Pendiente |
 | I | Áreas del catálogo, ocho Learning Paths, integración y validación global | Pendiente |
 

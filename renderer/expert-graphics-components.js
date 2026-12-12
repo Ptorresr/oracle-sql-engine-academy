@@ -79,11 +79,24 @@
     (n.rows||[]).slice(0,Math.floor((h-offset-30)/step)).forEach((row,i)=>{const yy=y+offset+i*step,col=row.received?G.colors.received:c;svg+=`<g data-premium-item="${e(row.id)}" data-item-type="ledger-row" data-row-id="${e(row.rowId||row.id)}"><title>${e((row.sourceId||row.id)+' · '+row.amount+(row.hash?' · '+row.hash:''))}</title><path d="M${x+20} ${yy-6}l9-7h${w-58}l-9 7Z" fill="#315c77"/><rect x="${x+20}" y="${yy-6}" width="${w-58}" height="${hashed?76:48}" rx="5" fill="#09283c" stroke="${col}"/>${text(x+31,yy+17,(row.sourceId||row.id)+' · '+row.amount+' · día'+row.createdDay,col,16)}${hashed?text(x+31,yy+42,'H: '+String(row.hash||'').slice(0,26),'#bbdfed',12)+text(x+31,yy+61,'PREV: '+String(row.previous||'').slice(0,23),'#83b3cd',11):''}</g>`;});
     if(!(n.rows||[]).length)svg+=text(x+20,y+offset+30,v.empty,G.colors.idle,16);return svg;
   }
+  function agenticContent(n){
+    const {x,y,w,h}=n,v=n.expertVisual,c=n.active?G.colors.transit:G.colors.available;let svg='';
+    if(v.kind==='agent-control'){
+      svg+=`<path d="M${x+35} ${y+83}l24-15h${w-118}l24 15v95l-24 15H${x+59}l-24-15Z" fill="#15394f" stroke="${c}" stroke-width="2"/>`+text(x+w/2,y+115,'LOCAL POLICY CORE',c,23,'text-anchor="middle"')+text(x+w/2,y+150,'NO LLM · NO CADENA DE PENSAMIENTO','#bde6f7',15,'text-anchor="middle"');
+      (v.plan||[]).forEach((line,i)=>{const yy=y+230+i*31;svg+=`<rect x="${x+25}" y="${yy-19}" width="${w-50}" height="25" rx="4" fill="#0c2b40" stroke="#497a96"/>`+text(x+38,yy,(i+1)+' · '+line,'#bde6f7',15);});
+      (v.trace||[]).slice(-5).forEach((line,i)=>{svg+=text(x+25,y+h-146+i*24,short(line,Math.floor((w-50)/7)),line.startsWith('ANSWER')?G.colors.received:c,13);});
+    }else{
+      ['TOOLS · ACCIONES','RESOURCES · URI','PROMPTS · PLANTILLAS'].forEach((line,i)=>{const yy=y+100+i*65;svg+=`<path d="M${x+25} ${yy-12}l12-8h${w-74}l-12 8Z" fill="#315f79"/><rect x="${x+25}" y="${yy-12}" width="${w-62}" height="45" rx="4" fill="#0c2d41" stroke="${c}"/>`+text(x+42,yy+15,line,c,18);});
+      svg+=text(x+25,y+330,'JSON-RPC · ÚLTIMO MENSAJE','#bde6f7',15);const json=JSON.stringify(v.lastMessage||{state:'await initialize'},null,2).split('\n');json.slice(0,8).forEach((line,i)=>{svg+=text(x+25,y+365+i*23,short(line,Math.floor((w-50)/7)),'#a8d9ec',13);});
+    }
+    return svg;
+  }
   function content(id,n){
     if(!n.expertVisual)return oldContent?.(id,n)??null;
     const v=n.expertVisual,{x,y,w,h}=n,rows=n.rows||[],color=n.state==='absent'?G.colors.absent:n.active?G.colors.transit:G.colors.available;
     let svg=`<g data-expert-interior="${e(v.kind)}">`;
-    if(['hash-record','hash-alu','hash-anchor','hash-verifier','integrity-policy','integrity-guard','ledger-input','ledger-regular','integrity-vault','ledger-chain'].includes(v.kind)){svg+=integrityContent(n);
+    if(['agent-control','mcp-server'].includes(v.kind)){svg+=agenticContent(n);
+    }else if(['hash-record','hash-alu','hash-anchor','hash-verifier','integrity-policy','integrity-guard','ledger-input','ledger-regular','integrity-vault','ledger-chain'].includes(v.kind)){svg+=integrityContent(n);
     }else if(v.kind==='spatial-map'||v.kind==='spatial-alu'){svg+=spatialContent(id,n);
     }else if(['ml-classification','ml-regression','ml-clustering','ml-anomaly','ml-metrics'].includes(v.kind)){svg+=mlContent(n);
     }else if(v.kind==='vector-register'){
