@@ -59,5 +59,22 @@
     location.hash='vector-expert-ivf';await OracleExpertRelease.route();check(api.mount.paths.size>0&&!api.getState().playing,'Scene rebuilt paused');
     api.reset();api.setSpeed(1);return {assertions:assertions.length,failures:[...failures],positions,maxError,obstacles:obstacles.slice(0,20),obstacleCount:obstacles.length};
   }
-  globalThis.OracleExpertBrowserQa=Object.freeze({normalization,vector});
+  async function domain(id){
+    const meta=oracleExpertReleaseCatalog.active().find(m=>m.id===id),result={id,assertions:0,failures:[],positions:0,maxError:0,obstacles:[]},verify=(ok,label)=>{result.assertions++;if(!ok)result.failures.push(label);};
+    location.hash=meta.variants[0].route;await OracleExpertRelease.route();const entry=OracleExpertRelease.get(id),api=entry.api;
+    for(const variant of meta.variants){location.hash=variant.route;await OracleExpertRelease.route();
+      for(const scenario of globalThis[meta.datasets]){api.setScenario(scenario.id);entry.refresh();const t=api.getTimeline();
+        for(let i=0;i<t.events.length;i++)if(t.events[i].moves.length){api.select(i);for(const p of [0,.25,.5,.75,1]){api.setVisualProgress(p);const v=api.getState().view;
+          for(const o of v.objects){const path=api.mount.paths.get(o.routeId),pt=path.getPointAtLength(path.getTotalLength()*(o.direction==='reverse'?1-p:p)),el=api.root.querySelector(`[data-moving-id="${CSS.escape(o.id)}"]`),m=el.transform.baseVal.consolidate().matrix,error=Math.hypot(m.e-pt.x,m.f-pt.y);result.positions++;result.maxError=Math.max(result.maxError,error);verify(error<.001,`${scenario.id}/${variant.id}/${i}/${p}: centre`);verify(path.getAttribute('d')===v.routes.find(r=>r.id===o.routeId).d,'Authored and visible geometry');verify((el.style.visibility==='hidden')===(p===1),'Receipt visibility');}
+          verify(JSON.stringify(v.state)===JSON.stringify(OracleSqlSemanticCore.stateAt(t,i,p)),'Single timeline snapshot');
+        }}
+        const v=api.getState().view;for(const r of v.routes){const path=api.mount.paths.get(r.id);for(let i=1;i<100;i++){const pt=path.getPointAtLength(path.getTotalLength()*i/100);for(const n of v.nodes.filter(n=>![r.sourceNode,r.targetNode].includes(n.id))){if(pt.x>n.x&&pt.x<n.x+n.w+28&&pt.y>n.y-28&&pt.y<n.y+n.h)result.obstacles.push({variant:variant.id,route:r.id,node:n.id});}}}
+        api.reset();api.next();const next=api.getState().index;api.previous();verify(api.getState().index===next-1,'Previous/Next/Reset');api.setSpeed(4);verify(api.getState().speed===4,'Speed');api.setSpeed(1);
+        for(let i=0;i<t.challenge.length;i++){api.root.querySelector(`[data-domain-answer="${i}"]`).value=t.challenge[i].answer;api.root.querySelector(`[data-domain-check="${i}"]`).click();verify(api.root.querySelector(`[data-domain-feedback="${i}"]`).textContent.startsWith('Correcto'),'Challenge');}
+      }
+    }
+    verify(!result.obstacles.length,'Paths avoid third component depth');api.select(api.getTimeline().events.findIndex(e=>e.moves.length));api.setVisualProgress(.2);api.play();await until(()=>api.getState().progress>.2,'Domain Play');api.pause();const paused=api.getState().progress;await frame();await frame();verify(api.getState().progress===paused,'Exact Pause');api.play();await until(()=>api.getState().progress>paused,'Domain Resume');api.pause();
+    const index=api.getState().index,progress=api.getState().progress;location.hash='que';await OracleExpertRelease.route();verify(!api.getState().playing&&!api.mount.paths.size,'Inactive playback and SVG released');location.hash=meta.variants.at(-1).route;await OracleExpertRelease.route();verify(api.getState().index===index&&api.getState().progress===progress&&!api.getState().playing,'Return preserves paused state');api.reset();api.setSpeed(1);return result;
+  }
+  globalThis.OracleExpertBrowserQa=Object.freeze({normalization,vector,domain});
 })();

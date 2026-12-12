@@ -8,7 +8,7 @@ Fuente completa: [EXPERT_RELEASE_SCOPE.md](docs/EXPERT_RELEASE_SCOPE.md). Rama `
 | --- | --- | --- |
 | A | Diseño relacional, núcleo formal, nueve formas/etapas y nueve casos, Normalization Visual Studio y SQL | Implementado localmente; auditoría global pendiente |
 | B | Embeddings, búsqueda exacta/aproximada, HNSW e IVF | Implementado localmente; auditoría global pendiente |
-| C | RAG, Hybrid Search y Select AI | Pendiente |
+| C | RAG, Hybrid Search y Select AI | Implementado localmente; auditoría global pendiente |
 | D | Clasificación, regresión, clustering y anomalías | Pendiente |
 | E | Property Graph, Spatial y JSON Relational Duality | Pendiente |
 | F | Blockchain Tables e Immutable Tables | Pendiente |

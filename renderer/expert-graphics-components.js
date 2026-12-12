@@ -20,6 +20,16 @@
     }else if(v.kind==='graph-node'){
       svg+=text(x+16,y+79,v.distance===undefined?'VECTOR · '+v.docId:'d = '+v.distance.toFixed(4),color,12);
       if(v.query)svg+=`<g data-premium-item="query-key" data-item-type="search-key"><title>QUERY · misma consulta en este nodo</title><path d="M${x+w-40} ${y+5}l10-7 10 7-10 7Z" fill="#ffc857"/>`+text(x+w-30,y+27,'Q',G.colors.transit,10,'text-anchor="middle"')+'</g>';
+    }else if(['document-reader','chunker','chunk-vector','sql-terminal','validation'].includes(v.kind)){
+      const raw=v.text||rows.at(-1)?.text||'',maxChars=Math.max(18,Math.floor((w-45)/7)),lines=[];
+      for(const paragraph of String(raw).split('\n')){let line='';for(const word of paragraph.split(/\s+/)){if((line+' '+word).trim().length>maxChars&&line){lines.push(line);line='';}line=(line+' '+word).trim();}lines.push(line);}
+      const maxLines=Math.max(1,Math.floor((h-125)/22));
+      svg+=text(x+20,y+80,v.caption||({'chunker':'CHUNKING · PUNTUACIÓN LOCAL','chunk-vector':'VECTOR SINTÉTICO HEREDADO','sql-terminal':'CANDIDATO · NO EJECUTADO','validation':'METADATOS / INTENCIÓN / POLÍTICA'}[v.kind]||'CONTENIDO DEL EVENTO'),color,11);
+      lines.slice(0,maxLines).forEach((line,i)=>{svg+=text(x+20,y+108+i*22,line,n.state==='absent'?G.colors.absent:'#c7e9fa',13,v.kind==='sql-terminal'?'font-family="monospace"':'');});
+      if(lines.length>maxLines)svg+=text(x+20,y+h-22,'Texto completo en Internals / Developer',G.colors.idle,11);
+      if(!raw&&!rows.length)svg+=text(x+20,y+115,v.empty||'Esperando contenido',G.colors.idle,12);
+      if(v.kind==='chunk-vector'&&rows.at(-1)?.vector)svg+=text(x+20,y+h-30,'['+rows.at(-1).vector.join(', ')+']',G.colors.received,16);
+      rows.slice(-1).forEach(row=>{svg+=`<g data-premium-item="${e(row.id)}" data-item-type="${e(row.type||'document-reference')}" data-row-id="${e(row.id)}"><title>${e(row.label||row.id)}</title><path d="M${x+w-50} ${y+h-52}l14-8 14 8-14 8Z" fill="#67b1ce"/><path d="M${x+w-50} ${y+h-52}v19l14 8v-19Z" fill="#215f7a"/><path d="M${x+w-36} ${y+h-44}l14-8v19l-14 8Z" fill="${n.state==='absent'?G.colors.absent:G.colors.received}"/></g>`;});
     }else{
       if(v.caption)svg+=text(x+20,y+79,short(v.caption,Math.floor((w-40)/7)),color,12);
       const offset=v.caption?103:82,max=Math.max(0,Math.floor((h-offset-26)/27));

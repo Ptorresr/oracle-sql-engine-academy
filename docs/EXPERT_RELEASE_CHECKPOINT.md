@@ -1,5 +1,14 @@
 # Oracle AI Database Academy — checkpoint de implementación
 
+## Bloque C — integrado localmente (vigente)
+
+Capítulo25 `generative-ai-expert`, rutas RAG/Hybrid/SelectAI, tres casos empresariales cada una. Arquitecturas diferenciadas, chunks con offset/procedencia, contexto/prompt/citas y respuesta extractiva simulada; dos ramas con filtro común y RRF verificable; cuatro candidatos SQL con validación limitada de metadatos/política/intención y evaluaciónJS. Rechazos sin resultados, sin LLM ni SQL real. Ver `docs/EXPERT_RELEASE_MODELS.md` y referencias oficiales.
+
+74/74 suites Node locales. Chrome:6.500 comprobaciones,1.615posiciones/error0,ningún cruce por terceros, nueve combinaciones variante/escenario,18challenges, pasos/Reset/velocidad/selección/Pause/Resume/salida-retorno pausado y liberaciónSVG. Los tres candidatos incorrectos se detienen en SQL_REJECTED sin output. Seis vistas375/768/1440×claro/oscuro sin overflow niIDs duplicados. QA en sessionStorage `expert-qa-block-c`, `expert-qa-block-c-sql`, `expert-qa-block-c-responsive`; captura real de la preparación/transferencia en `/tmp/academy-expert-release/generative-rag-transfer.png` (vista parcial, no todo el canvas de1900unidades). Reduced motion/Presentation/ocultación deC pendientes de ronda global; B ya los comprobó.
+
+A en c8b4ff7, B en6d7f353. C listo para checkpoint; D–I pendientes. No push/PR parcial, main/publicación intactos. Siguiente trabajo exacto:D, cuatro modelosML deterministas con entrenamiento/validación/inferencia y composiciones propias. Conservar backup de progreso `expert-qa-storage-backup` para restaurar al terminar toda la auditoría. No pedir nuevamente alcance ni aprobaciones intermedias.
+
+
 ## Bloque B — implementado localmente
 
 Capítulo24 `vector-search-expert`, cinco rutas de embeddings/exact/HNSW/IVF/comparación, tres corpora sintéticos de ocho documentos. Tres arquitecturas específicas; capas y aristas de búsqueda, centroides/membresías, ALU de distancias, ranking y recepción. HNSW educativo con niveles fijos, k-NN simétrico y cola acotada; IVF k-means L2 determinista. Filtros, métricas, dimensiones, K y presupuestos reconstruyen un único timeline. Recall usa el mismo problema exacto; sin candidatos elegibles se declara no aplicable. SQL Oracle26ai copiable/descargable, lecciones y dos challenges por variante. No hay inferencia ni índice real.

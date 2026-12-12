@@ -1,0 +1,10 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),c={};vm.createContext(c);
+for(const file of ['simulation/performance-event-adapter.js','simulation/buffer-cache-engine.js','simulation/sql-semantic-core.js','simulation/vector-distance-engine.js','content/expert-ai-data.js','content/expert-generative-data.js','renderer/buffer-cache-scene.js','renderer/premium-graphics-components.js','renderer/master-graphics-components.js','renderer/premium-execution-scene.js','renderer/expert-graphics-components.js','simulation/expert-generative-engine.js','renderer/expert-generative-renderer.js'])vm.runInContext(fs.readFileSync(file,'utf8'),c);
+const E=c.OracleExpertGenerativeEngine,R=c.OracleExpertGenerativeRenderer,G=c.OraclePremiumGraphics,layouts=new Set();
+for(const data of c.oracleExpertGenerativeDatasets)for(const variant of ['rag','hybrid','select-ai']){
+ const t=E.createTimeline(data,{variant}),g=R.geometry(t),saved=JSON.stringify(t);assert.equal(R.geometry(t),g);assert.ok(Object.isFrozen(g));layouts.add(g.nodes.map(n=>n.id).join(','));
+ for(let i=0;i<t.events.length;i++)for(const p of [0,.5,1]){const v=R.project(null,t,i,p);for(const o of v.objects){const route=v.routes.find(r=>r.id===o.routeId);assert.ok(route);assert.equal(route.sourceNode,o.source);assert.equal(route.targetNode,o.target);assert.equal(o.hide,p===1);const n=v.nodes.find(n=>n.id===o.target);assert.ok(p<1||n.rows.some(r=>r.id===o.id));}for(const node of v.nodes){assert.ok(G.masterComponent('qa',node).includes('premium-metal-module'));assert.ok(G.masterNodeContent('qa',node).includes('data-expert-interior'));}}
+ assert.equal(JSON.stringify(t),saved);
+}
+assert.equal(layouts.size,3);const node={x:0,y:0,w:300,h:300,rows:[],expertVisual:{kind:'sql-terminal',text:'<script>alert(1)</script>'}};assert.ok(!G.masterNodeContent('qa',node).includes('<script>'));
+console.log('Generative renderer: three distinct architectures, immutable shared routes, state-at-progress receipt, semantic interiors and escaped SQL/text passed.');

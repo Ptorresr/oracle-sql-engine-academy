@@ -3,7 +3,7 @@
   const entries=new Map(),pending=new Map(),catalog=globalThis.oracleExpertReleaseCatalog;
   let loader,installed=false;
   const e=x=>globalThis.OraclePremiumGraphics.escape(x),list=rows=>`<ul>${rows.map(x=>`<li>${e(x)}</li>`).join('')}</ul>`;
-  const value=x=>x===null?'NULL':typeof x==='object'?JSON.stringify(x):String(x);
+  const value=x=>x===undefined?'—':x===null?'NULL':typeof x==='object'?JSON.stringify(x):String(x);
   function table(rows,caption='Datos del modelo'){
     if(!rows?.length)return '<p>Conjunto vacío.</p>';
     const attrs=[...new Set(rows.flatMap(r=>Object.keys(r)))];

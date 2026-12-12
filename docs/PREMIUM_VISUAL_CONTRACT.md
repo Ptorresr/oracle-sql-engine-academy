@@ -130,3 +130,7 @@ La carcasa compartida no basta para distinguir operadores. Los interiores espec�
 ## Expert Release · referencias de diseño
 
 `ATTRIBUTE_PROJECTED` anima una referencia persistente de atributo en la descomposición; se identifica como metadato educativo. No debe interpretarse como movimiento físico, fila SQL ni ejecución de DDL. La recepción aparece al100%, con el snapshot previo durante tránsito. ER utiliza conexiones PK/FK; temporalidad usa intervalos[desde,hasta), y Star/Snowflake una composición dimensional específica. Mantener panorama legible y Vista completa opcional. La clasificaciónFD, las premisasMVD/JD, las comprobaciones sobre datos y las propiedades no verificadas requieren rótulos distintos.
+
+### Expert: composiciones específicas y referencias lógicas
+
+Atributos, consultas, documentos, chunks, candidatos y mensajes deben tener identidad y procedencia del evento. El grafoHNSW diferencia aristas de búsqueda y conductos de referencias; no es un mapa de distancias. RAG separa preparación,recuperación y contexto;Hybrid conserva dos ramas antes de fusionar;SelectAI presenta una barrera de validación antes del evaluador. No añadir objetos decorativos ni tráfico físico a estas relaciones. Texto completo disponible enDeveloper/Internals cuando una vista general condensa las etiquetas. Liberar escenas inactivas preservando geometría compartida y estado para reconstrucción pausada.
