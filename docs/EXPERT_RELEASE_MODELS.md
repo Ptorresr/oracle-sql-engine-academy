@@ -84,6 +84,14 @@ TresTXdeunafila;ASYNCenMaximumPerformanceySYNC/AFFIRMenAvailability/Protection. 
 
 UnidadesTX1/TX3comprometidasyTX2revertida. Extract/trails/Distribution/Receiver/Replicatseqüenciales;bufferingprecommitomitido. Filtroregión enReplicat,operacionesseleccionadasaplicadas atómicamente,checkpointtraséxito. Unidadesvacíasavanzancheckpointprocesado,sintransferenciaficticiaocommitdenegocio. Desconexióndejartrail local;applyerrornoparcializaTX3niavanzacheckpoint. Reintento explícitodemodelo evitalosefectosdobles;no certificaexactly-onceuniversal niresolución deconflictos. Fuente/targetmantienendiferenciasreales eInspectorscopedactual. Modelológicodeobjetos,distintodeDataGuardfísicodecontinuidad. SinDDL,bidireccionalidad,redoreplicaciónOracle real.
 
+## H.7 — RAC
+
+Dosinstancias,unbloque,una base compartida. SeeddiscoA,solicitudCRdeB,currentholderAseconserva. TransferenciacurrentconcedeXaByretieneCRanteriorenA;despuésBmodifica/confirmaywritebackopcionalindependiente. GEScasosuponeSELECTFORUPDATEdeA(sincambiovalor),BesperaescrituraperopuederecibirCR;COMMITAliberaenqueueyGCScoordina currentporseparado. GCS/GRDseagrupanlógicamenteperosondistribuidos;norepresentanservidorcentral. DatosSCN10/11educativos,sinprotocolofísico,PIcompletas,remasteringofailover. PuertoDatafilecalculadodesdeassetaprobado,rutasbidireccionalesusanun.dydirecciónopuesta.
+
+## H.8 — Exadata
+
+Tresregionesdedosfilas,cuatrocampos,noNULL. Consulta value>0/40/80/120 yproyecciónkey/key-value/all. Convencionaltransmitebloquescompletosafiltros/proyecciónenDB. SmartScanelegibleseasume:filtrayproyectaenCELL,solotransmitecoincidencias/columnasseleccionadas. MetadataSImin/maxpreexistesegúnpremisas;max≤umbraldescartasinleerfilas. Resultadoindependientecontrastaestrategiasyceros;conteosexactosregiones/bloques/filas/camposescalarestransportados,no bytes,porcentajesotiming. Comparaciónalternaambasconfiguraciones sobreelmismoinputenunúnicotimelineyarquitectura. SinprotocoloSQL/iDBreal,formatosfísicos,bloom,compresiónocifrado. SQLestáticonofuerzaoffloadnideclaraestadísticasobservadas.
+
 ## Pendiente de implementación
 
-H.7/H.8 e I. No hay publicación Expert, validaciónCI niPR consolidado todavía. Mantener limitaciones históricas: cadencia ocasional, indicador Chrome de memoria alta, mediciones locales, móvil físico sin evaluar, certificaciónWCAG exhaustiva y arranque frío offline pendientes.
+I e integración global. No hay publicación Expert, validaciónCI niPR consolidado todavía. Mantener limitaciones históricas: cadencia ocasional, indicador Chrome de memoria alta, mediciones locales, móvil físico sin evaluar, certificaciónWCAG exhaustiva y arranque frío offline pendientes.

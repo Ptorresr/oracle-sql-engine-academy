@@ -91,3 +91,10 @@ Los scripts se revisaron estáticamente contra estas referencias. No se probaron
 - [26ai role transitions](https://docs.oracle.com/en/database/oracle/oracle-database/26/sbydb/managing-oracle-data-guard-role-transitions.html):switchover/failoveryrequisitos;no se generancomandosdeoperación.
 - [GoldenGate26 trails](https://docs.oracle.com/en/database/goldengate/core/26/coredoc/administer-trail-file-management.html):Extract,Distribution,Receiver,Replicatytrails.
 - [GoldenGate26 Replicat](https://docs.oracle.com/en/database/goldengate/core/26/coredoc/replicat-parallel-replicat.html):integridad/atomicidaddetransacciones;múltiplesmodos realesfrentealaplicadorlocal simplificado.
+
+## H.7 / H.8 — RAC / Exadata
+
+- [26ai RAC architecture](https://docs.oracle.com/en/database/oracle/oracle-database/26/racad/introduction-to-oracle-rac/overview-of-oracle-rac-architecture-and-processing.html):basecompartida,interconnect,GCS/GES/GRD.
+- [26ai RAC statistics](https://docs.oracle.com/en/database/oracle/oracle-database/26/racad/monitoring-performance/monitoring-oracle-rac-statistics-and-wait-events.html):CR/current,transferenciasylecturadisco;laacademianolas mide.
+- [Exadata Offloading](https://docs.oracle.com/en/engineered-systems/exadata-database-machine/sagug/offloading-data-search-retrieval-processing.html):predicados/proyeccióndecolumnasyscanselegibles.
+- [Exadata StorageIndex](https://docs.oracle.com/en/engineered-systems/exadata-database-machine/dbmso/storage-index.html):min/maxporregiónparaevitarI/O;elmodelonoreproduceimplementaciónfísica. RevisarversionesdeSystemSoftware/plataforma/servicio,noafirmardisponibilidaduniversalporSQL26ai.

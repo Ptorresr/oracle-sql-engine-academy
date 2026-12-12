@@ -4,7 +4,7 @@
   const oldComponent=G.masterComponent,oldContent=G.masterNodeContent,e=G.escape;
   const text=(x,y,value,color='#c7e9fa',size=14,attrs='')=>`<text x="${x}" y="${y}" fill="${color}" font-size="${size}" ${attrs}>${e(value)}</text>`;
   const short=(value,n)=>String(value).length>n?String(value).slice(0,n-1)+'…':String(value);
-  function component(id,n){if(!n.expertVisual)return oldComponent?.(id,n)??null;return G.metalModule(id,n)+`<path d="M${n.x+12} ${n.y+48}h${n.w-24}" stroke="#7fdcf1" stroke-opacity=".5"/><rect x="${n.x+12}" y="${n.y+58}" width="${n.w-24}" height="${n.h-76}" rx="5" fill="#031624" stroke="#416c86"/>`;}
+  function component(id,n){if(n.expertVisual?.kind==='rac-storage')return G.premiumDatafile(id,n);if(!n.expertVisual)return oldComponent?.(id,n)??null;return G.metalModule(id,n)+`<path d="M${n.x+12} ${n.y+48}h${n.w-24}" stroke="#7fdcf1" stroke-opacity=".5"/><rect x="${n.x+12}" y="${n.y+58}" width="${n.w-24}" height="${n.h-76}" rx="5" fill="#031624" stroke="#416c86"/>`;}
   function mlContent(n){
     const {x,y,w,h}=n,v=n.expertVisual,a=v.analysis,m=v.model,color=n.active?'#ffc857':'#76cfe9';let svg='';
     if(v.kind==='ml-metrics'){

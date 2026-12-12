@@ -13,7 +13,7 @@ Fuente completa: [EXPERT_RELEASE_SCOPE.md](docs/EXPERT_RELEASE_SCOPE.md). Rama `
 | E | Property Graph, Spatial y JSON Relational Duality | Graph/Spatial/Duality implementados localmente; auditoría global pendiente |
 | F | Blockchain Tables e Immutable Tables | Implementado localmente; auditoría global pendiente |
 | G | Agentic Applications y simulador MCP local | Implementado localmente; auditoría global pendiente |
-| H | Transacciones, REDO, particiones, MV, Data Guard, GoldenGate, RAC y Exadata | H.1–H.6 implementados localmente; H.7/H.8 pendientes |
+| H | Transacciones, REDO, particiones, MV, Data Guard, GoldenGate, RAC y Exadata | H.1–H.8 implementados localmente; auditoría global pendiente |
 | I | Áreas del catálogo, ocho Learning Paths, integración y validación global | Pendiente |
 
 Consultar [checkpoint](docs/EXPERT_RELEASE_CHECKPOINT.md) para resultados y siguiente paso exacto. Las secciones siguientes registran releases previos.
