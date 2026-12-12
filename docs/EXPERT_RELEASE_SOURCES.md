@@ -84,3 +84,10 @@ Los scripts se revisaron estáticamente contra estas referencias. No se probaron
 - [26ai Refreshing MVs](https://docs.oracle.com/en/database/oracle/oracle-database/26/dwhsg/refreshing-materialized-views.html):C/F/P/L,logs,trackingyrefrescos.
 - [26ai Advanced MVs](https://docs.oracle.com/en/database/oracle/oracle-database/26/dwhsg/advanced-materialized-views.html):requisitosPCT,agrupación/clave/marker yrestricciones.
 - [Autonomous LPCT](https://docs.oracle.com/en-us/iaas/autonomous-database-serverless/doc/logical-partition-change-tracking.html):DDLtrackingRANGE/INTERVALdeunaclave,metadatos,freshnessyqueryrewrite. No se afirmaequivalenciadeversiones/serviciosnisintaxisprobadaeninstancia.
+
+## H.5 / H.6 — Continuidad y replicación
+
+- [26ai DataGuard protection](https://docs.oracle.com/en/database/oracle/oracle-database/26/sbydb/oracle-data-guard-protection-modes.html):modos,ASYNC/SYNCydegradación;elmodelo eligesoloSYNC/AFFIRM.
+- [26ai role transitions](https://docs.oracle.com/en/database/oracle/oracle-database/26/sbydb/managing-oracle-data-guard-role-transitions.html):switchover/failoveryrequisitos;no se generancomandosdeoperación.
+- [GoldenGate26 trails](https://docs.oracle.com/en/database/goldengate/core/26/coredoc/administer-trail-file-management.html):Extract,Distribution,Receiver,Replicatytrails.
+- [GoldenGate26 Replicat](https://docs.oracle.com/en/database/goldengate/core/26/coredoc/replicat-parallel-replicat.html):integridad/atomicidaddetransacciones;múltiplesmodos realesfrentealaplicadorlocal simplificado.

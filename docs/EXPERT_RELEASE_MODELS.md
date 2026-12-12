@@ -70,12 +70,20 @@ REDOconLSNlocal:TX1confirmado yTX2no confirmado. LGWRpersiste cambio/COMMITantes
 
 ## H.3 — Partitioning
 
-Seis filas,igualdadesperiodo/región/key;rangeperiodo<3,listN/S/OTHER,hashkeymod2ycomposite range-hash. Asignaciónúnica,selecciónporclaves de partición independiente deldataset yfiltrado residual. Todas combinacionescontrastadas contra scancompleto;sin podarfalsosnegativos. Hashlocalno reproduceOracle,SQLusaHASHrealconotraasignaciónposible. Noprimingdinámico,NULLs,índicesoSQLobservado. Conteos≠tiempo.
+Seis filas,igualdadesperiodo/región/key;rangeperiodo<3,listN/S/OTHER,hashkeymod2ycomposite range-hash. Asignaciónúnica,selecciónporclaves de partición independiente deldataset yfiltrado residual. Todas combinacionescontrastadas contra scancompleto;sin podarfalsosnegativos. Hashlocalno reproduceOracle,SQLusaHASHrealconotraasignaciónposible. No pruning dinámico,NULLs,índicesoSQLobservado. Conteos≠tiempo.
 
 ## H.4 — Materialized Views
 
 SUM/COUNTpor periodo noNULL. BUILDinicial,ONDEMAND,DMLupdate/insert/delete. COMPLETEreagrupatodo;FASTaplicadeltaSUM/COUNT;PCTrecomputaparticiónfísicaH1/H2;LPCTrecomputarangodeunperiodo,sinmoverfilasfísicamente. Freshnessgranular solo sihaycapacidadtrackingdeclarada;faltarequisitomarcaglobalSTALEyrechazarefrescoincremental. QueryRewriteusaMVsolo si todo elalcanceestáfresco;deotro modoagregabase. Noimplementarewriteparcialmixtonicostes. Resultadorealderivado delaMVsecontrastaconagregaciónindependiente,no sesustituyeporla referencia esperada. SQL26aiincluyegrupos/COUNT/logopcional/LPCTdeunaclave yREFRESH C/F/P/Lsegúncaso,conprerrequisitos,noejecutado. NoPMOPSniunvalidadorOraclecompletodecapacidades.
 
+## H.5 — Data Guard
+
+TresTXdeunafila;ASYNCenMaximumPerformanceySYNC/AFFIRMenAvailability/Protection. FallodeenlaceantesTX3:Performance/Availabilitypuedenconfirmarsinrecibir;Availabilitydeclara degradación. ProtectionnoaceptaTX3,nosimulaCOMMITenvueloniincertidumbredeack. RecepciónSRLdurableyapplyseparados;lagdeúltimaTXopcional. Switchoverrequiereenlacesano/sinbrecha ycompletaapplypendiente;failoveraíslaaprimariofallido,promuevestandbyydrenaredodisponible. Pérdidasolo seatribuyeacommitsnorecibidostrasfailover. Exposicióneapplypending enconteos,nosegundos;RPO/RTOno medidos. SinFastSync,far sync,FSFO,fencingreal,reinstatementoconfiguraciónDB.
+
+## H.6 — GoldenGate
+
+UnidadesTX1/TX3comprometidasyTX2revertida. Extract/trails/Distribution/Receiver/Replicatseqüenciales;bufferingprecommitomitido. Filtroregión enReplicat,operacionesseleccionadasaplicadas atómicamente,checkpointtraséxito. Unidadesvacíasavanzancheckpointprocesado,sintransferenciaficticiaocommitdenegocio. Desconexióndejartrail local;applyerrornoparcializaTX3niavanzacheckpoint. Reintento explícitodemodelo evitalosefectosdobles;no certificaexactly-onceuniversal niresolución deconflictos. Fuente/targetmantienendiferenciasreales eInspectorscopedactual. Modelológicodeobjetos,distintodeDataGuardfísicodecontinuidad. SinDDL,bidireccionalidad,redoreplicaciónOracle real.
+
 ## Pendiente de implementación
 
-H.5–H.8 e I. No hay publicación Expert, validaciónCI niPR consolidado todavía. Mantener limitaciones históricas: cadencia ocasional, indicador Chrome de memoria alta, mediciones locales, móvil físico sin evaluar, certificaciónWCAG exhaustiva y arranque frío offline pendientes.
+H.7/H.8 e I. No hay publicación Expert, validaciónCI niPR consolidado todavía. Mantener limitaciones históricas: cadencia ocasional, indicador Chrome de memoria alta, mediciones locales, móvil físico sin evaluar, certificaciónWCAG exhaustiva y arranque frío offline pendientes.
