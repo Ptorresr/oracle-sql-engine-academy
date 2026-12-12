@@ -30,6 +30,12 @@ El stump evalúa umbrales de training y ambos sentidos y minimiza errores con de
 
 Holdout calcula confusionmatrix/accuracy/precision/recall,MAE/RMSE/R² o distancias cuadráticas/inercia según la tarea. Denominadores vacíos producenNULL. Inercia no es accuracy. NEW-1no tiene target y no forma parte de ninguna métrica. Los charts representan observaciones/modelo; las alertas y la predicción nueva solo se muestran después del evento correspondiente. No se inventan probabilidades ni intervalos de confianza. Estos algoritmosJS no son los algoritmos privados/ajustes deOracleML. SQL26ai es material estático con tablas de prácticas y privilegios como prerrequisitos; no ejecutado. No se aplica a datos privados ni determina resultados sobre personas reales.
 
+## E.1 — Property Graph
+
+Grafo dirigido de2–9vértices y hasta16aristas; datasets de fraude/AML/clientes/recomendaciones sintéticos. DFS con caminos simples, profundidad1–3, filtro de relación y peso por arista. Recorrido deduplica vértices alcanzados; caminos conserva todas las secuencias de aristas al destino; patrón usa exactamente dos relaciones con tres vértices distintos. Backtracking vuelve por la misma ruta en sentido inverso sin invertir la relación empresarial. El cursor permanece estable; cada path-record tieneIDderivado de aristas y procedencia de vértices. Rechazos muestran filtro o vértice repetido; no hay teletransportes entre búsquedas.
+
+SQLGRAPH_TABLE/CREATEPROPERTYGRAPH26ai se genera con rutas de longitudfija y predicados correspondientes al subconjunto; sinSQLreal ni motorPGQgeneral. Los pesos solo tienen sentido dentro del caso/relación; no comparar sumas de unidades diferentes. Patrones no demuestran fraude,lavado,afinidad,causalidad ni autorización. Los resultados necesitan interpretación y evidencia humana. Mapas Spatial y ampliaciónDuality pendientes.
+
 ## Pendiente de implementación
 
 BloquesE–I. No hay publicación Expert, validaciónCI niPR consolidado todavía. Mantener limitaciones históricas: cadencia ocasional, indicador Chrome de memoria alta, mediciones locales, móvil físico sin evaluar, certificaciónWCAG exhaustiva y arranque frío offline pendientes.

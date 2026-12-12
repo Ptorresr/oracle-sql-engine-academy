@@ -1,5 +1,14 @@
 # Session Handoff — Oracle SQL & AI Database Engine Academy
 
+## Bloque E.1 — Property Graph integrado localmente
+
+Capítulo27 `property-graph-expert`, tres rutas recorrido/caminos/patrón, cuatro casos sintéticos:fraude,AML,clientes,recomendaciones. Vértices/aristas/propiedades/dirección explícitos. DFS simple acotado1–3saltos con filtros de relación/peso; patrónexacto2aristas. El cursor conservaID`graph-query`, avanza/retrocede continuamente por la misma geometría, y cada resultado conserva su secuencia de aristas y vértices. SQLGRAPH_TABLE generado con formas fijas1–3saltos y filtros del caso, revisado estáticamente, no ejecutado.
+
+78/78suites Node en `/tmp/academy-expert-release/block-e-graph-node.txt`; dos nuevas comparan contra enumeración independiente y verifican continuidad/identidad/rutas. Chrome final después de compactar composición:3.672checks/905posiciones/error0,sin cruces,12combinaciones variante/caso,24challenges ycontroles/salida-retorno. Seis vistas375/768/1440×claro/oscuro sin overflow niIDsduplicados. Captura real completa deldiagrama inspeccionada:`/tmp/academy-expert-release/graph-pattern.png`. QAen sessionStorage `expert-qa-block-e-graph` y `expert-qa-block-e-graph-responsive`. Falta reduced/Presentation/visibilidad deGraphen la ronda global.
+
+D guardado45e42ba. E.1listo para checkpoint:233JS+2inline válidos,recursos presentes,31archivosS9 protegidos sin cambios y escaneo sin indicadores conocidos. E.2Spatial iniciado SOLO encontent/expert-spatial-data.js ysimulation/expert-spatial-engine.js; aún no está registrado ni visible, faltan renderer,lecciones,integration ypruebas. E.3ampliaciónDuality, F/G/H/I todavía pendientes. Siguiente:Spatial con mapas cartesianos sintéticos, distancias/contención/intersección/vecinos y filtradoMBR conceptual; luego ampliar elcaso9sin duplicar motores. No publicar unPRparcial. Mantener alcance íntegro y backup deprogreso local; no pedir más aprobaciones por bloque. Se redujo elpayload repetido deML:analysis/model/current solo viajan al nodo que losdibuja; no cambia elmodelo ni timeline. Medir en auditoría global antes de atribuirle mejoras de rendimiento.
+
+
 ## Bloque D — implementado localmente (vigente)
 
 Capítulo26 `machine-learning-expert`, cuatro rutas: abandono/clasificación, ventas/regresión, segmentación/k-means y transacciones/anomalías; tres contextos empresariales. Ajuste real de stump/OLS/k-means/z-scoreJS, preparación solo con training, holdout separado, métricas derivadas yNEW-1sin verdad de referencia. ModelosSVG específicos:árbol de umbral, recta/observaciones, scattercentroides y bandaμ±zσ. Flujos/recepción y controles comparten timeline,Inspector yPresentation.

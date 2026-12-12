@@ -37,3 +37,10 @@ Los scripts se revisaron estáticamente contra estas referencias. No se probaron
 - [26ai PREDICTION](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/PREDICTION.html): clasificación/regresión/anomalías,USING y codificación0anómalo/1típico.
 - [26ai CLUSTER_ID](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/CLUSTER_ID.html): scoring de un modelo de clustering existente.
 - Ningún algoritmoJS se equipara a su homónimoOracle. Ejemplos estáticos, sin prueba en instancia ni declaración universal de disponibilidad/licencia por edición.
+
+## E.1 — Property Graph
+
+- [26ai CREATEPROPERTYGRAPH](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/create-property-graph.html):vertex/edge tables,KEY,SOURCE/DESTINATION,labels/properties yprivilegios.
+- [26ai GRAPH_TABLE](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/graph_table-operator.html):MATCH,condiciones,COLUMNS y patrones dirigidos. SQLestático; no se ejecuta ni se afirma equivalencia de planes/ordenDFSconOracle.
+
+- [26ai Value Expressions forGRAPH_TABLE](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/value-expressions-graph_table.html):COLUMNS/WHERE admiten expresionesSQL y propiedades; concatenación y sumas del generador deformas fijas.

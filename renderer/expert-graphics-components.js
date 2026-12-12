@@ -47,9 +47,10 @@
       svg+=text(x+20,y+80,v.metric||'DISTANCIA',color,14);
       if(v.current){svg+=text(x+20,y+110,'q = '+JSON.stringify(v.current.query),'#9ed7ef',12)+text(x+20,y+137,'v = '+JSON.stringify(v.current.vector),'#9ed7ef',12)+text(x+20,y+178,v.current.id+' = '+v.current.distance.toFixed(6),G.colors.received,20);if(v.metric==='DOT')svg+=text(x+20,y+205,'producto = '+(-v.current.distance).toFixed(6),G.colors.available,13);}
       else svg+=text(x+20,y+115,'Esperando un vector del evento',G.colors.idle,13);
-    }else if(v.kind==='graph-node'){
-      svg+=text(x+16,y+79,v.distance===undefined?'VECTOR · '+v.docId:'d = '+v.distance.toFixed(4),color,12);
-      if(v.query)svg+=`<g data-premium-item="query-key" data-item-type="search-key"><title>QUERY · misma consulta en este nodo</title><path d="M${x+w-40} ${y+5}l10-7 10 7-10 7Z" fill="#ffc857"/>`+text(x+w-30,y+27,'Q',G.colors.transit,10,'text-anchor="middle"')+'</g>';
+    }else if(v.kind==='graph-node'||v.kind==='property-vertex'){
+      svg+=text(x+16,y+79,v.kind==='property-vertex'?'TYPE · '+v.entityKind:v.distance===undefined?'VECTOR · '+v.docId:'d = '+v.distance.toFixed(4),color,12);
+      if(v.kind==='property-vertex')(v.properties||[]).slice(0,3).forEach((line,i)=>{svg+=text(x+16,y+104+i*22,short(line,Math.floor((w-32)/6.4)),'#a6d1e5',11);});
+      if(v.query)svg+=`<g data-premium-item="${e(v.queryId||'query-key')}" data-item-type="search-key"><title>QUERY · misma referencia lógica en este vértice</title><path d="M${x+w-40} ${y+5}l10-7 10 7-10 7Z" fill="#ffc857"/>`+text(x+w-30,y+27,'Q',G.colors.transit,10,'text-anchor="middle"')+'</g>';
     }else if(['document-reader','chunker','chunk-vector','sql-terminal','validation'].includes(v.kind)){
       const raw=v.text||rows.at(-1)?.text||'',maxChars=Math.max(18,Math.floor((w-45)/7)),lines=[];
       for(const paragraph of String(raw).split('\n')){let line='';for(const token of paragraph.split(/\s+/))for(const word of token.match(new RegExp('.{1,'+maxChars+'}','gu'))||['']){if((line+' '+word).trim().length>maxChars&&line){lines.push(line);line='';}line=(line+' '+word).trim();}lines.push(line);}
