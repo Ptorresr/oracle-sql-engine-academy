@@ -49,11 +49,42 @@
     const qx=tx(v.query[0]),qy=ty(v.query[1]);if(v.variant!=='intersection')svg+=`<g data-premium-item="spatial-query" data-item-type="search-key"><title>Consulta local ${e(JSON.stringify(v.query))}</title><path d="M${qx-18} ${qy}H${qx+18}M${qx} ${qy-18}V${qy+18}" stroke="#ffc857" stroke-width="5"/>${text(qx+23,qy-15,'QUERY',G.colors.transit,18)}</g>`;svg+='</g>';
     return svg+text(left,y+h-50,'X / Y · UNIDADES CARTESIANAS SINTÉTICAS · SRIDNULL',G.colors.available,16)+text(left,y+h-22,'P=punto · L=polilínea · Z=rectángulo · geometrías estáticas; referencias en tránsito',G.colors.idle,14);
   }
+  function integrityContent(n){
+    const {x,y,w,h}=n,v=n.expertVisual,c=n.state==='absent'?G.colors.absent:n.active?G.colors.transit:G.colors.available,hashLines=(hash,yy,label)=>text(x+20,yy,label,'#98bed2',12)+text(x+20,yy+22,hash?hash.slice(0,32):'—','#c1f0ff',12)+text(x+20,yy+42,hash?hash.slice(32):'','#c1f0ff',12);
+    let svg='';
+    if(v.kind==='hash-record'){
+      if(!v.record)return text(x+20,y+110,'Sin registro insertado',G.colors.idle,15);
+      const r=v.record,check=v.checks.find(check=>check.id===r.id);svg+=text(x+20,y+82,r.type+' · '+r.amount,c,16)+text(x+20,y+111,'SEQ '+r.sequence+' · DÍA '+r.createdDay,'#c7e9fa',14)+hashLines(r.previous,y+139,'PREVIOUS HASH')+hashLines(r.hash,y+211,'HASH DEL CONTENIDO');
+      svg+=`<g data-premium-item="${e(r.id)}" data-item-type="ledger-row" data-row-id="${e(r.id)}"><title>${e(r.id+' · '+r.amount+' · '+r.hash)}</title><path d="M${x+w-46} ${y+h-37}l12-7 12 7-12 7Z" fill="#86cbe1"/><path d="M${x+w-46} ${y+h-37}v15l12 7v-15Z" fill="#275a77"/><path d="M${x+w-34} ${y+h-30}l12-7v15l-12 7Z" fill="${check&&!check.trustedPrefix?G.colors.absent:G.colors.received}"/></g>`;
+      return svg;
+    }
+    if(v.kind==='hash-alu')return text(x+20,y+90,'SHA-256 · CADENA LOCAL',c,16)+(v.current?text(x+20,y+125,v.current.id+' · importe '+v.current.amount,'#d6ecf8',16)+hashLines(v.current.hash,y+160,'RESULTADO CALCULADO'):text(x+20,y+130,'Esperando registro',G.colors.idle,15))+text(x+20,y+h-32,'Oracle:SHA2-512 / otro formato',G.colors.idle,13);
+    if(v.kind==='hash-anchor')return text(x+20,y+85,'ANCLA PREVIA · NO REESCRIBIR',c,15)+(v.anchor?text(x+20,y+118,'Secuencia '+v.anchor.sequence,'#d6ecf8',17)+hashLines(v.anchor.hash,y+150,'HASH FINAL ORIGINAL'):text(x+20,y+125,'Aún no guardada',G.colors.idle,15));
+    if(v.kind==='hash-verifier'){
+      svg+=text(x+20,y+85,'CONTENIDO · ENLACE · PREFIJO',c,14);v.checks.forEach((check,i)=>{const col=check.trustedPrefix?G.colors.received:G.colors.absent;svg+=text(x+20,y+120+i*52,check.id+' · '+(check.contentValid?'contenido OK':'HASH DISTINTO'),col,15)+text(x+20,y+141+i*52,(check.linkValid?'enlace OK':'enlace inválido')+' · '+(check.trustedPrefix?'prefijo confiable':'prefijo comprometido'),col,12);});
+      if(v.verification)svg+=text(x+20,y+h-105,'INTERNA: '+(v.verification.internalValid?'OK':'FALLA'),v.verification.internalValid?G.colors.received:G.colors.absent,18)+text(x+20,y+h-70,'ANCLA: '+(v.verification.anchorValid?'COINCIDE':'NO COINCIDE'),v.verification.anchorValid?G.colors.received:G.colors.absent,18)+text(x+20,y+h-35,v.verification.valid?'VERIFICADO EN EL MODELO':'ALTERACIÓN DETECTADA',v.verification.valid?G.colors.received:G.colors.absent,16);return svg;
+    }
+    if(v.kind==='integrity-policy'){
+      svg+=text(x+20,y+90,'DÍA LOCAL '+(v.policy?.now??'—'),c,24)+text(x+20,y+126,'RETENCIÓN '+(v.policy?.retention??'—')+' DÍAS','#d7effa',18)+text(x+20,y+158,'Elegible:edad > retención',G.colors.idle,14);
+      v.retention.slice(0,5).forEach((row,i)=>{svg+=text(x+20,y+195+i*28,row.id+' · edad '+row.age+' · '+(row.eligible?'ELEGIBLE':'PROTEGIDA'),row.eligible?G.colors.transit:G.colors.available,14);});return svg;
+    }
+    if(v.kind==='integrity-guard'){
+      const cx=x+w-65;svg+=`<path d="M${cx-35} ${y+100}V${y+80}a28 28 0 0 1 56 0v20" fill="none" stroke="#8bc4d9" stroke-width="8"/><rect x="${cx-44}" y="${y+100}" width="74" height="62" rx="9" fill="#14384c" stroke="${c}" stroke-width="3"/>`+text(x+20,y+92,'NO UPDATE',G.colors.available,18)+text(x+20,y+137,'DÍA / API / PRIVILEGIO',c,13)+text(x+20,y+205,'SOLICITUD: '+(v.request||'—').toUpperCase(),c,18);
+      if(v.allowed!==undefined)svg+=text(x+20,y+248,v.allowed?'EXPIRADAS ELEGIBLES':'SIN CAMBIO PROTEGIDO',v.allowed?G.colors.received:G.colors.absent,17);svg+=text(x+20,y+h-65,'Auditoría local: '+v.audit.length+' decisión(es)',G.colors.idle,14)+text(x+20,y+h-30,'No ejecuta procedimientosOracle',G.colors.idle,13);return svg;
+    }
+    // Policy-specific ledgers. These cells represent inserted records only.
+    const hashed=v.kind==='ledger-chain',vault=v.kind==='integrity-vault',offset=vault?145:100,step=hashed?90:62;
+    if(vault){svg+=`<path d="M${x+w-90} ${y+83}v-18a21 21 0 0 1 42 0v18" fill="none" stroke="#9bd6e8" stroke-width="7"/><rect x="${x+w-100}" y="${y+83}" width="62" height="45" rx="6" fill="#21465d" stroke="${c}"/>`+text(x+20,y+90,'INSERT / RETENCIÓN',c,17)+text(x+20,y+122,'UPDATE PROTEGIDO · SIN HASH CADENA',G.colors.idle,12);}
+    else svg+=text(x+20,y+82,hashed?'HASH DE FILA + PREDECESOR':v.kind==='ledger-input'?'REGISTROS DE ENTRADA':'EJEMPLO SIN CADENA AUTOMÁTICA',c,13);
+    (n.rows||[]).slice(0,Math.floor((h-offset-30)/step)).forEach((row,i)=>{const yy=y+offset+i*step,col=row.received?G.colors.received:c;svg+=`<g data-premium-item="${e(row.id)}" data-item-type="ledger-row" data-row-id="${e(row.rowId||row.id)}"><title>${e((row.sourceId||row.id)+' · '+row.amount+(row.hash?' · '+row.hash:''))}</title><path d="M${x+20} ${yy-6}l9-7h${w-58}l-9 7Z" fill="#315c77"/><rect x="${x+20}" y="${yy-6}" width="${w-58}" height="${hashed?76:48}" rx="5" fill="#09283c" stroke="${col}"/>${text(x+31,yy+17,(row.sourceId||row.id)+' · '+row.amount+' · día'+row.createdDay,col,16)}${hashed?text(x+31,yy+42,'H: '+String(row.hash||'').slice(0,26),'#bbdfed',12)+text(x+31,yy+61,'PREV: '+String(row.previous||'').slice(0,23),'#83b3cd',11):''}</g>`;});
+    if(!(n.rows||[]).length)svg+=text(x+20,y+offset+30,v.empty,G.colors.idle,16);return svg;
+  }
   function content(id,n){
     if(!n.expertVisual)return oldContent?.(id,n)??null;
     const v=n.expertVisual,{x,y,w,h}=n,rows=n.rows||[],color=n.state==='absent'?G.colors.absent:n.active?G.colors.transit:G.colors.available;
     let svg=`<g data-expert-interior="${e(v.kind)}">`;
-    if(v.kind==='spatial-map'||v.kind==='spatial-alu'){svg+=spatialContent(id,n);
+    if(['hash-record','hash-alu','hash-anchor','hash-verifier','integrity-policy','integrity-guard','ledger-input','ledger-regular','integrity-vault','ledger-chain'].includes(v.kind)){svg+=integrityContent(n);
+    }else if(v.kind==='spatial-map'||v.kind==='spatial-alu'){svg+=spatialContent(id,n);
     }else if(['ml-classification','ml-regression','ml-clustering','ml-anomaly','ml-metrics'].includes(v.kind)){svg+=mlContent(n);
     }else if(v.kind==='vector-register'){
       svg+='<g data-premium-item="query-key" data-item-type="search-key"><title>QUERY · vector sintético de consulta</title>';svg+=text(x+20,y+80,'EMBEDDING SINTÉTICO · '+v.vector.length+'D',color,12);

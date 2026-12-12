@@ -58,3 +58,8 @@ Los scripts se revisaron estáticamente contra estas referencias. No se probaron
 - [26ai updating documents/data](https://docs.oracle.com/en/database/oracle/oracle-database/26/jsnvu/updating-documents-data-duality-views.html):UPDATEdata/JSON_TRANSFORM/SETylecturaantes/trascambio.
 - [26ai annotations](https://docs.oracle.com/en/database/oracle/oracle-database/26/jsnvu/annotations-no-update-no-insert-no-delete-allow-disallow-updating-operations.html):anotación de columnaUPDATEfrente a operaciones protegidas.
 - [26ai rules](https://docs.oracle.com/en/database/oracle/oracle-database/26/jsnvu/rules-updating-duality-views.html):compatibilidad de cambios yETAG. El modeloomite concurrencia explícitamente; no pretende certificar estasreglas.
+
+## F — Data Integrity
+
+- [26ai Managing Tables](https://docs.oracle.com/en/database/oracle/oracle-database/26/admin/managing-tables.html): capítulos Immutable/Blockchain, retención, versiones, restricciones y borrado de expiradas mediante paquetes con privilegios; anclas/digests y límites ante recuperación. SQL de referencia v1 y SHA2_512, distinto del modelo.
+- [26ai Tables and Table Clusters](https://docs.oracle.com/en/database/oracle/oracle-database/26/cncpt/tables-and-table-clusters.html): tablas protegidas e integridad; no sustituyen veracidad de datos ni revisión de seguridad.

@@ -50,6 +50,12 @@ Reutiliza caso9/datos comerciales yfunciones deA. `dualityUpdate` recibeorderopc
 
 TablasHTMLySVGse actualizan conelestado deltimeline. Un gate visual noescontroldeseguridadgeneral; mapeo limitado,requisitosdeprivilegios de tablas/vista no certificados. _metadata/etag,conflictos yconcurrencia no simulados. SQL26ai utiliza la definición delcaso9yJSON_TRANSFORMenunaactualizaciónpermitidaconrollback. No probadoenOracle. Campos deidentidad/datoscompartidos permanecenprotegidos por elcontratode la vista educativa.
 
+## F — Data Integrity
+
+Tres casos sintéticos: AML, comercio y operaciones; cuatro registros por caso. Canonicalización JSON propia y SHA-256 calculado (UTF-8/padding/multibloque contrastados con Nodecrypto). No reproduce el formato ni SHA2-512 de Oracle. Cada registro tiene receptor y hash previos; verificar distingue contenido, enlace, secuencia, prefijo confiable y ancla previa independiente. Tamper rompe contenido; rehash puede restaurar enlaces pero difiere del ancla. No consenso distribuido, firma ni prueba de veracidad de los hechos.
+
+La retención usa reloj discreto día10/40 y edad estrictamente mayor a16/30; no certifica límites timestamp reales. UPDATE convencional permitido, protegido denegado. Purga del lote solo elimina expiradas en protegidas, suponiendo privilegio educativo y dejando auditoría local. Blockchain individual conserva el lote para verificar y muestra elegibilidad sin purgar. Comparación utiliza instancias regular/immutable/chain con IDs separados y procedencia compartida; evita mezclar versiones en Inspector. Oracle impone requisitos de versión/COMPATIBLE/privilegios, retención y APIs; backup/recovery y reloj siguen siendo relevantes. SQL estático Blockchain VERSION v1, SHA2_512, NO DROP40 y NO DELETE16/30; no ejecutado.
+
 ## Pendiente de implementación
 
-BloquesF–I. No hay publicación Expert, validaciónCI niPR consolidado todavía. Mantener limitaciones históricas: cadencia ocasional, indicador Chrome de memoria alta, mediciones locales, móvil físico sin evaluar, certificaciónWCAG exhaustiva y arranque frío offline pendientes.
+BloquesG–I. No hay publicación Expert, validaciónCI niPR consolidado todavía. Mantener limitaciones históricas: cadencia ocasional, indicador Chrome de memoria alta, mediciones locales, móvil físico sin evaluar, certificaciónWCAG exhaustiva y arranque frío offline pendientes.

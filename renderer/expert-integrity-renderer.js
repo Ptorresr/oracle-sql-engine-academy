@@ -1,0 +1,37 @@
+(() => {
+  'use strict';const S=globalThis.OracleSqlSemanticCore,cache=new WeakMap();
+  function geometry(t){
+    if(cache.has(t))return cache.get(t);const nodes=[],routes=[],zones=[],a=t.analysis;
+    const node=(id,label,x,y,w,h,kind)=>nodes.push({id,label,x,y,w,h,type:'expert-module',kind});
+    const route=(source,target,points,kind='data',id=source+'--'+target)=>routes.push({...globalThis.OraclePremiumExecutionScene.route(id,source,target,points,[...new Set(t.events.filter(e=>e.source===source&&e.target===target).map(e=>e.type))],'ledger-row'),kind});
+    let width=3100,height=2350;
+    if(a.variant==='blockchain'){
+      const count=Math.ceil(t.source.rows.length/2),anchorY=Math.max(1200,200+count*500),resultY=anchorY+420,verifierH=Math.max(600,260+t.source.rows.length*52);height=resultY+450;
+      node('input','INPUT · EVENTOS SINTÉTICOS',50,300,350,600,'ledger-input');node('hasher','HASH ALU · SHA-256 LOCAL',600,400,350,350,'hash-alu');node('policy','RETENCIÓN · MODELO DISCRETO',50,1200,430,420,'integrity-policy');node('verifier','VERIFY · CONTENIDO / ENLACE',2500,500,450,verifierH,'hash-verifier');node('anchor','ANCLA · CONFIABLE DEL CASO',2500,anchorY,450,280,'hash-anchor');node('results','RESULTS · INFORME LOCAL',2500,resultY,450,300,'results');
+      t.source.rows.forEach((row,i)=>{const x=1200+(i%2)*550,y=300+Math.floor(i/2)*500;node('record:'+row.id,row.id+' · REGISTRO ENCADENADO',x,y,380,320,'hash-record');route('hasher','record:'+row.id,[[950,575],[1100,575],[1100,y-80],[x+190,y-80],[x+190,y]]);route('record:'+row.id,'verifier',[[x+260,y],[x+260,y-120],[2340,y-120],[2340,800],[2500,800]]);
+        if(i){const prev=nodes.find(n=>n.id==='record:'+t.source.rows[i-1].id),bus=2250;route(prev.id,'record:'+row.id,prev.y===y?[[prev.x+100,prev.y],[prev.x+100,y-55],[x+100,y-55],[x+100,y]]:[[prev.x+100,prev.y],[prev.x+100,prev.y-65],[bus,prev.y-65],[bus,y-65],[x+100,y-65],[x+100,y]],'dependency','hash-link-'+i);}
+      });
+      const last=nodes.find(n=>n.id==='record:'+t.source.rows.at(-1).id);route('input','hasher',[[400,600],[600,600]]);route(last.id,'anchor',[[last.x+190,last.y+320],[last.x+190,anchorY-40],[2380,anchorY-40],[2380,anchorY+140],[2500,anchorY+140]]);route('anchor','verifier',[[2725,anchorY],[2725,500+verifierH]]);route('verifier','results',[[2950,900],[3030,900],[3030,resultY+150],[2950,resultY+150]]);
+      zones.push({x:1160,y:220,w:1020,h:count*500+50,label:'UNA CADENA EDUCATIVA · CADA REGISTRO CONSERVA SU IDENTIDAD'},{x:2460,y:420,w:530,h:730,label:'VERIFICACIÓN · NO CERTIFICACIÓN DE SEGURIDAD'});
+    }else if(a.variant==='immutable'){
+      width=3100;height=1900;node('input','INPUT · REGISTROS NUEVOS',200,400,380,550,'ledger-input');node('immutable','IMMUTABLE · FILAS PROTEGIDAS',1400,300,750,850,'integrity-vault');node('policy','POLÍTICA · RETENCIÓN',50,1200,400,350,'integrity-policy');node('guard','POLICY GATE · AUTORIZACIÓN DEL CASO',800,1150,450,450,'integrity-guard');node('results','RESULTS · AUDITORÍA',2400,1200,500,400,'results');route('input','immutable',[[580,675],[800,675],[800,500],[1400,500]]);route('policy','guard',[[450,1350],[800,1350]]);route('guard','immutable',[[1250,1375],[1775,1375],[1775,1150]]);route('guard','results',[[1250,1475],[2400,1475]]);zones.push({x:1330,y:220,w:900,h:1000,label:'NO UPDATE · ELIMINACIÓN SOLO SEGÚN RETENCIÓN / API / PRIVILEGIOS'});
+    }else{
+      width=3000;height=2100;node('input','INPUT · MISMO LOTE SINTÉTICO',60,260,350,500,'ledger-input');node('regular','CONVENCIONAL · ESTADO MUTABLE',600,350,550,650,'ledger-regular');node('immutable','IMMUTABLE · RETENCIÓN',1350,350,550,650,'integrity-vault');node('chain','BLOCKCHAIN · HASH + RETENCIÓN',2100,350,650,650,'ledger-chain');node('policy','POLÍTICA · MISMO RELOJ',500,1450,400,350,'integrity-policy');node('guard','POLICY GATE · COMPARAR',1250,1350,500,400,'integrity-guard');node('results','RESULTS · POLÍTICAS',2250,1450,600,400,'results');route('input','regular',[[410,450],[600,450]]);route('input','immutable',[[235,260],[235,140],[1625,140],[1625,350]]);route('input','chain',[[300,260],[300,220],[2425,220],[2425,350]]);route('policy','guard',[[900,1575],[1250,1575]]);route('guard','regular',[[1450,1350],[1450,1190],[875,1190],[875,1000]]);route('guard','immutable',[[1500,1350],[1500,1170],[1625,1170],[1625,1000]]);route('guard','chain',[[1600,1350],[1600,1150],[2425,1150],[2425,1000]]);route('guard','results',[[1750,1600],[2250,1600]]);zones.push({x:550,y:270,w:2250,h:800,label:'TRES POLÍTICAS · INSTANCIAS SEPARADAS CON LA MISMA PROCEDENCIA'},{x:1200,y:1280,w:600,h:550,label:'DECISIÓN AUDITADA · NO OPERACIONES SOBRE UNA BASE REAL'});
+    }
+    for(const event of t.events)for(const move of event.moves)if(!routes.some(r=>r.sourceNode===move.source&&r.targetNode===move.target))throw Error('Missing integrity route '+move.source+' → '+move.target);
+    const value=S.freeze({nodes,routes,zones,width,height});cache.set(t,value);return value;
+  }
+  function project(_s,t,index,progress){
+    const p=Math.max(0,Math.min(1,Number(progress)||0)),event=t.events[index],state=S.stateAt(t,index,p),f=state.facts,a=t.analysis,g=geometry(t),nodes=g.nodes.map(n=>{let rows=state.nodes[n.id]||[],record=null;
+      if(n.id==='input')rows=t.source.rows;
+      if(n.id.startsWith('record:')){record=f.rows?.find(r=>r.id===n.id.slice(7));rows=record?[record]:[];}
+      if(n.id==='results')rows=state.output.map(row=>({...row,received:true}));
+      const detail=n.kind==='hash-record'?{record,checks:f.checks||[]}:n.id==='hasher'?{current:f.current}:n.id==='anchor'?{anchor:f.anchor}:n.id==='verifier'?{checks:f.checks||[],verification:f.verification}:n.id==='policy'?{policy:f.policy,retention:f.retention||[]}:n.id==='guard'?{audit:f.audit||[],request:f.request,allowed:f.allowed}:{};
+      return {...n,rows,lines:[],active:event.active.includes(n.id),state:event.absent&&event.target===n.id?'absent':n.id==='results'&&state.output.some(row=>row.values.valid===false)?'absent':'',expertVisual:{kind:n.kind,...detail,empty:f.audit?.length?'Sin filas retenidas tras la operación':'Esperando inserción'}};
+    });
+    const inspectorRows=nodes.flatMap(n=>(n.rows||[]).map(row=>({id:row.id,containerId:n.id,...Object.fromEntries(Object.entries({...row,...(row.values||{})}).filter(([key,value])=>!['id','values','containerId'].includes(key)&&['string','number','boolean'].includes(typeof value)).map(([key,value])=>[key,typeof value==='boolean'?value?'sí':'no':value]))}))),activeRoutes={};
+    if(event.type==='CHAIN_ROW_APPENDED'){const i=t.source.rows.findIndex(row=>row.id===event.rowIds[0]);if(i>0)activeRoutes['hash-link-'+i]=p;}
+    return {timelineKey:t.runKey,inspectorRows,title:t.title,subtitle:a.variant==='blockchain'?'SHA-256 / serialización propios · una cadena local · ancla declarada confiable · Oracle usa SHA2-512 y formatos distintos.':'Políticas y reloj sintéticos · mismos registros / instancias separadas · sin SQL ni retención de una base real.',legendNote:'MODELO LOCAL · SIN CERTIFICACIÓN',bounds:{width:g.width,height:g.height},nodes,routes:g.routes,zones:g.zones,objects:event.moves.map(m=>({...m,routeId:m.source+'--'+m.target,progress:p,hide:p===1})),activeRoutes,event,state,output:state.output,logicalRelations:true,optimizeIdleRoutes:true,phase:event.label,detail:event.explanation,limit:t.limit};
+  }
+  globalThis.OracleExpertIntegrityRenderer=Object.freeze({geometry,project});
+})();
