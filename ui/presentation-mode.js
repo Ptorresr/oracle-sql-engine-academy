@@ -124,6 +124,7 @@
   function close() {
     if (!active) return;
     active.config.actions?.pause?.();
+    active.scene?.release?.();
     globalThis.OraclePlaybackLifecycle?.exitPresentation();
     byId("presentationMode")?.remove();
     document.body.classList.remove("presentation-open");

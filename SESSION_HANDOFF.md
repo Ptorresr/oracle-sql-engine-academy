@@ -1,5 +1,15 @@
 # Session Handoff — Oracle SQL & AI Database Engine Academy
 
+## Bloque B — implementado localmente
+
+Capítulo24 `vector-search-expert`, cinco rutas de embeddings/exact/HNSW/IVF/comparación, tres corpora sintéticos de ocho documentos. Tres arquitecturas específicas; capas y aristas de búsqueda, centroides/membresías, ALU de distancias, ranking y recepción. HNSW educativo con niveles fijos, k-NN simétrico y cola acotada; IVF k-means L2 determinista. Filtros, métricas, dimensiones, K y presupuestos reconstruyen un único timeline. Recall usa el mismo problema exacto; sin candidatos elegibles se declara no aplicable. SQL Oracle26ai copiable/descargable, lecciones y dos challenges por variante. No hay inferencia ni índice real.
+
+QA Chrome real: 1.387 comprobaciones,685 posiciones/error máximo0, sin cruces por componentes con profundidad; recepción solo al100%, rutas inversas, pasos/reset, Pause/Resume, salida de contexto y reconstrucción pausada. Presentation comparte estado. Inspector resuelve el ID de nodo del grafo a su fila original. Seis combinaciones375/768/1440×claro/oscuro sin overflow ni IDs duplicados.
+
+Optimización acotada: se liberan los árboles SVG de laboratorios Expert inactivos y del montaje Presentation al cerrar; el estado lógico sigue vivo. No se reescriben rutas inactivas sin cambios. Cuatro viajes de navegación estabilizaron DOM en25.004 nodos/68SVG; heap JS observado12,16–13,54MB sin GC forzado (no certificación de fugas ni memoriaGPU). En tránsito estable2.003,8ms:197callbacks rAF, gap máximo49,7ms y cero longtasks observadas. Un burst que incluía preparación/QA y navegación tuvo longtask415ms y gap120,7ms; no se presenta como medición aislada de Play. Entorno Chrome local, móvil físico no evaluado. Se mantienen las limitaciones históricas de cadencia/memoria.
+
+Cinco rutas y diez challenges comprobados; reduced motion nativo/avance manual y ocultación real de pestaña correctos. Captura real HNSW inspeccionada en `/tmp/academy-expert-release/vector-hnsw.png`. Registro de evidencia en sessionStorage `expert-qa-block-b` y `expert-qa-block-b-responsive`; exportar a `/tmp/academy-expert-release/` al cerrar QA. A está en c8b4ff7. 72/72 suites Node correctas;215JS+2inline válidos,164recursos locales presentes,31archivos protegidos S9 sin cambios,escaneo de patrones sin indicadores. B listo para checkpoint de commit; C–I pendientes y no hay push/PR parcial. Siguiente implementación: C, RAG/Hybrid/SelectAI, reutilizando corpora y distancias con arquitecturas propias.
+
 ## Expert Release — Normalization Visual Studio integrado (vigente)
 
 Leer `docs/EXPERT_RELEASE_SCOPE.md` íntegro y `docs/EXPERT_RELEASE_CHECKPOINT.md`. A–I autorizado; rama `feature/oracle-ai-database-academy`; no solicitar otra vez alcance ni aprobaciones por bloque. Base2b8f0aa; commits de identidad/núcleo preservados; `ee8d889` guarda alcance exacto.

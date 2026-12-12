@@ -6,8 +6,8 @@ Fuente completa: [EXPERT_RELEASE_SCOPE.md](docs/EXPERT_RELEASE_SCOPE.md). Rama `
 
 | Bloque | Alcance aceptado | Estado |
 | --- | --- | --- |
-| A | Diseño relacional, núcleo formal, nueve formas/etapas y nueve casos, Normalization Visual Studio y SQL | En implementación |
-| B | Embeddings, búsqueda exacta/aproximada, HNSW e IVF | Pendiente |
+| A | Diseño relacional, núcleo formal, nueve formas/etapas y nueve casos, Normalization Visual Studio y SQL | Implementado localmente; auditoría global pendiente |
+| B | Embeddings, búsqueda exacta/aproximada, HNSW e IVF | Implementado localmente; auditoría global pendiente |
 | C | RAG, Hybrid Search y Select AI | Pendiente |
 | D | Clasificación, regresión, clustering y anomalías | Pendiente |
 | E | Property Graph, Spatial y JSON Relational Duality | Pendiente |

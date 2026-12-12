@@ -32,5 +32,32 @@
     check(obstacles===0,'No route crosses a third component');api.reset();api.setSpeed(1);
     return {assertions:assertions.length,failures:[...failures],positions,maxError,obstacles,initialScenario:initial.scenario.id};
   }
-  globalThis.OracleExpertBrowserQa=Object.freeze({normalization});
+  async function vector(){
+    let positions=0,maxError=0,obstacles=[];
+    location.hash='vector-expert-exact';await until(()=>globalThis.OracleExpertRelease?.get('vector-search-expert'),'Vector loaded');
+    const entry=OracleExpertRelease.get('vector-search-expert'),api=entry.api;
+    for(const variant of ['exact','hnsw','ivf']){
+      location.hash='vector-expert-'+variant;await OracleExpertRelease.route();
+      for(const scenario of oracleExpertAiDatasets){
+        api.setScenario(scenario.id);entry.refresh();const t=api.getTimeline();
+        for(let i=0;i<t.events.length;i++)if(t.events[i].moves.length){
+          api.select(i);const id=t.events[i].moves[0].id;
+          for(const p of [0,.25,.5,.75,1]){
+            api.setVisualProgress(p);const v=api.getState().view,o=v.objects[0],route=v.routes.find(r=>r.id===o.routeId),path=api.mount.paths.get(route.id),point=path.getPointAtLength(path.getTotalLength()*(o.direction==='reverse'?1-p:p)),element=api.root.querySelector(`[data-moving-id="${CSS.escape(id)}"]`),matrix=element.transform.baseVal.consolidate().matrix;
+            const error=Math.hypot(matrix.e-point.x,matrix.f-point.y);positions++;maxError=Math.max(error,maxError);check(o.id===id&&error<.001,`${scenario.id}/${variant}/${i}/${p}: geometry/identity`);
+            const target=v.nodes.find(n=>n.id===t.events[i].target),received=o.type==='search-key'?target.expertVisual.query:target.rows.some(row=>row.id===id);check(Boolean(received)===(p===1),`${scenario.id}/${variant}/${i}/${p}: receipt`);
+          }
+        }
+        const view=api.getState().view;
+        for(const route of view.routes){const path=api.mount.paths.get(route.id);for(let i=1;i<100;i++){const p=path.getPointAtLength(path.getTotalLength()*i/100);for(const n of view.nodes.filter(n=>![route.sourceNode,route.targetNode].includes(n.id))){if(p.x>n.x&&p.x<n.x+n.w+28&&p.y>n.y-28&&p.y<n.y+n.h){obstacles.push({scenario:scenario.id,variant,route:route.id,node:n.id});break;}}}}
+        api.reset();api.next();const index=api.getState().index;api.previous();check(api.getState().index===index-1,`${scenario.id}/${variant}: step/reset`);
+      }
+    }
+    check(obstacles.length===0,'Vector paths avoid component depth bounds');
+    api.setScenario('retail-ai');entry.refresh();api.select(api.getTimeline().events.findIndex(e=>e.moves.length));api.setVisualProgress(.3);api.setSpeed(1);api.play();await until(()=>api.getState().progress>.3,'Vector Play');api.pause();const pause=api.getState().progress;await frame();await frame();check(api.getState().progress===pause,'Vector Pause');api.play();await until(()=>api.getState().progress>pause,'Vector Resume');api.pause();
+    const index=api.getState().index,progress=api.getState().progress;location.hash='que';await OracleExpertRelease.route();check(api.mount.paths.size===0&&!api.root.querySelector('svg'),'Inactive scene released');check(api.getState().index===index&&api.getState().progress===progress,'Released scene retains model state');
+    location.hash='vector-expert-ivf';await OracleExpertRelease.route();check(api.mount.paths.size>0&&!api.getState().playing,'Scene rebuilt paused');
+    api.reset();api.setSpeed(1);return {assertions:assertions.length,failures:[...failures],positions,maxError,obstacles:obstacles.slice(0,20),obstacleCount:obstacles.length};
+  }
+  globalThis.OracleExpertBrowserQa=Object.freeze({normalization,vector});
 })();

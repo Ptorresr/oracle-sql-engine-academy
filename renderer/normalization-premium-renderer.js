@@ -20,7 +20,7 @@
       const rows=n.id==='source'?t.source.attributes.map(attr=>({id:`source:${attr}`,type:'schema-attribute',label:attr,active:event.attributeIds?.includes(attr)})):state.nodes[n.id]||[];
       return {...n,rows,active:event.active.includes(n.id),state:event.absent&&event.active.includes(n.id)?'absent':'',normalizationVisual:{kind:'relation',columns:table?.columns||t.source.attributes,keys:table?.pk||t.analysis.classification.keys[0],received:state.facts.received?.[n.id],source:n.id==='source',unf:t.params.target==='UNF'},lines:[]};
     });
-    return {title:'Normalization Visual Studio',subtitle:'Atributos y relaciones · proyección educativa de metadatos; sin migración física ni SQL real',legendNote:'MODELO EDUCATIVO · SIN BENCHMARK',bounds:{width:geo.width,height:geo.height},event,nodes,routes:geo.routes,
+    return {timelineKey:t.runKey,title:'Normalization Visual Studio',subtitle:'Atributos y relaciones · proyección educativa de metadatos; sin migración física ni SQL real',legendNote:'MODELO EDUCATIVO · SIN BENCHMARK',bounds:{width:geo.width,height:geo.height},event,nodes,routes:geo.routes,
       objects:event.moves.map(m=>({...m,type:'schema-attribute',routeId:`${m.source}--${m.target}`,progress:p,color:G.colors.transit,hide:p>=1})),
       state,output:state.output,phase:`${event.type==='ATTRIBUTE_PROJECTED'||event.type==='RELATION_POPULATED'?'Normalizar':state.facts.stage||'Diseñar'} · ${event.label}`,detail:event.explanation,limit:t.limit};
   }

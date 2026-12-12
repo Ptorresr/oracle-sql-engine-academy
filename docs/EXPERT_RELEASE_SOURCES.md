@@ -17,3 +17,10 @@ Registro incremental. Consulta inicial: 11-12-2026. Las referencias se usan para
 | [Boston University — Normal Forms](https://www.cs.bu.edu/fac/gkollios/cs460f17/Slides/NF.pdf) | Contraste docente de MVD/JD y definiciones superiores. La academia no ofrece un verificador general de implicación MVD/JD, 6NF temporal o DKNF. |
 
 Los scripts se revisaron estáticamente contra estas referencias. No se probaron en una instancia Oracle. No se afirma disponibilidad comercial universal por edición o servicio; el usuario debe comprobar soporte, privilegios y requisitos de su entorno 26ai. Los ejemplos solo son material de prácticas.
+
+## B — AI Vector Search (26ai)
+
+- [VECTOR_DISTANCE](https://docs.oracle.com/en/database/oracle/oracle-database/26/vecse/vector_distance.html): COSINE, EUCLIDEAN y DOT negado; dimensiones compatibles. JS usa Number; no se afirma identidad numérica con FLOAT32.
+- [Exact similarity search](https://docs.oracle.com/en/database/oracle/oracle-database/26/vecse/perform-exact-similarity-search.html): `FETCH EXACT FIRST`; la referencia exacta mantiene corpus, consulta, filtro, métrica, dimensiones y K.
+- [Vector index guidelines](https://docs.oracle.com/en/database/oracle/oracle-database/26/vecse/guidelines-using-vector-indexes.html), [HNSW](https://docs.oracle.com/en/database/oracle/oracle-database/26/vecse/hierarchical-navigable-small-world-index-syntax-and-parameters.html) y [CREATE VECTOR INDEX](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/create-vector-index.html): organizaciones INMEMORY NEIGHBOR GRAPH y NEIGHBOR PARTITIONS. Los parámetros del laboratorio no se equiparan a configuración interna Oracle.
+- [TO_VECTOR](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/to_vector.html): ejemplos de vectores literales con dimensionalidad y formato explícitos. SQL revisado, no ejecutado.

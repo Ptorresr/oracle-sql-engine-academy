@@ -23,6 +23,7 @@
 .normalization-er-svg { width:100%;min-width:1200px;display:block; }
 .normalization-diagram.is-overview { max-height:none;overflow:visible; }
 .normalization-diagram.is-overview>svg { width:100%;min-width:0; }
+.master-use-cases>[data-domain-cases] { display:contents; }
 .normalization-runtime .premium-views>section:nth-child(2) { display:none; }
 .normalization-panel .premium-scroll table { min-width:600px; }
 .normalization-spurious { border:2px solid #ff7a90;border-radius:8px;padding:1rem; }
