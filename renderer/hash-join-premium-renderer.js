@@ -88,7 +88,7 @@
   function svgMarkup(id,s,timeline) {
     const g=globalThis.OraclePremiumGraphics;
     return `<title>Premium Hash Join · Build, Probe, buckets y resultados</title><desc>Flujo lógico educativo de filas; no es una traza física. Las filas Build permanecen visibles. Buckets por clave del Map del motor, sin función hash ni colisiones simuladas.</desc>${g.definitions(id)}<g transform="scale(1 1.385)">${g.technologyBackground(id)}</g>
-      <text x="38" y="37" class="hj-eyebrow">ORACLE SQL ENGINE ACADEMY / PREMIUM INTERACTIVE LAB</text><text x="38" y="80" class="hj-title">Hash Join</text><text x="40" y="106" class="hj-subtitle">Construye una vez. Consulta por clave. Conserva cada coincidencia.</text>
+      <text x="38" y="37" class="hj-eyebrow">ORACLE AI DATABASE ACADEMY / PREMIUM INTERACTIVE LAB</text><text x="38" y="80" class="hj-title">Hash Join</text><text x="40" y="106" class="hj-subtitle">Construye una vez. Consulta por clave. Conserva cada coincidencia.</text>
       <g transform="translate(810 28)"><rect width="425" height="91" rx="7" fill="#061a2e" stroke="#335b75"/><text x="16" y="23" class="hj-eyebrow">UN ÚNICO TIMELINE · INNER JOIN</text><text x="16" y="48" class="hj-condition">build.${esc(s.build.key)} = probe.${esc(s.probe.key)}</text><text x="16" y="72" class="hj-mini">NULL no coincide · duplicados conservan multiplicidad</text></g>
       ${source(s,"build",155)}${source(s,"probe",490)}
       ${hardware(id,470,340,205,240)}${hardware(id,800,180,400,330)}${hardware(id,800,590,200,120)}${hardware(id,1080,680,145,165)}

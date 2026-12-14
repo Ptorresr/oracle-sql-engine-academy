@@ -1,0 +1,17 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),c={};vm.createContext(c);for(const file of ['simulation/sql-semantic-core.js','simulation/relational-dependency-core.js','content/normalization-cases.js','simulation/normalization-engine.js','content/expert-duality-data.js','simulation/expert-duality-engine.js'])vm.runInContext(fs.readFileSync(file,'utf8'),c);
+const E=c.OracleExpertDualityEngine,N=c.OracleNormalizationEngine,plain=x=>JSON.parse(JSON.stringify(x));
+for(const data of c.oracleExpertDualityDatasets){
+ const original=JSON.stringify(data),before=N.dualityDocument(data.base.rows,data.orderId),product=before.productos[0].id;
+ const permitted=E.analyze(data,{variant:'update',quantity:5});assert.ok(permitted.change.allowed);assert.equal(permitted.after.productos[0].cantidad,5);assert.deepEqual(plain(permitted.before),plain(before));
+ const oldRows=data.base.rows,newRows=permitted.change.rows;for(let i=0;i<oldRows.length;i++){const expected=oldRows[i].pedido_id===data.orderId&&oldRows[i].producto_id===product?{...oldRows[i],cantidad:5}:oldRows[i];assert.deepEqual(plain(newRows[i]),plain(expected),'Only the selected line changes');}
+ for(const field of ['nombre_cliente','producto_id','insertar_linea','eliminar_linea']){const a=E.analyze(data,{variant:'policy',field});assert.equal(a.change.allowed,false);assert.deepEqual(plain(a.before),plain(a.after));}
+ for(const params of [{quantity:0},{quantity:-1},{quantity:1.5},{product:'missing'}])assert.equal(E.analyze(data,{variant:'update',...params}).change.allowed,false);
+ for(const variant of ['read','update','policy']){
+  const p={variant,field:variant==='policy'?'nombre_cliente':'cantidad',quantity:3},t=E.createTimeline(data,p),again=E.createTimeline(data,p);assert.equal(JSON.stringify(t),JSON.stringify(again));assert.ok(Object.isFrozen(t));assert.equal(t.results.length,1);assert.equal(t.results[0].id,'document:'+data.orderId);assert.deepEqual(plain(t.results[0].values.document),plain(t.analysis.after));assert.ok(t.sql.includes('CREATE JSON RELATIONAL DUALITY VIEW'));assert.ok(t.sql.includes("= "+data.orderId+';'));
+  const projected=t.events.find(e=>e.type==='DUALITY_DOCUMENT_READ');assert.deepEqual(plain(projected.snapshot.facts.document),plain(before));assert.equal(t.events.some(e=>e.type==='DUALITY_UPDATE_PROPAGATED'),variant==='update');assert.equal(t.events.some(e=>e.type==='DUALITY_PATCH_DENIED'),variant==='policy');
+  if(variant==='update'){const i=t.events.findIndex(e=>e.type==='DUALITY_UPDATE_PROPAGATED');assert.equal(c.OracleSqlSemanticCore.stateAt(t,i,.5).facts.rows.find(r=>r.pedido_id===data.orderId&&r.producto_id===product).cantidad,before.productos[0].cantidad);assert.equal(t.events[i].snapshot.facts.rows.find(r=>r.pedido_id===data.orderId&&r.producto_id===product).cantidad,3);assert.deepEqual(plain(t.events[i].snapshot.facts.document),plain(before),'Previous read stays visible until reread');assert.match(t.sql,/JSON_TRANSFORM/);}
+ }
+ assert.equal(JSON.stringify(data),original);assert.equal(E.tables(data).length,4);
+}
+const base=c.oracleExpertDualityDatasets[0].base;assert.equal(N.dualityUpdate(base.rows,{value:7}).rows.find(r=>r.pedido_id===1001&&r.producto_id==='P01').cantidad,7,'Original case9default remains1001');
+console.log('Duality extension: reused helpers/data, three orders, line identity, protected fields/operations, original defaults, propagation-before-reread and deterministic SQL/timeline passed.');

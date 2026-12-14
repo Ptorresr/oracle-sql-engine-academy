@@ -18,7 +18,8 @@
     hash: [['hashjoin'], '#hashPlay'],
     'legacy-join': [['simulador'], '#autoPlay'],
     'legacy-engine': [['internals'], '#enginePlay'],
-    ...Object.fromEntries((globalThis.oracleMasterReleaseCatalog?.active()||[]).map(m=>[m.context,[[m.id,...m.variants.map(v=>v.route)],'[data-action="play"]']]))
+    ...Object.fromEntries((globalThis.oracleMasterReleaseCatalog?.active()||[]).map(m=>[m.context,[[m.id,...m.variants.map(v=>v.route)],'[data-action="play"]']])),
+    ...Object.fromEntries((globalThis.oracleExpertReleaseCatalog?.active()||[]).map(m=>[m.context,[[m.id,...m.variants.map(v=>v.route)],'[data-action="play"]']]))
   };
   const routeOwners = new Map(Object.entries(definitions).flatMap(([id, [routes]]) => routes.map(route => [route, id])));
   const entries = new Map();

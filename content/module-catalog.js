@@ -62,5 +62,6 @@ window.oracleAcademyModules = Object.freeze([
     target: "architecture-challenges",
     status: "lab"
   },
-  ...(window.oracleMasterReleaseCatalog?.active()||[]).map(m=>({id:m.id,title:m.title,track:'MASTER RELEASE · LABORATORIO PREMIUM',description:m.why,action:'Abrir capítulo',target:m.id,status:'lab'}))
+  ...(window.oracleMasterReleaseCatalog?.active()||[]).map(m=>({id:m.id,title:m.title,track:'MASTER RELEASE · LABORATORIO PREMIUM',description:m.why,action:'Abrir capítulo',target:m.id,status:'lab'})),
+  ...(window.oracleExpertReleaseCatalog?.active()||[]).map(m=>({id:m.id,title:m.title,track:'EXPERT RELEASE · LABORATORIO PREMIUM',description:m.why,action:'Abrir capítulo',target:m.id,status:'lab'}))
 ]);

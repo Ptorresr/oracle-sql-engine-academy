@@ -366,3 +366,44 @@ La carga se integra al loader idempotente del portal, versión de recursos 15. L
 El portal y las variantes AI/arquitectura notifican `academy:route-change` tras pushState/replaceState. Hashchange/popstate duplicados no reinician la simulación. Navegar pausa todas las fuentes y cierra Presentation; visibilitychange/pagehide y reduced motion también pausan, sin reanudación automática. Se conservan pausa y progreso al entrar/salir de Presentation y el controlador original sigue alimentando la escena modal.
 
 El scheduler existente invalida callbacks por generación y verifica actividad antes de dibujar. Buffer invalida además timeouts de avance; los pares conservan sus dos tracks y verifican generación al completar. Explorer usa rutas exactas y conserva el grafo elegido al volver desde Challenges. Los ajustes tardíos de foco/scroll del portal comprueban la revisión de navegación; el decorador visual no reescribe clases/datos iguales en capítulos inactivos. Ni la geometría ni los contratos educativos cambian.
+
+
+## Expert Release A–I
+
+El catálogo Expert se incorpora al RunBook antes del portal. Añade 17 capítulos sin alterar las rutas y claves de almacenamiento existentes. Los archivos de cada módulo se cargan al abrirlo; una carga que termina fuera del contexto ya no crea un laboratorio. La CI descubre los nuevos archivos de prueba automáticamente.
+
+`content/expert-release-catalog.js` declara recursos, escenarios, variantes, parámetros y fuentes. Los datos/lecciones están en content; los motores puros generan un timeline con snapshots; los renderers proyectan ese mismo estado; ui comparte controles, SQL, casos, challenges y referencias. No hay backend, SQL ejecutado, LLM ni MCP externo.
+
+Normalization Visual Studio usa una UI específica de cinco etapas y reutiliza el núcleo formal relacional. `ui/expert-domain-runtime.js` ofrece estructura común al resto sin imponer una composición gráfica. Cada renderer conserva su arquitectura y los interiores que necesita: grafo, centroides, contexto, modelo ajustado, geometrías, documento, cadena, mensajes, versiones, recuperación, particiones, materialización o sistemas distribuidos.
+
+### Datos, eventos y geometría
+
+El núcleo SQL semántico existente produce eventos inmutables y `stateAt`. Las simulaciones no usan temporizadores para calcular resultados. `simulation/database-expert-core.js` adapta ese mismo builder, sin añadir reloj o timeline, para los ocho modelos H. Los eventos conservan identidad, source/target, rowIds/blockIds, estado, explicación y movimientos semánticos.
+
+La geometría se cachea por timeline en WeakMap. El tubo visible y el objeto usan el mismo path.d; posición = getPointAtLength(getTotalLength() × progreso normalizado). Un retorno puede reutilizar la ruta con dirección inversa; cuando hay dos corredores declarados, usa el correspondiente. Cada ruta declara origen/destino, tipos/eventos compatibles y campos de transporte. No se aproximan conexiones con diagonales independientes.
+
+El snapshot anterior se mantiene durante tránsito; recepción y resultados cambian al 100 %. Objetos de referencia se distinguen de filas o bloques físicos. ER usa relaciones PK/FK, Graph/HNSW aristas semánticas, Spatial geometrías inmóviles, temporalidad intervalos [desde, hasta), Star/Snowflake relaciones dimensionales. No se inventan paquetes decorativos.
+
+### Reproducción y liberación
+
+Los módulos usan PremiumLabRuntime y el coordinador de ciclo de vida existente. Pause/Resume, pasos, Reset, selección, velocidad y Presentation conservan una fuente lógica. El contexto exacto de ruta controla Play. Navegar, ocultar la pestaña, pagehide, reduced motion y cerrar Presentation pausan; volver no reanuda.
+
+Un Expert inactivo libera su árbol SVG y los mapas del montaje, conservando el modelo para reconstruirlo pausado. Presentation libera su montaje al cerrar. No se reescriben rutas inactivas idénticas. El render progresivo reutiliza la escena y compara claves antes de actualizar texto/DOM. No se modificaron motores educativos S9.
+
+Inspector prioriza `view.inspectorRows` del snapshot actual y el contenedor seleccionado frente al dataset inicial. La identidad incluye containerId y runKey para evitar valores o selecciones obsoletos después de cambios. Las filas en vuelo conservan payload, ID y procedencia del evento; el contenedor receptor se actualiza al llegar.
+
+### Composiciones y modelos específicos
+
+- A: atributos redistribuidos, relaciones ER, historias temporales y hechos/dimensiones.
+- B/C: capas HNSW, grupos IVF, distancias/ranking, ingesta/recuperación RAG, dos ramas Hybrid y gate de SQL.
+- D/E: modelos ajustados y holdout; grafos dirigidos; mapa cartesiano; tablas/documento con anotaciones y relectura.
+- F/G: registros/hash/ancla y políticas de retención; orquestador, herramientas, revisión humana y mensajes correlacionados.
+- H: versiones/locks/UNDO; buffer/logs/LGWR/DBWR; particiones; grupos MV/frescura; transporte/apply; trails/Replicat; cachés/interconnect; regiones/celda/offload.
+
+### Catálogo y progreso
+
+`content/academy-learning-paths.js` declara catorce áreas y ocho rutas. Cada capítulo pertenece a una sola área; los caminos pueden compartir capítulos. Prerrequisitos sugeridos forman un grafo acíclico y no bloquean navegación. Los links reutilizan capítulos y laboratorios existentes.
+
+`ui/learning-catalog.js` deriva exploración y actividades completas del progreso actual, sin crear almacenamiento alternativo. Visita no equivale a certificación. Búsqueda normalizada y detalles nativos mantienen acceso por teclado. `renderer/learning-catalog-graphics.js` reutiliza una única definición de materiales SVG para catorce conceptos estáticos específicos, sin eventos o animación ficticios.
+
+Referencias, formalización, límites de algoritmos y validación en EXPERT_RELEASE_MODELS.md, NORMALIZATION_FORMAL_CORE.md y EXPERT_RELEASE_SOURCES.md. Las métricas educativas no se presentan como benchmarks de Oracle.

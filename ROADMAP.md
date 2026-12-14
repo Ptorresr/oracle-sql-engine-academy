@@ -1,5 +1,28 @@
 # Roadmap — Oracle SQL & AI Database Engine Academy
 
+## Expert Release A–I — implementación autorizada vigente
+
+El [PR consolidado #16](https://github.com/Ptorresr/oracle-sql-engine-academy/pull/16) está en draft hacia `main`; la [CI 49383924953](https://github.com/Ptorresr/oracle-sql-engine-academy/actions/runs/49383924953) pasó en el head publicado `3b3dbb3`. No hay merge ni cambio de Pages. El paso pendiente es cerrar las evidencias visuales especificadas en la auditoría antes de convertirlo en Ready.
+
+Fuente completa: [EXPERT_RELEASE_SCOPE.md](docs/EXPERT_RELEASE_SCOPE.md). Rama `feature/oracle-ai-database-academy`, base publicada `2b8f0aa`. Preservar commits `b48872b` y `5cb8d05`. Publicar un PR consolidado al completar; merge requiere autorización final.
+
+| Bloque | Alcance aceptado | Estado |
+| --- | --- | --- |
+| A | Diseño relacional, núcleo formal, nueve formas/etapas y nueve casos, Normalization Visual Studio y SQL | Implementado localmente; auditoría global pendiente |
+| B | Embeddings, búsqueda exacta/aproximada, HNSW e IVF | Implementado localmente; auditoría global pendiente |
+| C | RAG, Hybrid Search y Select AI | Implementado localmente; auditoría global pendiente |
+| D | Clasificación, regresión, clustering y anomalías | Implementado localmente; auditoría global pendiente |
+| E | Property Graph, Spatial y JSON Relational Duality | Graph/Spatial/Duality implementados localmente; auditoría global pendiente |
+| F | Blockchain Tables e Immutable Tables | Implementado localmente; auditoría global pendiente |
+| G | Agentic Applications y simulador MCP local | Implementado localmente; auditoría global pendiente |
+| H | Transacciones, REDO, particiones, MV, Data Guard, GoldenGate, RAC y Exadata | H.1–H.8 implementados localmente; auditoría global pendiente |
+| I | Catorce áreas, ocho Learning Paths y progreso existente | Implementado localmente; validación global en curso |
+
+Consultar [checkpoint](docs/EXPERT_RELEASE_CHECKPOINT.md) para resultados y siguiente paso exacto. Las secciones siguientes registran releases previos.
+
+**Cierre del 14-12-2026:** A–I no tienen funcionalidades pendientes. El respaldo original de Chrome se recibió y validó (cuatro claves/983 bytes/SHA-256 registrado), se restauró y se verificó tras recarga: 15/39 explorados y cero completados, con respaldo intacto. La matriz combinada de 234 vistas pasó tras corregir el desbordamiento móvil de AI Internals; 95/95 Node siguen correctas. Comparison sincronizado HASH/MERGE avanzó y se pausó en ambos tracks. El fetch remoto se completó con red autorizada y [CI 49381126406](https://github.com/Ptorresr/oracle-sql-engine-academy/actions/runs/49381126406) de `203efb8` terminó SUCCESS en ambos jobs. Faltan capturas completas archivadas, medición de cadencia dual, carga/decodificación gráfica y MP4. El PR consolidado puede abrirse como draft para revisión; no recomendar merge hasta cerrar la auditoría visual. [Detalle de recuperación y límites](docs/EXPERT_RELEASE_VALIDATION.md#recuperación-del-progreso-antes-del-qa-restante).
+
+
 ## Principios de entrega
 
 Cada sprint conserva la experiencia previa, entrega valor visible en GitHub Pages y no presenta métricas educativas como telemetría real. Las historias de simulación se aceptan solo si el modelo determinista, el contenido y las vistas sincronizadas están definidos antes del renderizado.

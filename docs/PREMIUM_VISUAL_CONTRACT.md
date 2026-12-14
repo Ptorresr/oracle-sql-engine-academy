@@ -125,3 +125,21 @@ Las tarjetas adaptan su contraste al tema; el espacio gráfico tecnológico cons
 ### Interiores semánticos Master
 
 La carcasa compartida no basta para distinguir operadores. Los interiores específicos se habilitan solo con metadatos `masterVisual`: límites de clave, resultado ternario, almacenamiento/frontera CTE, filas y bracket de frame, y acumuladores. Siempre se derivan del snapshot anterior durante tránsito y del recibido al100%; sin eventos o relojes nuevos. S9 sin esos metadatos conserva su markup. Las filas repetidas como referencia del operador mantienen rowId y se identifican como referencia lógica.
+
+
+## Expert Release · referencias de diseño
+
+`ATTRIBUTE_PROJECTED` anima una referencia persistente de atributo en la descomposición; se identifica como metadato educativo. No debe interpretarse como movimiento físico, fila SQL ni ejecución de DDL. La recepción aparece al100%, con el snapshot previo durante tránsito. ER utiliza conexiones PK/FK; temporalidad usa intervalos[desde,hasta), y Star/Snowflake una composición dimensional específica. Mantener panorama legible y Vista completa opcional. La clasificaciónFD, las premisasMVD/JD, las comprobaciones sobre datos y las propiedades no verificadas requieren rótulos distintos.
+
+### Expert: composiciones específicas y referencias lógicas
+
+Atributos, consultas, documentos, chunks, candidatos y mensajes deben tener identidad y procedencia del evento. El grafoHNSW diferencia aristas de búsqueda y conductos de referencias; no es un mapa de distancias. RAG separa preparación,recuperación y contexto;Hybrid conserva dos ramas antes de fusionar;SelectAI presenta una barrera de validación antes del evaluador. No añadir objetos decorativos ni tráfico físico a estas relaciones. Texto completo disponible enDeveloper/Internals cuando una vista general condensa las etiquetas. Liberar escenas inactivas preservando geometría compartida y estado para reconstrucción pausada.
+
+
+### Expert D–I: semántica visual específica
+
+Los materiales premium se reutilizan; el contenido interior debe expresar el modelo. ML muestra observaciones, ajuste, holdout y predicción recibida. Graph conserva cursor y backtracking. Spatial mantiene geometrías fijas y transporta referencias. Duality distingue la respuesta previa de la relectura sobre las mismas tablas. Integridad distingue contenido, enlace y ancla. Agentes/MCP muestran reglas y mensajes locales, con gate de persona y permiso.
+
+Transacciones requieren versiones y bloqueos identificados; REDO separa confirmación, persistencia y datafile. Particiones muestran asignación y poda justificadas. MV muestra frescura y alcance de refresco. Data Guard distingue recibido de aplicado; GoldenGate conserva unidades comprometidas y checkpoint. RAC utiliza dos instancias y una base compartida, CR frente a current, GCS frente a GES. Exadata distingue regiones leídas/omitidas y bloques completos frente a filas proyectadas. No intercambiar estas arquitecturas por un mismo gráfico sin contenido semántico.
+
+Las miniaturas del catálogo son conceptos estáticos y secundarios. Deben reutilizar definiciones, ser legibles en temas claro/oscuro y no sugerir simulaciones inexistentes. El progreso de Learning Paths debe diferenciar exploración y actividades completas. Conservar teclado, foco visible, responsive y movimiento reducido; certificar WCAG requiere una auditoría más amplia.

@@ -29,5 +29,5 @@ window.runCloseoutGeometry=async()=>{
   location.hash='comparison';await l.wait(100);let r=await q.comparison();results.expanded.push({name:'comparison',positions:r.geometry.length,maxError:Math.max(0,...r.geometry),controls:r.controls});
   location.hash='performance-what-if';await l.wait(100);r=await q.whatif();results.expanded.push({name:'whatif',positions:r.geometry.length,maxError:Math.max(0,...r.geometry),controls:r.controls});
   results.presentation=await q.presentation();results.nativePositions=[...results.generic,...results.expanded].reduce((n,r)=>n+r.positions,0);results.presentationPositions=results.presentation.reduce((n,r)=>n+r.geometry,0);
-  results.legacy=await q.legacy();l.stop();window.closeoutReport.geometry=results;console.log('CLOSEQA geometry '+JSON.stringify(results));return results;
+  results.legacy=await q.legacy();l.stop();(window.closeoutReport??={}).geometry=results;console.log('CLOSEQA geometry '+JSON.stringify(results));return results;
 };

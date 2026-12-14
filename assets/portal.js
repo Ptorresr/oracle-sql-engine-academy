@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  const runtimeAssetVersion = "18";
+  const runtimeAssetVersion = "25";
 
   if (!document.querySelector('link[data-tech-illustrations]')) {
     const techStylesheet = document.createElement("link");
@@ -127,6 +127,8 @@
   });
 
   function resolveRoute(routeId) {
+    const expert=globalThis.oracleExpertReleaseCatalog?.find(routeId);
+    if(expert)return Object.freeze({id:routeId,chapterId:expert.id,targetId:expert.id,internal:routeId!==expert.id,requiresPerformance:false});
     const master=globalThis.oracleMasterReleaseCatalog?.find(routeId);
     if(master)return Object.freeze({id:routeId,chapterId:master.id,targetId:master.id,internal:routeId!==master.id,requiresPerformance:false});
     const chapter = runbook.getChapter(routeId);
@@ -203,6 +205,7 @@
   }
 
   function updateProgress() {
+    window.OracleLearningCatalogUI?.refresh(progress);
     const explored = progress.visited.length;
     const completed = progress.completed.length;
     const percent = Math.round((explored / chapters.length) * 100);
@@ -254,6 +257,7 @@
 
   function renderCatalog() {
     const catalog = byId("moduleCatalog");
+    if(window.OracleLearningCatalogUI&&window.oracleAcademyLearningCatalog){window.OracleLearningCatalogUI.render({host:catalog,chapters,progress});return;}
     const modules = window.oracleAcademyModules || [];
     modules.forEach((module) => {
       const card = document.createElement(module.target ? "a" : "button");
@@ -293,7 +297,7 @@
     if (chapter && historyMode === "push" && routeHash && window.location.hash !== routeHash) window.history.pushState({ chapterId: chapter.id, routeId: route.id }, "", routeHash);
     if(!chapter&&historyMode==='push'&&location.hash!==`#${targetId}`)history.pushState({routeId:targetId},'',`#${targetId}`);
     if (previousHash !== window.location.hash) window.dispatchEvent(new CustomEvent('academy:route-change', { detail: { portal: true } }));
-    if(['dashboard','premium-tour'].includes(targetId))document.title='Oracle SQL Engine Academy · Catálogo Premium';
+    if(['dashboard','premium-tour'].includes(targetId))document.title='Oracle AI Database Academy · Catálogo Premium';
     syncStickyHeaderOffset();
     target.scrollIntoView({ block: "start", behavior: reduceMotion || historyMode === "none" ? "auto" : "smooth" });
     settleTargetPosition(target, revision);
@@ -328,7 +332,7 @@
     previous.textContent = previousChapter ? `← ${previousChapter.label}` : "← Volver al catálogo";
     next.href = nextChapter ? `#${nextChapter.id}` : `#${chapters.at(-1).id}`;
     next.textContent = nextChapter ? `${nextChapter.label} →` : "Finalizar recorrido ✓";
-    document.title = `${window.location.hash === "#sort-merge-join" ? "Premium Sort Merge Join" : window.location.hash === "#hash-join-premium" && chapter.id === "hashjoin" ? "Premium Hash Join" : window.location.hash === "#nested-loops-join" && chapter.id === "comparison" ? "Premium Nested Loops Join" : chapter.title} · Oracle SQL Academy`;
+    document.title = `${window.location.hash === "#sort-merge-join" ? "Premium Sort Merge Join" : window.location.hash === "#hash-join-premium" && chapter.id === "hashjoin" ? "Premium Hash Join" : window.location.hash === "#nested-loops-join" && chapter.id === "comparison" ? "Premium Nested Loops Join" : chapter.title} · Oracle AI Database Academy`;
   }
 
   function bindChapterNavigation() {
@@ -684,11 +688,11 @@
       byId("portalFeedback").textContent = "No se pudieron cargar los laboratorios premium de Sprint 9.";
     });
   }
-  loadPremiumSprint9().then(() => {window.OracleWorkareaTempLab?.upgrade();window.OracleOptimizerCardinalityLab?.upgrade();window.OraclePlanDiagnosticsLab?.upgrade();window.OraclePerformanceWhatIfLab?.upgrade();window.OracleAiInternalsLab?.upgrade();window.OracleHashJoinLab?.upgrade();window.OracleArchitectureExplorer?.upgrade();window.OraclePremiumIntegration?.connect();ensureStylesheet('assets/master-release.css','master-release');return ['content/master-release-data.js','simulation/sql-semantic-core.js','renderer/master-graphics-components.js','renderer/master-premium-renderer.js','ui/master-release.js'].reduce((p,source)=>p.then(()=>loadScript(source)),Promise.resolve()).then(()=>window.OracleMasterRelease.install({loadScript}));});
+  loadPremiumSprint9().then(() => {window.OracleWorkareaTempLab?.upgrade();window.OracleOptimizerCardinalityLab?.upgrade();window.OraclePlanDiagnosticsLab?.upgrade();window.OraclePerformanceWhatIfLab?.upgrade();window.OracleAiInternalsLab?.upgrade();window.OracleHashJoinLab?.upgrade();window.OracleArchitectureExplorer?.upgrade();window.OraclePremiumIntegration?.connect();ensureStylesheet('assets/master-release.css','master-release');return ['content/master-release-data.js','simulation/sql-semantic-core.js','renderer/master-graphics-components.js','renderer/learning-catalog-graphics.js','renderer/master-premium-renderer.js','ui/master-release.js'].reduce((p,source)=>p.then(()=>loadScript(source)),Promise.resolve()).then(()=>{window.OracleMasterRelease.install({loadScript});ensureStylesheet('assets/expert-release.css','expert-release');return loadScript('ui/expert-release.js').then(()=>window.OracleExpertRelease.install({loadScript}));});});
   function loadOracleAiInternalsLab() {
     const stylesheet = document.createElement("link");
     stylesheet.rel = "stylesheet";
-    stylesheet.href = "assets/oracle-ai-internals.css";
+    stylesheet.href = "assets/oracle-ai-internals.css?v=23";
     document.head.append(stylesheet);
     const aiResponsiveOverride = document.createElement("style");
     aiResponsiveOverride.textContent = "@media (min-width: 769px) { .ai-data-flow { min-width: 0; } }";

@@ -1,0 +1,14 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),c={};vm.createContext(c);
+for(const file of ['simulation/performance-event-adapter.js','simulation/buffer-cache-engine.js','simulation/sql-semantic-core.js','content/expert-ml-data.js','renderer/buffer-cache-scene.js','renderer/premium-graphics-components.js','renderer/master-graphics-components.js','renderer/premium-execution-scene.js','renderer/expert-graphics-components.js','simulation/expert-ml-engine.js','renderer/expert-ml-renderer.js'])vm.runInContext(fs.readFileSync(file,'utf8'),c);
+const E=c.OracleExpertMlEngine,R=c.OracleExpertMlRenderer,G=c.OraclePremiumGraphics,layouts=new Set();
+for(const data of c.oracleExpertMlDatasets)for(const variant of ['classification','regression','clustering','anomaly']){
+ const t=E.createTimeline(data,{variant,clusters:3}),g=R.geometry(t),before=JSON.stringify(t);assert.equal(R.geometry(t),g);assert.ok(Object.isFrozen(g));layouts.add(g.nodes.map(n=>n.kind).join(','));
+ for(let i=0;i<t.events.length;i++)for(const p of [0,.5,1]){const v=R.project(null,t,i,p);for(const o of v.objects){const route=v.routes.find(r=>r.id===o.routeId);assert.ok(route);assert.equal(route.sourceNode,o.source);assert.equal(route.targetNode,o.target);assert.equal(o.hide,p===1);const target=v.nodes.find(n=>n.id===o.target);assert.ok(p<1||target.rows.some(r=>r.id===o.id));}for(const node of v.nodes){assert.ok(G.masterComponent('qa',node).includes('premium-metal-module'));assert.ok(G.masterNodeContent('qa',node).includes('data-expert-interior'));}}
+ const modelIndex=t.events.findIndex(e=>e.type==='MODEL_FITTED');assert.equal(R.project(null,t,modelIndex,.99).nodes.find(n=>n.id==='model').expertVisual.model,undefined);assert.ok(R.project(null,t,modelIndex,1).nodes.find(n=>n.id==='model').expertVisual.model);if(variant==='regression'){const fitted=R.project(null,t,modelIndex,1).nodes.find(n=>n.id==='model');assert.ok(!G.masterNodeContent('qa',fitted).includes('data-premium-item="NEW-1"'),'A future inference point is not displayed at model fit');}
+ if(variant==='anomaly'){const fitted=R.project(null,t,modelIndex,1).nodes.find(n=>n.id==='model');assert.ok(!G.masterNodeContent('qa',fitted).includes('fill="'+G.colors.absent+'"'),'No future anomaly flags before scoring');}
+ assert.equal(JSON.stringify(t),before);
+}
+assert.equal(layouts.size,4,'Each learning task has specific model/receiver semantics');
+console.log('ML renderer: task-specific model visualizations, shared routes, fitted-model receipt, identity and immutable projection passed.');
+
+const terminal=G.masterNodeContent('qa',{x:0,y:0,w:350,h:400,rows:[],expertVisual:{kind:'document-reader',text:'x'.repeat(180)}});for(const match of terminal.matchAll(/<text[^>]*>(x+)<\/text>/g))assert.ok(match[1].length<=43,'Long JSON/token stays inside the module');
