@@ -19,7 +19,7 @@
         for(const other of nearest){const [a,b]=[row.id,other.id].sort();edges.set(a+'|'+b,{a,b,level});}}
       layers.push({level,nodeIds:nodes.map(row=>row.id),edges:[...edges.values()]});
     }
-    return {levels,layers,entry:config.documents[0].id,rule:'Niveles fijos [2,0,1,0,2,0,0,1]; vecinos k-NN simétricos por métrica. Modelo educativo, no construcción interna de Oracle.'};
+    return {levels,layers,entry:config.documents[0].id,rule:'Niveles fijos [2, 0, 1, 0, 2, 0, 0, 1]; vecinos k-NN simétricos por métrica. Modelo educativo, no construcción interna de Oracle.'};
   }
   function searchGraph(config,graph){
     const trace=[],distances=new Map(),seen=new Set();

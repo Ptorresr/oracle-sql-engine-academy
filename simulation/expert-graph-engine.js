@@ -2,7 +2,7 @@
   'use strict';const S=globalThis.OracleSqlSemanticCore;
   function analyze(data,p={}){
     const variant=['traversal','paths','pattern'].includes(p.variant)?p.variant:'traversal',maxDepth=Math.max(1,Math.min(3,Math.trunc(Number(p.depth))||3)),minWeight=Number.isFinite(Number(p.minWeight))?Math.max(0,Number(p.minWeight)):0,relation=p.relation||'all';
-    if(!Array.isArray(data.vertices)||data.vertices.length<2||data.vertices.length>9||new Set(data.vertices.map(r=>r.id)).size!==data.vertices.length||!data.vertices.some(r=>r.id===data.start)||!data.vertices.some(r=>r.id===data.target)||data.edges.length>16||new Set(data.edges.map(r=>r.id)).size!==data.edges.length)throw TypeError('Grafo acotado:2–9vértices y hasta16aristas únicas.');
+    if(!Array.isArray(data.vertices)||data.vertices.length<2||data.vertices.length>9||new Set(data.vertices.map(r=>r.id)).size!==data.vertices.length||!data.vertices.some(r=>r.id===data.start)||!data.vertices.some(r=>r.id===data.target)||data.edges.length>16||new Set(data.edges.map(r=>r.id)).size!==data.edges.length)throw TypeError('Grafo acotado: 2–9vértices y hasta16aristas únicas.');
     for(const edge of data.edges)if(!data.vertices.some(v=>v.id===edge.source)||!data.vertices.some(v=>v.id===edge.target)||!Number.isFinite(edge.weight))throw TypeError('Arista inválida.');
     const trace=[],results=[],seen=new Set([data.start]);
     function visit(id,vertices,edges){
@@ -16,7 +16,7 @@
         trace.push({kind:'back',edge:edge.id,vertices:[...vertices],edges:[...edges]});
       }
     }
-    visit(data.start,[data.start],[]);return S.freeze({variant,maxDepth,minWeight,relation,trace,results,reachable:[...seen],pattern:'Dos aristas dirigidas consecutivas, vértices distintos; filtros de relación/peso en ambas aristas. Modelo de pattern matching acotado, no intérpreteSQL/PGQ.'});
+    visit(data.start,[data.start],[]);return S.freeze({variant,maxDepth,minWeight,relation,trace,results,reachable:[...seen],pattern:'Dos aristas dirigidas consecutivas, vértices distintos; filtros de relación/peso en ambas aristas. Modelo de pattern matching acotado, no intérprete SQL/PGQ.'});
   }
   function sql(data,a){
     const queries=[],depths=a.variant==='pattern'?(a.maxDepth>=2?[2]:[]):Array.from({length:a.maxDepth},(_,i)=>i+1);
@@ -33,7 +33,7 @@
   }
 
   function createTimeline(data,p={}){
-    const a=analyze(data,p),rows=data.vertices.map(r=>({...S.clone(r),values:{kind:r.kind}})),b=S.builder({id:'expert-graph-'+data.id,title:a.variant==='traversal'?'Property Graph · recorrido dirigido':a.variant==='paths'?'Property Graph · caminos simples':'Pattern Matching · dos relaciones',rows,params:{...p,variant:a.variant},sql:sql(data,a),limit:'Grafo y recorridoDFS sintéticos, locales y acotados. No son detección real de fraude/AML ni ejecución deOracleSQL/PGQ.'});
+    const a=analyze(data,p),rows=data.vertices.map(r=>({...S.clone(r),values:{kind:r.kind}})),b=S.builder({id:'expert-graph-'+data.id,title:a.variant==='traversal'?'Property Graph · recorrido dirigido':a.variant==='paths'?'Property Graph · caminos simples':'Pattern Matching · dos relaciones',rows,params:{...p,variant:a.variant},sql:sql(data,a),limit:'Grafo y recorridoDFS sintéticos, locales y acotados. No son detección real de fraude/AML ni ejecución de Oracle SQL/PGQ.'});
     b.emit('GRAPH_QUERY_STARTED',data.start,data.start,{rowIds:[data.start],label:'Inicio en '+data.start,explanation:'La referencia de consulta se coloca en el vértice inicial declarado. Se recorren aristas dirigidas; no se trasladan vértices ni datos físicos.',update:s=>{s.facts.cursor=data.start;s.facts.path=[data.start];s.facts.edges=[];s.facts.visited=[data.start];}});
     for(const item of a.trace){
       if(item.kind==='match'){b.result(item.row,item.row.at);continue;}

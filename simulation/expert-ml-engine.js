@@ -4,8 +4,8 @@
   const dist2=(a,b)=>a.reduce((n,x,i)=>n+(x-b[i])**2,0),bounded=(v,min,max,d)=>Number.isFinite(Number(v))?Math.max(min,Math.min(max,Math.trunc(Number(v)))):d;
   function prepare(rows,trainSize){
     if(!Array.isArray(rows)||rows.length<6||rows.length>24||new Set(rows.map(r=>r.id)).size!==rows.length)throw TypeError('ML educativo requiere6–24filas conID único.');
-    const dimensions=rows[0].features.length;if(dimensions<1||dimensions>2||rows.some(r=>r.features.length!==dimensions||r.features.some(x=>x!==null&&!Number.isFinite(x))))throw TypeError('Features:1–2dimensiones, números finitos oNULL.');
-    const n=Math.min(rows.length-2,trainSize),training=rows.slice(0,n),means=Array.from({length:dimensions},(_,i)=>{const values=training.map(r=>r.features[i]).filter(x=>x!==null);if(!values.length)throw TypeError('No se puede imputar una columna de entrenamiento completamenteNULL.');return mean(values);});
+    const dimensions=rows[0].features.length;if(dimensions<1||dimensions>2||rows.some(r=>r.features.length!==dimensions||r.features.some(x=>x!==null&&!Number.isFinite(x))))throw TypeError('Features: 1–2dimensiones, números finitos o NULL.');
+    const n=Math.min(rows.length-2,trainSize),training=rows.slice(0,n),means=Array.from({length:dimensions},(_,i)=>{const values=training.map(r=>r.features[i]).filter(x=>x!==null);if(!values.length)throw TypeError('No se puede imputar una columna de entrenamiento completamente NULL.');return mean(values);});
     const imputed=rows.map((r,i)=>({...S.clone(r),split:i<n?'train':'validation',prepared:r.features.map((x,axis)=>x===null?means[axis]:x),imputed:r.features.some(x=>x===null)})),scales=means.map((_,axis)=>Math.sqrt(mean(imputed.slice(0,n).map(r=>(r.prepared[axis]-means[axis])**2)))||1);
     return {rows:imputed,training:imputed.slice(0,n),validation:imputed.slice(n),means,scales,rule:'Partición por orden declarado. Imputación/media y escala ajustadas exclusivamente con training; no se usa validación para elegir parámetros.'};
   }
