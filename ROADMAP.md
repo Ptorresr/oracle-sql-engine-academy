@@ -1,27 +1,22 @@
 # Roadmap — Oracle SQL & AI Database Engine Academy
 
-## Expert Release A–I — implementación autorizada vigente
+## Expert Release A–I — publicado el 14-12-2026
 
-El [PR consolidado #16](https://github.com/Ptorresr/oracle-sql-engine-academy/pull/16) está en draft hacia `main`; la [CI 49383924953](https://github.com/Ptorresr/oracle-sql-engine-academy/actions/runs/49383924953) pasó en el head publicado `3b3dbb3`. No hay merge ni cambio de Pages. El paso pendiente es cerrar las evidencias visuales especificadas en la auditoría antes de convertirlo en Ready.
+Los bloques **A–I están terminados y publicados** mediante [PR #16](https://github.com/Ptorresr/oracle-sql-engine-academy/pull/16), squash `9d88c57c9a5d7a4ee2a56f8e548862812f7f5b0d`. `main` pasó 95/95 suites locales y [CI](https://github.com/Ptorresr/oracle-sql-engine-academy/actions/runs/49415235873); [GitHub Pages](https://github.com/Ptorresr/oracle-sql-engine-academy/actions/runs/49415233043) desplegó ese SHA. Se verificaron 39/39 rutas en la [aplicación pública](https://ptorresr.github.io/oracle-sql-engine-academy/#dashboard), 14 áreas y ocho Learning Paths. La rama feature se conserva.
 
-Fuente completa: [EXPERT_RELEASE_SCOPE.md](docs/EXPERT_RELEASE_SCOPE.md). Rama `feature/oracle-ai-database-academy`, base publicada `2b8f0aa`. Preservar commits `b48872b` y `5cb8d05`. Publicar un PR consolidado al completar; merge requiere autorización final.
-
-| Bloque | Alcance aceptado | Estado |
+| Bloque | Alcance entregado | Estado |
 | --- | --- | --- |
-| A | Diseño relacional, núcleo formal, nueve formas/etapas y nueve casos, Normalization Visual Studio y SQL | Implementado localmente; auditoría global pendiente |
-| B | Embeddings, búsqueda exacta/aproximada, HNSW e IVF | Implementado localmente; auditoría global pendiente |
-| C | RAG, Hybrid Search y Select AI | Implementado localmente; auditoría global pendiente |
-| D | Clasificación, regresión, clustering y anomalías | Implementado localmente; auditoría global pendiente |
-| E | Property Graph, Spatial y JSON Relational Duality | Graph/Spatial/Duality implementados localmente; auditoría global pendiente |
-| F | Blockchain Tables e Immutable Tables | Implementado localmente; auditoría global pendiente |
-| G | Agentic Applications y simulador MCP local | Implementado localmente; auditoría global pendiente |
-| H | Transacciones, REDO, particiones, MV, Data Guard, GoldenGate, RAC y Exadata | H.1–H.8 implementados localmente; auditoría global pendiente |
-| I | Catorce áreas, ocho Learning Paths y progreso existente | Implementado localmente; validación global en curso |
+| A | Modelado relacional, nueve formas y casos, Normalization Visual Studio y SQL | Publicado |
+| B | Búsqueda vectorial exacta, HNSW e IVF | Publicado |
+| C | RAG, búsqueda híbrida y Select AI | Publicado |
+| D | Clasificación, regresión, clustering y anomalías | Publicado |
+| E | Property Graph, Spatial y JSON Relational Duality | Publicado |
+| F | Blockchain e Immutable Tables | Publicado |
+| G | Agentic Applications y MCP local | Publicado |
+| H | Transacciones, REDO, particiones, MV, Data Guard, GoldenGate, RAC y Exadata | Publicado |
+| I | Catorce áreas, ocho Learning Paths y progreso compatible | Publicado |
 
-Consultar [checkpoint](docs/EXPERT_RELEASE_CHECKPOINT.md) para resultados y siguiente paso exacto. Las secciones siguientes registran releases previos.
-
-**Cierre del 14-12-2026:** A–I no tienen funcionalidades pendientes. El respaldo original de Chrome se recibió y validó (cuatro claves/983 bytes/SHA-256 registrado), se restauró y se verificó tras recarga: 15/39 explorados y cero completados, con respaldo intacto. La matriz combinada de 234 vistas pasó tras corregir el desbordamiento móvil de AI Internals; 95/95 Node siguen correctas. Comparison sincronizado HASH/MERGE avanzó y se pausó en ambos tracks. El fetch remoto se completó con red autorizada y [CI 49381126406](https://github.com/Ptorresr/oracle-sql-engine-academy/actions/runs/49381126406) de `203efb8` terminó SUCCESS en ambos jobs. Faltan capturas completas archivadas, medición de cadencia dual, carga/decodificación gráfica y MP4. El PR consolidado puede abrirse como draft para revisión; no recomendar merge hasta cerrar la auditoría visual. [Detalle de recuperación y límites](docs/EXPERT_RELEASE_VALIDATION.md#recuperación-del-progreso-antes-del-qa-restante).
-
+El alcance y las condiciones aceptadas están en [auditoría](docs/EXPERT_RELEASE_PUBLICATION_AUDIT.md) y [validación](docs/EXPERT_RELEASE_VALIDATION.md). Quedan como límites conocidos móvil físico, WCAG exhaustiva, perfilado prolongado de memoria, arranque frío offline, pausas ocasionales de cadencia y modelos educativos sin ejecución Oracle real. Las secciones siguientes son historia de releases previos.
 
 ## Principios de entrega
 

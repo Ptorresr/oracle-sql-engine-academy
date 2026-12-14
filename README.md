@@ -4,9 +4,9 @@ From Data Modeling to Intelligent Applications.
 
 Academia estática de SQL, modelado, optimización, componentes internos e inteligencia aplicada. HTML, CSS, JavaScript y SVG locales; sin dependencias runtime externas, backend, conexión Oracle, ejecución SQL o inferencia LLM. Las experiencias AI/MCP se identifican como modelos locales.
 
-**Expert Release A–I:** implementación completa en `feature/oracle-ai-database-academy`, pendiente de cierre de auditoría/CI y revisión de merge. Incluye **39 capítulos**, **17 módulos Expert**, **88 variantes Expert**, catorce áreas y ocho Learning Paths. Se comprobaron **205 destinos de navegación**, incluidos capítulos, variantes y alias, y **36 fuentes Presentation/Inspector**. Las **95 suites de archivos Node** pasan localmente.
+**Expert Release A–I publicado:** integrado mediante [PR #16](https://github.com/Ptorresr/oracle-sql-engine-academy/pull/16) y squash commit `9d88c57c9a5d7a4ee2a56f8e548862812f7f5b0d`. Incluye **39 capítulos**, **17 módulos Expert**, **88 variantes Expert**, catorce áreas y ocho Learning Paths. Se comprobaron **205 destinos de navegación**, incluidas variantes y alias, y **36 fuentes Presentation/Inspector**. Las **95 suites Node** pasaron después del merge, localmente y en [CI de main](https://github.com/Ptorresr/oracle-sql-engine-academy/actions/runs/49415235873).
 
-La [URL pública](https://ptorresr.github.io/oracle-sql-engine-academy/) conserva **Master Release**, integrada por [PR #14](https://github.com/Ptorresr/oracle-sql-engine-academy/pull/14), hasta que se apruebe e integre Expert. Repositorio, URL, rutas anteriores y claves de progreso se conservan. Publicar una rama o abrir un PR no despliega esta versión en Pages.
+La [academia pública](https://ptorresr.github.io/oracle-sql-engine-academy/#dashboard) sirve **Expert Release A–I** desde `main`. El [despliegue de Pages](https://github.com/Ptorresr/oracle-sql-engine-academy/actions/runs/49415233043) terminó en SUCCESS para el squash commit; se abrieron y verificaron las 39 rutas públicas, y `index.html` más tres recursos críticos coincidieron byte a byte con `main`. Repositorio, URL, rutas y claves de progreso anteriores se conservan. [Auditoría y límites](docs/EXPERT_RELEASE_PUBLICATION_AUDIT.md).
 
 ## Probar localmente
 
