@@ -14,7 +14,7 @@ Fuente completa: [EXPERT_RELEASE_SCOPE.md](docs/EXPERT_RELEASE_SCOPE.md). Rama `
 | F | Blockchain Tables e Immutable Tables | Implementado localmente; auditoría global pendiente |
 | G | Agentic Applications y simulador MCP local | Implementado localmente; auditoría global pendiente |
 | H | Transacciones, REDO, particiones, MV, Data Guard, GoldenGate, RAC y Exadata | H.1–H.8 implementados localmente; auditoría global pendiente |
-| I | Áreas del catálogo, ocho Learning Paths, integración y validación global | Pendiente |
+| I | Catorce áreas, ocho Learning Paths y progreso existente | Implementado localmente; validación global en curso |
 
 Consultar [checkpoint](docs/EXPERT_RELEASE_CHECKPOINT.md) para resultados y siguiente paso exacto. Las secciones siguientes registran releases previos.
 

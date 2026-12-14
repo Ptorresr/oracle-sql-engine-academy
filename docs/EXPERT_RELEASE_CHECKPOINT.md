@@ -1,5 +1,18 @@
 # Oracle AI Database Academy — checkpoint de implementación
 
+## A–I — integración local completa; validación final en curso (14-12-2026)
+
+Los bloques A–H están guardados en commits incrementales hasta `ac21c4f`. El bloque I añade catorce áreas que incluyen exactamente una vez los 39 capítulos y ocho Learning Paths con nivel, objetivos, prerrequisitos y progreso derivado del almacenamiento existente. Explorar no equivale a completar actividades. La búsqueda contempla «normalización» en español; todos los enlaces reutilizan rutas existentes.
+
+95/95 archivos de pruebas Node correctos. En Chrome: 205 rutas resueltas en 39 capítulos; seis vistas del catálogo (375/768/1440 × claro/oscuro), sin overflow ni IDs duplicados; búsqueda y foco de prerrequisitos correctos. Los 17 módulos Expert pasan Pause/Resume, salida de contexto sin mutaciones DOM, Back/Forward, pasos, Reset, velocidad y Presentation con el mismo controlador. Hay 36 fuentes Presentation registradas al cargar todo. Regresión Master: siete controles/ciclo de vida y siete Presentation correctos; 8.093 posiciones con error cero en esta ejecución. Regresión S9 en curso.
+
+Se revisó la legibilidad de textos nuevos; solo cambian lecciones, descripciones y mensajes humanos, no resultados, IDs ni algoritmos. Las 95 pruebas pasan tras esa revisión. No hay dependencias ni recursos binarios nuevos. El público sigue en Master; todavía no se ha publicado la rama Expert ni abierto su PR.
+
+Siguiente paso: completar QA global de S9, reduced motion nativo, visibilidad real, teclado, rendimiento medido, capturas/MP4 y exportación de evidencias. Después actualizar documentación, inventario y auditoría; fetch origin/main, validaciones finales, commit, push y PR consolidado sin merge. El usuario autorizó continuar sin aprobaciones intermedias. No detenerse con una entrega parcial.
+
+El backup original de progreso está en sessionStorage `expert-qa-storage-backup`: exportarlo y restaurarlo al terminar QA, conservando la exploración manual observada de GoldenGate, sin atribuir challenges del QA al usuario. Los medios van fuera del repositorio en `/tmp/academy-expert-release/`. El indicador de Chrome llegó a 1,3 GB tras montar todos los módulos y ejecutar QA; no es una medición controlada ni demuestra una fuga. Medir una sesión fresca y conservar las limitaciones históricas. Los checkpoints siguientes son históricos y no describen el estado vigente.
+
+
 ## A–H — implementados localmente; I e integración final pendientes (vigente)
 
 H.5/H.6 guardados en98209e2,H.3/H.4en1ffd155,H.1/H.2en06c2d75,G17e3ddd,F59dce45. H.7capítulo38rac-expert:dosinstancias,base compartida,CR/current,GCS/GRD,GES,interconnect,almacenamientocompartido ywritebackseparado. ReutilizaDatafilePNGpremiumaprobado ypuerto calibrado;bloqueresidenteesdetalleampliado. H.8capítulo39exadata-expert:convencional/SmartScan/StorageIndex/comparación,una arquitecturafísica ytimelineúnico alternanestrategiasconmismadata/predicado/proyección. Regionesmin/maxpreexistentes;bloquescompletosvsfilasproyectadas,conteoscamposnofísicos. Sinporcentajesni tiemposinventados. Nuevohelperresuelve sentidosinversosporlamismageometría ydeclara tipos/eventos/camposcompatiblesporruta,sinmodificarmotoresS9.

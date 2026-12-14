@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  const runtimeAssetVersion = "19";
+  const runtimeAssetVersion = "21";
 
   if (!document.querySelector('link[data-tech-illustrations]')) {
     const techStylesheet = document.createElement("link");
@@ -205,6 +205,7 @@
   }
 
   function updateProgress() {
+    window.OracleLearningCatalogUI?.refresh(progress);
     const explored = progress.visited.length;
     const completed = progress.completed.length;
     const percent = Math.round((explored / chapters.length) * 100);
@@ -256,6 +257,7 @@
 
   function renderCatalog() {
     const catalog = byId("moduleCatalog");
+    if(window.OracleLearningCatalogUI&&window.oracleAcademyLearningCatalog){window.OracleLearningCatalogUI.render({host:catalog,chapters,progress});return;}
     const modules = window.oracleAcademyModules || [];
     modules.forEach((module) => {
       const card = document.createElement(module.target ? "a" : "button");
@@ -686,7 +688,7 @@
       byId("portalFeedback").textContent = "No se pudieron cargar los laboratorios premium de Sprint 9.";
     });
   }
-  loadPremiumSprint9().then(() => {window.OracleWorkareaTempLab?.upgrade();window.OracleOptimizerCardinalityLab?.upgrade();window.OraclePlanDiagnosticsLab?.upgrade();window.OraclePerformanceWhatIfLab?.upgrade();window.OracleAiInternalsLab?.upgrade();window.OracleHashJoinLab?.upgrade();window.OracleArchitectureExplorer?.upgrade();window.OraclePremiumIntegration?.connect();ensureStylesheet('assets/master-release.css','master-release');return ['content/master-release-data.js','simulation/sql-semantic-core.js','renderer/master-graphics-components.js','renderer/master-premium-renderer.js','ui/master-release.js'].reduce((p,source)=>p.then(()=>loadScript(source)),Promise.resolve()).then(()=>{window.OracleMasterRelease.install({loadScript});ensureStylesheet('assets/expert-release.css','expert-release');return loadScript('ui/expert-release.js').then(()=>window.OracleExpertRelease.install({loadScript}));});});
+  loadPremiumSprint9().then(() => {window.OracleWorkareaTempLab?.upgrade();window.OracleOptimizerCardinalityLab?.upgrade();window.OraclePlanDiagnosticsLab?.upgrade();window.OraclePerformanceWhatIfLab?.upgrade();window.OracleAiInternalsLab?.upgrade();window.OracleHashJoinLab?.upgrade();window.OracleArchitectureExplorer?.upgrade();window.OraclePremiumIntegration?.connect();ensureStylesheet('assets/master-release.css','master-release');return ['content/master-release-data.js','simulation/sql-semantic-core.js','renderer/master-graphics-components.js','renderer/learning-catalog-graphics.js','renderer/master-premium-renderer.js','ui/master-release.js'].reduce((p,source)=>p.then(()=>loadScript(source)),Promise.resolve()).then(()=>{window.OracleMasterRelease.install({loadScript});ensureStylesheet('assets/expert-release.css','expert-release');return loadScript('ui/expert-release.js').then(()=>window.OracleExpertRelease.install({loadScript}));});});
   function loadOracleAiInternalsLab() {
     const stylesheet = document.createElement("link");
     stylesheet.rel = "stylesheet";

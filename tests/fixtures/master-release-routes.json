@@ -1,0 +1,190 @@
+{
+  "sourceCommit": "2b8f0aad2b6ce3c54424d2e9dcbc522a880d99eb",
+  "chapters": [
+    {
+      "id": "que",
+      "route": "#que",
+      "routes": []
+    },
+    {
+      "id": "como",
+      "route": "#como",
+      "routes": []
+    },
+    {
+      "id": "simulador",
+      "route": "#simulador",
+      "routes": []
+    },
+    {
+      "id": "hashjoin",
+      "route": "#hashjoin",
+      "routes": []
+    },
+    {
+      "id": "comparison",
+      "route": "#comparison",
+      "routes": []
+    },
+    {
+      "id": "casos",
+      "route": "#casos",
+      "routes": []
+    },
+    {
+      "id": "dba",
+      "route": "#dba",
+      "routes": []
+    },
+    {
+      "id": "internals",
+      "route": "#internals",
+      "routes": []
+    },
+    {
+      "id": "intelligence",
+      "route": "#intelligence",
+      "routes": []
+    },
+    {
+      "id": "ai",
+      "route": "#ai",
+      "routes": []
+    },
+    {
+      "id": "reto",
+      "route": "#reto",
+      "routes": []
+    },
+    {
+      "id": "ai-internals",
+      "route": "#ai-internals",
+      "routes": []
+    },
+    {
+      "id": "architecture-explorer",
+      "route": "#architecture-explorer",
+      "routes": []
+    },
+    {
+      "id": "architecture-challenges",
+      "route": "#architecture-challenges",
+      "routes": []
+    },
+    {
+      "id": "database-performance",
+      "route": "#database-performance",
+      "routes": [
+        "buffer-cache-io",
+        "pga-workareas-temp",
+        "optimizer-cardinality",
+        "execution-plan-diagnostics",
+        "performance-what-if"
+      ]
+    },
+    {
+      "id": "index-access",
+      "route": "#index-access",
+      "routes": [
+        "index-btree",
+        "index-unique",
+        "index-range",
+        "index-full",
+        "index-fast-full",
+        "index-skip",
+        "index-rowid",
+        "index-table-full",
+        "index-optimization",
+        "index-comparison"
+      ]
+    },
+    {
+      "id": "subqueries",
+      "route": "#subqueries",
+      "routes": [
+        "subquery-non-correlated",
+        "subquery-correlated",
+        "subquery-scalar",
+        "subquery-exists",
+        "subquery-not-exists",
+        "subquery-in",
+        "subquery-not-in",
+        "subquery-any",
+        "subquery-all"
+      ]
+    },
+    {
+      "id": "ctes-transformations",
+      "route": "#ctes-transformations",
+      "routes": [
+        "cte-with",
+        "cte-multiple",
+        "cte-inline",
+        "cte-materialized",
+        "cte-recursive",
+        "cte-pushdown",
+        "cte-unnesting",
+        "cte-merging"
+      ]
+    },
+    {
+      "id": "analytic-windows",
+      "route": "#analytic-windows",
+      "routes": [
+        "window-row-number",
+        "window-rank",
+        "window-dense-rank",
+        "window-ntile",
+        "window-lag",
+        "window-lead",
+        "window-first-value",
+        "window-last-value",
+        "window-sum",
+        "window-avg",
+        "window-count"
+      ]
+    },
+    {
+      "id": "aggregation-internals",
+      "route": "#aggregation-internals",
+      "routes": [
+        "aggregate-hash",
+        "aggregate-sort",
+        "aggregate-count",
+        "aggregate-sum",
+        "aggregate-avg",
+        "aggregate-min",
+        "aggregate-max",
+        "aggregate-distinct",
+        "aggregate-having"
+      ]
+    },
+    {
+      "id": "parallel-execution",
+      "route": "#parallel-execution",
+      "routes": [
+        "parallel-hash",
+        "parallel-broadcast",
+        "parallel-range",
+        "parallel-architecture"
+      ]
+    },
+    {
+      "id": "performance-masterclass",
+      "route": "#performance-masterclass",
+      "routes": [
+        "tuning-access",
+        "tuning-cardinality",
+        "tuning-join",
+        "tuning-cache",
+        "tuning-workarea",
+        "tuning-subquery",
+        "tuning-aggregate",
+        "tuning-window",
+        "tuning-parallel",
+        "tuning-what-if",
+        "tuning-challenges"
+      ]
+    }
+  ]
+}
