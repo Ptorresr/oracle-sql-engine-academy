@@ -6,7 +6,7 @@ Corte de preparación: 14-12-2026. Rama `feature/oracle-ai-database-academy`, ba
 
 95/95 archivos `tests/*.test.js` correctos, sin skips ni fallos. Incluyen las 65 suites de Master y treinta nuevas: formalización/normalización/modelado, vectores, recuperación/contexto, ML, graph, spatial, duality, hash/retención, agente/MCP, ocho áreas Database Expert, renderers e integración/catálogo. Contrastes independientes verifican resultados, aislamiento de training, reconstrucción, pruning, refresco y estados distribuidos soportados.
 
-La infraestructura CI existente ejecuta sintaxis de todos los JS versionados y `node --test tests/*.test.js`, sin instalación de dependencias. El estado remoto se registrará al publicar la rama; un resultado local no se presenta como CI.
+La infraestructura CI existente ejecuta sintaxis de todos los JS versionados y `node --test tests/*.test.js`, sin instalación de dependencias. CI remota verificada: [run 49320025551](https://github.com/Ptorresr/oracle-sql-engine-academy/actions/runs/49320025551), commit `cd878e1e32ffbe52ebe286629e213bfeb004398e`, ambos jobs SUCCESS. El runner Node 24.22.3 ejecutó 95 archivos: pass 95, fail 0, skipped 0, además de sintaxis JS. El log está fuera del repositorio. Un resultado local no se confunde con CI.
 
 El alcance completo conserva SHA-256 `69d125d5425c1cf276547d1116366e2bfb34a62c9821e0dabd3f1385a7c8f729`. El escaneo completo de texto versionado no encontró patrones conocidos de clave privada, token GitHub, AWS access key o API key. Es una comprobación por patrones, no certificación exhaustiva de seguridad. No hay medios QA en el repositorio ni dependencias nuevas. Los 31 motores/PNG protegidos del baseline S9 no cambiaron.
 

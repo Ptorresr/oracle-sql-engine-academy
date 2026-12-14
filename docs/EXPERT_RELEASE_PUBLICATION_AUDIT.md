@@ -8,7 +8,7 @@ A–I están implementados localmente: 39 capítulos, 17 módulos Expert, 88 var
 
 ## Evidencia terminada
 
-- 95/95 archivos de pruebas Node locales, sin skips/fallos.
+- 95/95 archivos de pruebas Node locales y en CI remota, sin skips/fallos. [Run 49320025551](https://github.com/Ptorresr/oracle-sql-engine-academy/actions/runs/49320025551), commit `cd878e1`, ambos jobs SUCCESS, Node 24.22.3.
 - 205 destinos de navegación; 36 fuentes Presentation/Inspector.
 - Controles/lifecycle en 17 Expert, siete Master y doce S9; seis JOIN interactivas y movimiento reducido nativo.
 - 63.025 comprobaciones Expert/15.975 posiciones; regresión Master 8.093 y S9 1.434 posiciones, error cero.
@@ -21,7 +21,7 @@ Resultados y detalles en [EXPERT_RELEASE_VALIDATION.md](EXPERT_RELEASE_VALIDATIO
 
 | Severidad | Hallazgo | Estado / mitigación |
 | --- | --- | --- |
-| Bloqueante para dictamen final | Faltan evidencias finales de navegador y CI remota | Terminar pasada combinada de viewport, teclado, dos tracks Comparison, capturas y MP4; publicar rama/PR y registrar resultados reales. |
+| Bloqueante para dictamen final | Faltan evidencias finales de navegador y restauración del progreso local | Retomar exclusivamente la pestaña local cuando esté disponible, restaurar el backup de progreso y terminar viewport/teclado/Comparison/capturas/MP4. CI de la rama ya es correcta; PR pendiente del cierre. |
 | Media | Pausas ocasionales y memoria alta de Chrome en sesiones acumuladas | Conservar liberación de escenas y cancelación por contexto; mediciones locales breves y límites documentados. No afirmar ausencia de fugas. |
 | Media | Oracle/LLM/MCP no ejecutados | Diseño deliberadamente estático; SQL revisado, modelos específicos y límites visibles. No certificar producción ni licencias/ediciones. |
 | Baja / pendiente de cobertura | Móvil físico, WCAG exhaustiva y arranque frío offline | Fuera de certificación actual, no presentarlos como validados. |
@@ -32,8 +32,8 @@ Resultados y detalles en [EXPERT_RELEASE_VALIDATION.md](EXPERT_RELEASE_VALIDATIO
 
 Fetch verificó `origin/main` y merge-base en `2b8f0aad2b6ce3c54424d2e9dcbc522a880d99eb`, sin commits remotos inesperados. Se conservaron `b48872b` y `5cb8d05`; trabajo incremental en feature. Sin cambios directos en main. Capturas/MP4 y evidencia temporal están fuera del repositorio. Sin tokens conocidos, dependencias nuevas o gráficos premium alterados.
 
-La rama se publicará para ejecutar CI y después se abrirá un PR consolidado al cerrar la auditoría. No se hará force push ni merge. GitHub Pages sigue sirviendo Master desde main; publicar la rama o abrir el PR no constituye despliegue Expert.
+La rama se publicó sin force push y CI es correcta en `cd878e1`. Después se abrirá un PR consolidado al cerrar la auditoría. No se hará force push ni merge. GitHub Pages sigue sirviendo Master desde main; publicar la rama o abrir el PR no constituye despliegue Expert.
 
 ## Recomendación en este corte
 
-Continuar el cierre autorizado. No integrar todavía: completar evidencia/CI y emitir dictamen final con limitaciones reales. No solicitar aprobaciones por módulo; el único merge final permanece sujeto a autorización del usuario.
+Continuar el cierre autorizado. No integrar todavía: restaurar progreso, completar evidencia de navegador y emitir dictamen final con limitaciones reales. No solicitar aprobaciones por módulo; el único merge final permanece sujeto a autorización del usuario.

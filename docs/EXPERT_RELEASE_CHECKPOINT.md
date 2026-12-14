@@ -1,5 +1,22 @@
 # Oracle AI Database Academy — checkpoint de implementación
 
+## Checkpoint actual — implementación y CI completas; cierre de navegador pendiente
+
+14-12-2026. Rama `feature/oracle-ai-database-academy` publicada, sin force push. Commit funcional/integral `cd878e1e32ffbe52ebe286629e213bfeb004398e`. CI [49320025551](https://github.com/Ptorresr/oracle-sql-engine-academy/actions/runs/49320025551) SUCCESS: dos jobs, sintaxis y 95/95 archivos Node con Node 24.22.3. Árbol limpio antes de esta actualización documental. Main/origin/main siguen en `2b8f0aa`; Pages confirmado como legacy/main, sin Expert desplegado. No hay PR Expert ni merge.
+
+A–I completos, 39 capítulos, 17 módulos, 88 variantes, 14 áreas/8 Learning Paths. 205 destinos/36 Presentation; 63.025 checks Expert/15.975 posiciones; Master8.093 y S9 1.434, error cero. Inventario145 archivos, recursos228 HTTP/SHA correctos, doce gráficos premium sin cambios. Auditoría en curso: no emitir READY ni crear PR parcial antes de cerrar las acciones pendientes descritas abajo.
+
+Impedimento actual de entorno: Chrome pasó a otra actividad del usuario. Se respetó su uso y el browser host aislado no está disponible. Hay una pregunta asíncrona pendiente sobre cuándo retomar solo la pestaña local. No hubo captura activa, audio, micrófono o cámara. No se generó MP4. Si el usuario responde que sigas/que está disponible, reconsultar URL y continuar desde aquí; no pedir otra aprobación por bloque ni volver a solicitar alcance.
+
+**Primero al recuperar la pestaña:** exportar a `/tmp/academy-expert-release/` una copia privada del backup `sessionStorage['expert-qa-storage-backup']` y conservarlo hasta restaurar al terminar QA. El QA modificó el progreso local; el original sigue en esa sesión y NO está en los JSON de evidencia. Preservar además la exploración manual observada de GoldenGate, sin atribuir challenges del QA al usuario. No dejar esos avances de prueba como progreso final. No cerrar la pestaña antes de recuperar/restaurar su backup.
+
+Después: cargar no-store `tests/browser-expert-final-qa.js`; ejecutar chapterViewports(), comparisonMeasure() y graphicLoads(). Terminar teclado nativo, capturas Exadata/catálogo/ML/RAG/temporal/Snowflake y MP4 solo de academia, liberar tracks. Los bloques ya tienen responsive individual y geometría; esta pasada amplía/cierra evidencia, no requiere implementar módulos nuevos. Leer EXPERT_RELEASE_VALIDATION.md y PUBLICATION_AUDIT para no atribuir pruebas pendientes.
+
+Exportaciones actuales: `/tmp/academy-expert-release/browser-validation.json` (53 claves) y `browser-validation-final.json` (58 claves); CI logs, estático, secretos y manifiesto de recursos también ahí. Capturas iniciales temporal/Snowflake/ML/RAG parciales están identificadas como tales. Todas fuera de Git. Versión de carga final v22; navegar con recarga y verificarla antes de capturas para no mostrar metadatos viejos de caché.
+
+Al cerrar navegador: restaurar progreso y recargar aplicación; dejarla abierta pausada1×, preferentemente Normalization Studio. Actualizar auditoría/validación/inventario/contexto/roadmap/handoff, ejecutar diff/estático si hubo código, commit incremental y push sin force. Crear PR consolidado hacia main, registrar CI real de su head y no hacer merge. No rebajar alcance ni simular evidencias. Los apartados siguientes son históricos.
+
+
 ## Checkpoint de cierre A–I — 14-12-2026
 
 Implementación A–I completa localmente en `feature/oracle-ai-database-academy`. Base `origin/main` verificada por fetch: `2b8f0aad2b6ce3c54424d2e9dcbc522a880d99eb`, también merge-base. Preservados los commits iniciales y todos los checkpoints. Últimos funcionales: `93d0985` (I, catálogo/rutas) y `cb51465` (legibilidad). 39 capítulos, 17 módulos Expert, 88 variantes nuevas, catorce áreas y ocho Learning Paths; no quedan bloques funcionales por implementar.
