@@ -692,7 +692,7 @@
   function loadOracleAiInternalsLab() {
     const stylesheet = document.createElement("link");
     stylesheet.rel = "stylesheet";
-    stylesheet.href = "assets/oracle-ai-internals.css";
+    stylesheet.href = "assets/oracle-ai-internals.css?v=23";
     document.head.append(stylesheet);
     const aiResponsiveOverride = document.createElement("style");
     aiResponsiveOverride.textContent = "@media (min-width: 769px) { .ai-data-flow { min-width: 0; } }";
