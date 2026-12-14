@@ -1,5 +1,13 @@
 # Session Handoff — Oracle SQL & AI Database Engine Academy
 
+## Cierre definitivo — 14-12-2026, evidencia pendiente
+
+Rama `feature/oracle-ai-database-academy`, HEAD `b7ff81e`; A–I implementados, 39 capítulos, 14 áreas, ocho Learning Paths, 95/95 pruebas locales. La rama visual antigua no tiene mejoras de Pipeline pendientes de trasladar. El log guardado `ci-push-b7ff81e.log` confirma checkout de `b7ff81e`, 95/95 Node y pasos del job `check` sin error; una consulta nueva a GitHub no fue posible por DNS (`git fetch origin`: `Could not resolve host: github.com`). No atribuir estado remoto nuevo ni CI a futuros commits hasta verificarlo.
+
+**Bloqueo de QA:** el respaldo manual original está en `sessionStorage['expert-qa-storage-backup']` de la pestaña Chrome local. El control DOM no puede leer esa API. Se solicitó al usuario exportar **solo esa clave** a un archivo privado; aún no se ha recibido ni validado. No navegar, ejecutar helpers de QA ni modificar `localStorage` antes de inspeccionarlo. El runtime usa `oracle-sql-academy.joins.progress.v1`, `oracle-sql-academy.challenges.v1` y `oracle-sql-academy.ai-internals.progress.v1`; el esquema del respaldo manual no existe en código. Procedimiento y compatibilidad Master/Expert en [validación](docs/EXPERT_RELEASE_VALIDATION.md#recuperación-del-progreso-antes-del-qa-restante). No restauración comprobada todavía.
+
+Las evidencias finales pendientes siguen siendo la matriz combinada 39 capítulos × tres anchuras × dos temas, teclado nativo, Comparison dos tracks, cargas gráficas, capturas completas de las composiciones aún parciales, Exadata/catálogo y MP4. Las cinco capturas de Normalization y capturas por bloque ya válidas se conservan; no repetir su auditoría. Actualizar documentación e inventario, crear commit documental, publicar rama/PR solo tras cierre verificable, comprobar CI de ese head y no ejecutar merge, tocar main ni Pages.
+
 ## Checkpoint actual — implementación y CI completas; cierre de navegador pendiente
 
 14-12-2026. Rama `feature/oracle-ai-database-academy` publicada, sin force push. Commit funcional/integral `cd878e1e32ffbe52ebe286629e213bfeb004398e`. CI [49320025551](https://github.com/Ptorresr/oracle-sql-engine-academy/actions/runs/49320025551) SUCCESS: dos jobs, sintaxis y 95/95 archivos Node con Node 24.22.3. Árbol limpio antes de esta actualización documental. Main/origin/main siguen en `2b8f0aa`; Pages confirmado como legacy/main, sin Expert desplegado. No hay PR Expert ni merge.
@@ -1109,3 +1117,14 @@ Chrome detectó y se corrigió un conflicto de selector: el texto del panel data
 ### Master Release — H en curso, no publicación todavía
 
 El checkpoint operativo ampliado y los próximos pasos exactos están en `docs/MASTER_RELEASE_PROGRESS.md` (sección final). 64/64 suites; CTE antes/después fortalecidas con evaluadores independientes y fases reales del modelo. 8.118 posiciones Master nativas sin error; 69 rutas Master, 22 capítulos, 19 fuentes Presentation montadas y 21 contextos; integración (146 recursos, IDs/ARIA), lifecycle nuevo7 y S9 12 correctos. Últimos ajustes de escala SVG/encuadre, contraste y defaults Tuning requieren recarga y QA restante; no declarar READY todavía. Documentación global/auditoría/commit H/push/PR/CI siguen pendientes. No merge sin aprobación final.
+
+## Reconciliación Premium Transparent Pipeline con Expert Release — 14-12-2026
+
+- Rama activa `feature/oracle-ai-database-academy`, HEAD `b7ff81e`, árbol limpio al empezar. `main`/`origin/main` en `2b8f0aa` son base ancestral. `feature/visual-data-flow` acaba en `5a126ec`; su integración funcional llegó mediante squash `cdfff0b` en main.
+- Las referencias `origin/*` son locales en este corte: `git ls-remote` no pudo resolver `github.com` y la API web tampoco estuvo accesible. No se afirma una nueva verificación remota ni CI de `b7ff81e`.
+- Comparación selectiva de ocho archivos gráficos/estilos/pruebas: solo dos cambios de marca en Buffer Cache y Nested Loops. El Pipeline aprobado, sus estados, conectores y muestreo de ruta ya están en Expert. No se hizo merge, cherry-pick ni copia del código anterior.
+- Consumidores comprobados: Buffer Cache y Nested Loops directos; Hash premium directo; Sort Merge, Workarea/TEMP y escenas Master/Expert mediante `OraclePremiumExecutionScene`; guías conceptuales y conexiones de arquitectura también reutilizan `OraclePremiumGraphics.pipeline`. Las relaciones de Property Graph usan una variante delgada `expertLogicalConnection` que conserva ruta compartida/estado para expresar dependencia lógica. Los trazos heredados no son transportes premium.
+- Chrome local Exadata, observación sin mutación: cinco conductos y cinco rutas SVG, una ruta por conducto, 18 capas derivadas por ruta. Cuatro IDLE; `network--cell` TRANSFERRING con luz 0,74 y halo 0,82. El progreso de la pestaña quedó intacto.
+- El control DOM de navegador disponible no expone `sessionStorage`; no se exportó el backup original ni se ejecutó QA que altere el progreso. La consola se cerró y la pestaña local quedó intacta. Usar una vía apta de navegador antes de reanudar ese QA.
+- Pruebas locales: 95/95 `node --test tests/*.test.js`, cero fallos/skips; sintaxis de todos los JS versionados correcta, `index.html` no vacío y sin marcadores de merge. CI previa 95/95 verificada en `cd878e1`; no se ejecutó CI remota nueva. Sin cambios de runtime ni tests adicionales, porque el componente ya estaba incorporado.
+- Cierre A–I aún pendiente: preservar/exportar el backup de progreso de la sesión Chrome, terminar viewport combinado, teclado, dos tracks Comparison, gráficos y capturas/MP4, restaurar progreso y emitir dictamen. No modificar main ni GitHub Pages; sin PR ni merge en este corte.

@@ -6,7 +6,7 @@ Corte de preparación: 14-12-2026. Rama `feature/oracle-ai-database-academy`, ba
 
 95/95 archivos `tests/*.test.js` correctos, sin skips ni fallos. Incluyen las 65 suites de Master y treinta nuevas: formalización/normalización/modelado, vectores, recuperación/contexto, ML, graph, spatial, duality, hash/retención, agente/MCP, ocho áreas Database Expert, renderers e integración/catálogo. Contrastes independientes verifican resultados, aislamiento de training, reconstrucción, pruning, refresco y estados distribuidos soportados.
 
-La infraestructura CI existente ejecuta sintaxis de todos los JS versionados y `node --test tests/*.test.js`, sin instalación de dependencias. CI remota verificada: [run 49320025551](https://github.com/Ptorresr/oracle-sql-engine-academy/actions/runs/49320025551), commit `cd878e1e32ffbe52ebe286629e213bfeb004398e`, ambos jobs SUCCESS. El runner Node 24.22.3 ejecutó 95 archivos: pass 95, fail 0, skipped 0, además de sintaxis JS. El log está fuera del repositorio. Un resultado local no se confunde con CI.
+La infraestructura CI existente ejecuta sintaxis de todos los JS versionados y `node --test tests/*.test.js`, sin instalación de dependencias. CI remota verificada: [run 49320025551](https://github.com/Ptorresr/oracle-sql-engine-academy/actions/runs/49320025551), commit `cd878e1e32ffbe52ebe286629e213bfeb004398e`, ambos jobs SUCCESS. El runner Node 24.22.3 ejecutó 95 archivos: pass 95, fail 0, skipped 0, además de sintaxis JS. El log está fuera del repositorio. Además, el log guardado `ci-push-b7ff81e.log` muestra checkout de `b7ff81e1b1c3e7d41f243b8d7891438fc45e1207`, 95/95 pruebas Node correctas y ejecución de los pasos del job `check` sin error. El estado remoto actual y el identificador de esa ejecución no se pudieron consultar de nuevo por DNS; habrá que verificar el head del commit documental cuando se publique. Un resultado local no se confunde con CI.
 
 El alcance completo conserva SHA-256 `69d125d5425c1cf276547d1116366e2bfb34a62c9821e0dabd3f1385a7c8f729`. El escaneo completo de texto versionado no encontró patrones conocidos de clave privada, token GitHub, AWS access key o API key. Es una comprobación por patrones, no certificación exhaustiva de seguridad. No hay medios QA en el repositorio ni dependencias nuevas. Los 31 motores/PNG protegidos del baseline S9 no cambiaron.
 
@@ -76,7 +76,32 @@ Se mantienen las pausas de cadencia históricas. En otra muestra B que incluía 
 
 Doce recursos gráficos, 10.726.392 bytes; siete PNG, 10.711.971 bytes. PNG de 1280×720, Datafile 1024×1536 y tabla 1448×1086. Sin hashes gráficos duplicados ni rutas sin referencia. Son los recursos premium aprobados, sin nuevas imágenes o dependencias.
 
-Evidencia externa: `/tmp/academy-expert-release/`. JSON de navegador, logs Node/estáticos, manifiesto HTTP/SHA, capturas por bloque y cinco posiciones de Normalization. Las capturas temporal/snowflake/ML y RAG iniciales son parciales y no se presentan como arquitectura completa. Pendientes: repetición de esas figuras, Exadata/catálogo y MP4 de una pestaña de academia. Chrome está siendo usado por el usuario; se pidió disponibilidad y se continúa con trabajo independiente. No se captura su otra actividad.
+Evidencia externa: `/tmp/academy-expert-release/`. JSON de navegador, logs Node/estáticos, manifiesto HTTP/SHA, capturas por bloque y cinco posiciones de Normalization. Las capturas temporal/snowflake/ML y RAG iniciales son parciales y no se presentan como arquitectura completa. Pendientes: repetición de esas figuras, Exadata/catálogo y MP4 de una pestaña de academia. La pestaña local de Chrome estuvo accesible para inspección de solo lectura el 14-12-2026; el backup de progreso no se pudo exportar desde el control DOM disponible. No se capturó otra actividad.
+
+### Inventario visual que evita duplicar evidencias
+
+| Área | Evidencia conservada | Falta para el cierre visual |
+| --- | --- | --- |
+| Normalization Visual Studio | Cinco capturas reales 0/25/50/75/100 % y QA funcional de nueve formas/etapas y nueve casos | Captura legible de cada forma y cada caso; la secuencia de cinco no sustituye esa matriz |
+| AI Vector Search | Captura HNSW con composición por capas y nodos | IVF y contraste visual de la búsqueda exacta |
+| RAG, Select AI y ML | RAG y regresión tienen capturas iniciales parciales | Composiciones completas de RAG, Select AI y modelos ML restantes |
+| Property Graph, Spatial y Duality | Capturas `graph-pattern`, `spatial-mbr` y `duality-reread` inspeccionadas | Ninguna recaptura obligatoria mientras sigan válidas; QA global combinada pendiente |
+| Blockchain/Immutable y Agentic/MCP | `integrity-rehash` y `agentic-workflow` inspeccionadas | Ninguna recaptura obligatoria mientras sigan válidas |
+| Transacciones, REDO, Partitioning, MV, Data Guard, GoldenGate y RAC | Una captura completa inspeccionada por laboratorio | Ninguna recaptura obligatoria mientras sigan válidas |
+| Exadata y catálogo final | Exadata inspeccionado en DOM, cinco conductos; catálogo probado en seis vistas | Capturas completas de ambos |
+| Temporal y Snowflake | Capturas iniciales parciales | Capturas completas |
+
+Las comprobaciones de modelos, controles y geometría documentadas arriba son independientes de esta matriz de capturas. Ninguna de las imágenes pendientes se marca como obtenida hasta verla en el navegador real y revisar su encuadre.
+
+## Recuperación del progreso antes del QA restante
+
+El respaldo manual original está en `sessionStorage['expert-qa-storage-backup']` de la pestaña local `http://127.0.0.1:8765/`. No lo crea el runtime ni `tests/browser-expert-final-qa.js`; este helper excluye expresamente la clave de su JSON de evidencias. El código versionado no define el esquema interno de ese valor. La exportación solicitada conserva **el valor literal de una sola clave**, sin recorrer el almacenamiento; el archivo privado se debe inspeccionar y validar antes de emplearlo para restaurar. Hasta entonces, no se atribuye un formato ni una restauración verificados.
+
+El runtime guarda progreso en `localStorage` con tres claves: `oracle-sql-academy.joins.progress.v1` (`visited`, `completed`, `activities` por capítulo), `oracle-sql-academy.challenges.v1` (`started`, `completed`, `scores`) y `oracle-sql-academy.ai-internals.progress.v1` (`visited`, `completed`). `oracle-sql-academy.theme.v2` y la clave heredada `theme.v1` son preferencias visuales, no progreso. Los helpers históricos de QA respaldan pares clave/valor literales y restauran las claves de la academia; no demuestran por sí solos el esquema del respaldo manual actual.
+
+Master y Expert usan la misma clave `joins.progress.v1`: `assets/portal.js` filtra identificadores contra el RunBook vigente y conserva las actividades de capítulos válidos; `ui/learning-catalog.js` deriva los ocho Learning Paths de esos mismos `visited`/`completed`. Los capítulos Master preservados son compatibles con Expert en ese contrato. La compatibilidad de **este archivo de respaldo concreto** queda pendiente de inspeccionar sus claves y valores.
+
+Secuencia de restauración: verificar origen/pestaña y existencia del respaldo; exportar y validar JSON/estructura, claves, valores literales y una huella del archivo privado; conservar una copia de los valores QA actuales para diagnóstico; terminar únicamente el QA pendiente; restaurar exactamente las claves respaldadas y retirar solo claves de la academia creadas por QA que el respaldo demuestre ausentes; recargar y contrastar `visited`, `completed`, `activities`, challenges y AI Lab con el respaldo. La exploración manual posterior de GoldenGate debe conservarse como `visited` si no figura en el respaldo, sin atribuirle actividades o challenges del QA. No borrar ni sobrescribir el respaldo de `sessionStorage` hasta verificar el resultado. Si el formato exportado difiere de un mapa de pares clave/valor, ajustar el procedimiento a la evidencia antes de escribir en `localStorage`.
 
 ## Límites de interpretación
 
