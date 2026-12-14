@@ -18,7 +18,7 @@ Fuente completa: [EXPERT_RELEASE_SCOPE.md](docs/EXPERT_RELEASE_SCOPE.md). Rama `
 
 Consultar [checkpoint](docs/EXPERT_RELEASE_CHECKPOINT.md) para resultados y siguiente paso exacto. Las secciones siguientes registran releases previos.
 
-**Cierre del 14-12-2026:** A–I no tienen funcionalidades pendientes. La auditoría final depende de exportar y validar el respaldo original de progreso de Chrome antes de QA adicional, completar únicamente las evidencias visuales/combinadas pendientes, restaurar el progreso, actualizar inventario y publicar el PR consolidado. `git fetch origin` falló por DNS; el log guardado de `b7ff81e` muestra 95/95 Node y job `check` sin error. La CI del commit documental se verificará después de publicarlo. [Detalle de recuperación y límites](docs/EXPERT_RELEASE_VALIDATION.md#recuperación-del-progreso-antes-del-qa-restante).
+**Cierre del 14-12-2026:** A–I no tienen funcionalidades pendientes. El respaldo original de Chrome se recibió y validó (cuatro claves/983 bytes/SHA-256 registrado). La matriz combinada de 234 vistas pasó tras corregir el desbordamiento móvil de AI Internals; 95/95 Node siguen correctas. El fetch remoto se completó con red autorizada. Quedan restaurar/verificar progreso, completar capturas y mediciones finales pendientes, actualizar inventario, publicar el PR consolidado y comprobar su CI. El log guardado de `b7ff81e` muestra 95/95 Node y job `check` sin error; no sustituye la CI del head final. [Detalle de recuperación y límites](docs/EXPERT_RELEASE_VALIDATION.md#recuperación-del-progreso-antes-del-qa-restante).
 
 
 ## Principios de entrega

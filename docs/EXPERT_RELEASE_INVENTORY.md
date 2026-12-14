@@ -2,7 +2,7 @@
 
 Rama `feature/oracle-ai-database-academy`; comparación con `origin/main` = `2b8f0aad2b6ce3c54424d2e9dcbc522a880d99eb`. Inventario del árbol de preparación. Las actualizaciones documentales de cierre se incluyen; este propio archivo no se auto-hashea.
 
-**145 archivos cambiados**: 119 A, 26 M. Sin recursos gráficos binarios nuevos, dependencias o medios QA.
+**146 archivos cambiados**: 119 A, 27 M. Sin recursos gráficos binarios nuevos, dependencias o medios QA.
 
 ## Capas
 
@@ -13,7 +13,7 @@ Rama `feature/oracle-ai-database-academy`; comparación con `origin/main` = `2b8
 | README.md | 1 |
 | ROADMAP.md | 1 |
 | SESSION_HANDOFF.md | 1 |
-| assets | 4 |
+| assets | 5 |
 | content | 32 |
 | docs | 11 |
 | index.html | 1 |
@@ -33,14 +33,15 @@ A = añadido; M = modificado. Tamaños del árbol local al generar el inventario
 | Estado | Archivo | Bytes |
 | --- | --- | ---: |
 | M | `AGENTS.md` | 4,854 |
-| M | `PROJECT_CONTEXT.md` | 32,875 |
+| M | `PROJECT_CONTEXT.md` | 33,074 |
 | M | `README.md` | 4,670 |
-| M | `ROADMAP.md` | 32,274 |
-| M | `SESSION_HANDOFF.md` | 193,062 |
+| M | `ROADMAP.md` | 32,378 |
+| M | `SESSION_HANDOFF.md` | 195,056 |
 | A | `assets/expert-release.css` | 4,031 |
 | A | `assets/learning-catalog.css` | 4,728 |
+| M | `assets/oracle-ai-internals.css` | 3,945 |
 | M | `assets/portal.css` | 9,450 |
-| M | `assets/portal.js` | 43,172 |
+| M | `assets/portal.js` | 43,177 |
 | A | `content/academy-learning-paths.js` | 7,613 |
 | A | `content/database-expert-data.js` | 1,434 |
 | A | `content/expert-agentic-data.js` | 1,266 |
@@ -74,13 +75,13 @@ A = añadido; M = modificado. Tamaños del árbol local al generar el inventario
 | M | `content/premium-lab-catalog.js` | 2,352 |
 | M | `content/runbook-chapters.js` | 3,439 |
 | M | `docs/ARCHITECTURE.md` | 40,390 |
-| A | `docs/EXPERT_RELEASE_CHECKPOINT.md` | 44,382 |
+| A | `docs/EXPERT_RELEASE_CHECKPOINT.md` | 45,996 |
 | A | `docs/EXPERT_RELEASE_INVENTORY.md` | — |
 | A | `docs/EXPERT_RELEASE_MODELS.md` | 16,241 |
-| A | `docs/EXPERT_RELEASE_PUBLICATION_AUDIT.md` | 5,113 |
+| A | `docs/EXPERT_RELEASE_PUBLICATION_AUDIT.md` | 5,763 |
 | A | `docs/EXPERT_RELEASE_SCOPE.md` | 24,797 |
 | A | `docs/EXPERT_RELEASE_SOURCES.md` | 13,473 |
-| A | `docs/EXPERT_RELEASE_VALIDATION.md` | 13,649 |
+| A | `docs/EXPERT_RELEASE_VALIDATION.md` | 15,469 |
 | A | `docs/NORMALIZATION_FORMAL_CORE.md` | 5,297 |
 | M | `docs/PREMIUM_VISUAL_CONTRACT.md` | 20,390 |
 | A | `docs/academy-agent-presenter.html` | 4,321 |

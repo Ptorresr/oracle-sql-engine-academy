@@ -1,6 +1,12 @@
 # Session Handoff — Oracle SQL & AI Database Engine Academy
 
-## Cierre definitivo — 14-12-2026, evidencia pendiente
+## Cierre definitivo — 14-12-2026, restauración pendiente
+
+El usuario entregó `~/Downloads/academy-expert-original-progress-backup.json`; se validaron 983 bytes, SHA-256 `ba7f141f6f59d6d884503b5de92acbd6b5b4a34b59fd72207d292833883f2719`, cuatro claves literales y estructuras de progreso/tema. Copia idéntica privada en `/tmp/academy-expert-release/original-progress-backup.json`. No versionar ni imprimir valores. `goldengate-expert` fue visitado manualmente después de ese respaldo: al restaurar, añadirlo solo a `visited`. La pestaña Chrome original conserva `sessionStorage['expert-qa-storage-backup']`; la restauración efectiva todavía no se ha ejecutado. El control DOM no accede a `sessionStorage` y el control nativo de Chrome no respondió. Usar la instrucción mínima de consola con comprobación SHA antes de escribir los cuatro valores y verificar tras recarga. No borrar el respaldo ni dejar progreso QA como avance del usuario.
+
+QA adicional en navegador aislado: matriz combinada 39 capítulos × 375/768/1440 px × claro/oscuro, 234/234 rutas sin overflow ni IDs repetidos tras corregir el JSON largo del inspector AI Internals. Se cambió `assets/oracle-ai-internals.css` (partición del texto) y se actualizó caché a v23 en `assets/portal.js` e `index.html`. Enter/Space avanzaron/retrocedieron Normalization; nueve casos y formas abrieron escenarios correctos; diagramas propios de RAG, IVF, Select AI, ML y Exadata observados. 95/95 Node otra vez, log en `/tmp/academy-expert-release/node-final-95.log`. `git fetch origin` se completó con acceso de red autorizado: `origin/main` ancestro y remoto Expert sin commits faltantes localmente; rama local un commit por delante antes de los cambios actuales. Faltan archivo de capturas completas, Comparison dos tracks, cargas gráficas y MP4. No declarar READY, PR ni CI del head final todavía.
+
+Las secciones siguientes son el checkpoint anterior y registros históricos; sus frases sobre backup sin recibir y DNS persistente ya fueron superadas por esta actualización.
 
 Rama `feature/oracle-ai-database-academy`, HEAD `b7ff81e`; A–I implementados, 39 capítulos, 14 áreas, ocho Learning Paths, 95/95 pruebas locales. La rama visual antigua no tiene mejoras de Pipeline pendientes de trasladar. El log guardado `ci-push-b7ff81e.log` confirma checkout de `b7ff81e`, 95/95 Node y pasos del job `check` sin error; una consulta nueva a GitHub no fue posible por DNS (`git fetch origin`: `Could not resolve host: github.com`). No atribuir estado remoto nuevo ni CI a futuros commits hasta verificarlo.
 

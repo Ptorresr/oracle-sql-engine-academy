@@ -1,5 +1,13 @@
 # Oracle AI Database Academy — checkpoint de implementación
 
+## Actualización de cierre — 14-12-2026
+
+HEAD previo `c8334e5` sobre `feature/oracle-ai-database-academy`. El respaldo privado exportado por el usuario se verificó antes de ampliar QA: cuatro claves literales, 983 bytes y SHA-256 `ba7f141f6f59d6d884503b5de92acbd6b5b4a34b59fd72207d292833883f2719`. Estructura Master/Expert compatible; la restauración efectiva en Chrome sigue pendiente. La visita manual posterior a GoldenGate se conservará solo en `visited`.
+
+En navegador aislado, 39 capítulos × tres anchos × dos temas dieron 234 estados finales sin desbordamiento ni IDs duplicados. Las dos rutas antiguas Hybrid Search y RAG Architecture revelaron un JSON sin espacios que ampliaba el inspector a 375 px; `assets/oracle-ai-internals.css` ahora lo parte y `assets/portal.js`/`index.html` sirven la corrección con v23. Se repitieron las 234 vistas sin errores. Normalization respondió a Enter/Space, los nueve casos y todas las formas abrieron su ruta y escenario correctos; RAG, IVF, Select AI, ML y Exadata mostraron diagramas propios en la sesión aislada. Las capturas finales completas y MP4 todavía no están archivados. Las 95 pruebas Node pasaron después del ajuste.
+
+`git fetch origin` se completó mediante acceso de red autorizado tras un primer fallo DNS del sandbox. `origin/main` sigue siendo ancestro, la rama remota Expert no tiene commits ausentes localmente y HEAD local está un commit documental por delante antes del siguiente commit. No se ha hecho push ni PR de este corte. Las secciones siguientes preservan el historial de checkpoints y no reemplazan esta actualización.
+
 ## Reconciliación visual — 14-12-2026
 
 La rama activa es `feature/oracle-ai-database-academy` en `b7ff81e`; árbol limpio al iniciar esta revisión. `main` (`2b8f0aa`) es ancestro de Expert. La punta de `feature/visual-data-flow` (`5a126ec`) no es ancestro literal porque Sprint 9 entró en main mediante squash `cdfff0b`, pero la comparación de los ocho archivos fuente/estilo/pruebas del Premium Transparent Pipeline contra Expert solo encuentra dos rótulos de marca actualizados en Buffer Cache y Nested Loops. No hay primitivos gráficos antiguos pendientes de trasladar; no fusionar esa rama.
