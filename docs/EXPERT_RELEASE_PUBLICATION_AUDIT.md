@@ -1,5 +1,19 @@
 # Expert Release — auditoría de preparación y publicación
 
+## Dictamen de cierre — 14-12-2026
+
+**Clasificación técnica: READY WITH CONDITIONS para revisión del PR; merge todavía no ejecutado ni autorizado.** A–I están completos con 39 capítulos, 14 áreas, ocho Learning Paths, 17 módulos Expert y 88 variantes nuevas. No se identificó un defecto funcional bloqueante nuevo. La corrección de contraste de Normalization en tema claro quedó verificada en Chrome aislado y las 95 suites Node pasaron de nuevo. El progreso original permanece restaurado en 15/39 explorados, cero completados y respaldo SHA-256 intacto.
+
+La galería final externa `/Users/pedrotor/Documents/CODEX/oracle-ai-database-academy-evidence/2026-12-14/expert-release-gallery.html` reúne 105 PNG reales en 18 grupos, incluidos nueve formas y nueve casos con sus dependencias, transformaciones, resultados y escenas; módulos Expert pendientes, Exadata y catálogo. El MP4 representativo de ocho laboratorios tiene 80 fotogramas reales/16 s/1280×720 y ninguna pista de audio. Los archivos permanecen fuera del repositorio. La galería no pudo abrirse con `file://` en el control de navegador, pero se comprobaron sus 217 referencias y muestras de imágenes. No se exige una captura adicional de variantes ya suficientemente inspeccionadas.
+
+Comparison simultáneo: 6.528 ms/350 rAF, mediana 16,7 ms, p95 16,8 ms, p99 33,35 ms, un hueco de 50,1 ms y una longtask de 55 ms. Pause congeló ambos tracks; Reset y tres ciclos instrumentados conservaron 3.341 nodos/4 SVG y sin timers o callbacks pendientes detectados. Dashboard frío/caliente: FCP/LCP 152/152 ms frente a 140/140 ms, `loadEventEnd` 991,9 frente a 478,8 ms, cero solicitudes fallidas; siete PNG pasaron decode posterior a carga. Las métricas y sus límites están en [validación](EXPERT_RELEASE_VALIDATION.md#cierre-visual-y-rendimiento--14-12-2026).
+
+El PR [#16](https://github.com/Ptorresr/oracle-sql-engine-academy/pull/16) sigue Draft mientras se publica el commit final y se confirma la CI de su SHA. El HEAD anterior `e17ac2e` tuvo 95/95 en workflows push/PR, pero el check del job `151991443447` quedó con `IN_PROGRESS` y `SUCCESS` contradictorios. No se considera aprobado. Las consultas a GitHub no encontraron reglas de checks o revisiones obligatorios para `main`; la punta nueva debe tener todos los checks visibles terminados en éxito antes de pasar a Ready. GitHub informó ausencia de conflictos para el HEAD previo; repetir en el final. No modificar `main` ni Pages.
+
+Las condiciones de merge que permanecen son la revisión humana del PR y la autorización explícita del usuario. Como límites históricos no resueltos, conservar móvil físico, WCAG exhaustiva, perfilado prolongado de memoria y garantía de arranque frío offline. No se atribuye rendimiento de Oracle real ni producción a los modelos locales. Las secciones siguientes registran cortes históricos.
+
+## Registro histórico anterior
+
 Corte: 14-12-2026. Rama `feature/oracle-ai-database-academy`. **Dictamen: implementación A–I completa, publicación en espera de evidencia visual final. No hay merge autorizado.**
 
 El [PR consolidado #16](https://github.com/Ptorresr/oracle-sql-engine-academy/pull/16) está abierto como **draft** hacia `main`; GitHub informó `MERGEABLE/CLEAN`. La [CI 49383924953](https://github.com/Ptorresr/oracle-sql-engine-academy/actions/runs/49383924953) del head publicado `3b3dbb3` terminó SUCCESS en los jobs Node y `check`. Este resultado corresponde solo a ese SHA; consultar los checks del head vigente del PR. El PR no equivale a dictamen READY ni a despliegue.

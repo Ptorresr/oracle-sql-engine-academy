@@ -36,8 +36,8 @@ A = añadido; M = modificado. Tamaños del árbol local al generar el inventario
 | M | `PROJECT_CONTEXT.md` | 33,811 |
 | M | `README.md` | 4,670 |
 | M | `ROADMAP.md` | 33,048 |
-| M | `SESSION_HANDOFF.md` | 196,019 |
-| A | `assets/expert-release.css` | 4,031 |
+| M | `SESSION_HANDOFF.md` | 198,659 |
+| A | `assets/expert-release.css` | 4,143 |
 | A | `assets/learning-catalog.css` | 4,728 |
 | M | `assets/oracle-ai-internals.css` | 3,945 |
 | M | `assets/portal.css` | 9,450 |
@@ -75,13 +75,13 @@ A = añadido; M = modificado. Tamaños del árbol local al generar el inventario
 | M | `content/premium-lab-catalog.js` | 2,352 |
 | M | `content/runbook-chapters.js` | 3,439 |
 | M | `docs/ARCHITECTURE.md` | 40,390 |
-| A | `docs/EXPERT_RELEASE_CHECKPOINT.md` | 46,906 |
+| A | `docs/EXPERT_RELEASE_CHECKPOINT.md` | 46,089 |
 | A | `docs/EXPERT_RELEASE_INVENTORY.md` | — |
 | A | `docs/EXPERT_RELEASE_MODELS.md` | 16,241 |
-| A | `docs/EXPERT_RELEASE_PUBLICATION_AUDIT.md` | 6,568 |
+| A | `docs/EXPERT_RELEASE_PUBLICATION_AUDIT.md` | 9,480 |
 | A | `docs/EXPERT_RELEASE_SCOPE.md` | 24,797 |
 | A | `docs/EXPERT_RELEASE_SOURCES.md` | 13,473 |
-| A | `docs/EXPERT_RELEASE_VALIDATION.md` | 16,642 |
+| A | `docs/EXPERT_RELEASE_VALIDATION.md` | 21,911 |
 | A | `docs/NORMALIZATION_FORMAL_CORE.md` | 5,297 |
 | M | `docs/PREMIUM_VISUAL_CONTRACT.md` | 20,390 |
 | A | `docs/academy-agent-presenter.html` | 4,321 |
@@ -200,7 +200,7 @@ Doce recursos; 10.726.392 bytes. Siete PNG suman 10.711.971 bytes. Sin hashes du
 
 ## Fuera del repositorio
 
-`/tmp/academy-expert-release/`: capturas reales, grabación cuando se complete, JSON de QA, manifiesto HTTP/SHA, métricas y logs de pruebas. No se agregan Downloads, MP4, WebM, screenshots ni copias de perfiles del navegador. El backup de progreso se usa solo localmente y se restaura al concluir QA.
+`/Users/pedrotor/Documents/CODEX/oracle-ai-database-academy-evidence/2026-12-14/`: galería HTML, 105 PNG reales, MP4 sin audio de 16 s, manifiesto de imágenes y mediciones de Comparison/carga gráfica. `/tmp/academy-expert-release/` conserva logs y JSON de QA temporales. No se agregan capturas, grabaciones ni copias de perfiles al repositorio. El respaldo de progreso permanece privado, fuera de esta carpeta de evidencias, y ya se restauró en Chrome.
 
 ## Reutilización y alcance
 

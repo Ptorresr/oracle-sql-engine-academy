@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  const runtimeAssetVersion = "22";
+  const runtimeAssetVersion = "25";
 
   if (!document.querySelector('link[data-tech-illustrations]')) {
     const techStylesheet = document.createElement("link");
