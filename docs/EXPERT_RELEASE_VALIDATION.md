@@ -1,5 +1,11 @@
 # Expert Release — validación
 
+## Verificación posterior al merge y pública — 14-12-2026
+
+[PR #16](https://github.com/Ptorresr/oracle-sql-engine-academy/pull/16) quedó `MERGED` en el squash `9d88c57c9a5d7a4ee2a56f8e548862812f7f5b0d`. `main` local quedó sincronizado con `origin/main` y `node --test tests/*.test.js` volvió a dar **95/95**, sin fallos ni skips. La [CI de main](https://github.com/Ptorresr/oracle-sql-engine-academy/actions/runs/49415235873) y [Pages](https://github.com/Ptorresr/oracle-sql-engine-academy/actions/runs/49415233043) pasaron sobre ese SHA. En la [versión pública](https://ptorresr.github.io/oracle-sql-engine-academy/#dashboard), un navegador aislado abrió 39/39 rutas con la sección correcta, confirmó 14 áreas/ocho Learning Paths y cuatro archivos servidos idénticos byte a byte al squash. El catálogo y los laboratorios incluyeron las experiencias A–I y controles de reproducción; el dashboard quedó sin Play activo. Cuatro capturas JPEG públicas están en la carpeta externa de evidencias.
+
+El control «Descargar .sql» y el SQL del caso se mostraron en la etapa 05 de Normalization; la descarga efectiva no pudo observarse porque el navegador de control agotó su sesión. La evidencia existente de 105 PNG/MP4 y las mediciones locales anteriores siguen válidas; no se repitieron. El QA público no compartió el almacenamiento del Chrome original: el último estado original verificado fue 15/39 explorados y cero completados, y ambas copias del respaldo siguen intactas por SHA-256. Ver [auditoría de publicación](EXPERT_RELEASE_PUBLICATION_AUDIT.md#publicación-verificada--14-12-2026) para los límites aceptados.
+
 ## Cierre visual y rendimiento — 14-12-2026
 
 La implementación A–I conserva 39 capítulos, 14 áreas, ocho Learning Paths, 17 módulos Expert y 88 variantes nuevas. El progreso original de Chrome permanece restaurado en **15/39 explorados y cero completados**. El respaldo descargado y su copia privada vuelven a coincidir por SHA-256 `ba7f141f6f59d6d884503b5de92acbd6b5b4a34b59fd72207d292833883f2719`. Todo el QA adicional se hizo con un perfil de Chrome temporal y aislado, sin usar el almacenamiento del navegador original.

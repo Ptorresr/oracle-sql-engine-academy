@@ -1,6 +1,12 @@
 # Project Context — Oracle SQL & AI Database Engine Academy
 
-## Desarrollo vigente — Expert Release A–I
+## Estado publicado — Expert Release A–I, 14-12-2026
+
+La [academia pública](https://ptorresr.github.io/oracle-sql-engine-academy/#dashboard) sirve el [PR #16 MERGED](https://github.com/Ptorresr/oracle-sql-engine-academy/pull/16), squash `9d88c57c9a5d7a4ee2a56f8e548862812f7f5b0d`. Incluye 39 capítulos, 14 áreas, ocho Learning Paths, 17 módulos Expert y 88 variantes nuevas. `main` y `origin/main` se sincronizaron por fast-forward; 95/95 suites pasaron después del merge localmente y en [CI de main](https://github.com/Ptorresr/oracle-sql-engine-academy/actions/runs/49415235873). [Pages](https://github.com/Ptorresr/oracle-sql-engine-academy/actions/runs/49415233043) desplegó el squash commit; la comprobación pública abrió 39/39 rutas y comparó cuatro recursos servidos byte a byte con `main`.
+
+La arquitectura sigue siendo HTML/CSS/JS/SVG estática, sin backend, secretos, SQL Oracle ejecutado, LLM o MCP externos. Modelos, eventos, renderers y timelines permanecen separados; Play/Pause/Reset/velocidad/Presentation/Inspector reutilizan el estado del laboratorio. El progreso Master/Expert conserva sus claves anteriores. El respaldo original de Chrome sigue intacto por SHA-256 y el QA público utilizó el navegador aislado de Codex; el dashboard original confirmado antes de QA mostraba 15/39 explorados y cero completados. [Validación y evidencia](docs/EXPERT_RELEASE_VALIDATION.md), [auditoría y límites](docs/EXPERT_RELEASE_PUBLICATION_AUDIT.md).
+
+## Registro de desarrollo anterior — Expert Release A–I
 
 El [PR consolidado #16](https://github.com/Ptorresr/oracle-sql-engine-academy/pull/16) está abierto como draft hacia `main`, sin merge ni despliegue. GitHub informó `MERGEABLE/CLEAN` y la [CI 49383924953](https://github.com/Ptorresr/oracle-sql-engine-academy/actions/runs/49383924953) del head `3b3dbb3` terminó SUCCESS en ambos jobs. La auditoría visual aún limita la recomendación de integración.
 

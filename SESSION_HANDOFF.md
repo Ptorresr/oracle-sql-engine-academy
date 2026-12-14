@@ -1,6 +1,14 @@
 # Session Handoff — Oracle SQL & AI Database Engine Academy
 
-## Cierre visual Expert — 14-12-2026
+## Publicación definitiva Expert A–I — 14-12-2026
+
+El [PR #16](https://github.com/Ptorresr/oracle-sql-engine-academy/pull/16) está `MERGED` por Squash and Merge en `9d88c57c9a5d7a4ee2a56f8e548862812f7f5b0d`; `feature/oracle-ai-database-academy` se conservó. Antes del merge, el HEAD aprobado `77ebeebd61e2802b5fd1143ade8377238ebfea83` tenía cuatro checks `SUCCESS`, sin conflictos ni revisiones obligatorias. `main` local se sincronizó con origin por fast-forward, 95/95 Node pasó después del merge y la [CI de main](https://github.com/Ptorresr/oracle-sql-engine-academy/actions/runs/49415235873) concluyó `SUCCESS`. [Pages](https://github.com/Ptorresr/oracle-sql-engine-academy/actions/runs/49415233043) desplegó el squash commit.
+
+La [versión pública](https://ptorresr.github.io/oracle-sql-engine-academy/#dashboard) se recorrió en el navegador aislado de Codex: 39/39 rutas con capítulo activo y contenido propio, 14 áreas, ocho Learning Paths, Normalization con nueve formas y casos, experiencias Expert A–I, controles Play/Pause/Reset, Inspector y Presentation. Cuatro archivos públicos coincidieron byte a byte con `main`. Se guardaron cuatro capturas JPEG públicas en `/Users/pedrotor/Documents/CODEX/oracle-ai-database-academy-evidence/2026-12-14/`. El dashboard público quedó abierto sin Play activo; el perfil aislado muestra 39/39 visitados y no es el progreso original. El control «Descargar .sql» y SQL se mostraron, pero el navegador de control agotó su sesión al intentar verificar la transferencia efectiva del archivo.
+
+El progreso original de Chrome, previamente verificado en 15/39 explorados y cero completados, no se tocó en este QA. El respaldo y su copia privada conservan SHA-256 `ba7f141f6f59d6d884503b5de92acbd6b5b4a34b59fd72207d292833883f2719`. Se mantienen móvil físico, WCAG exhaustiva, memoria prolongada, arranque frío offline, pausas ocasionales de cadencia, alcance educativo de los modelos y galería HTML sin inspección visual. [Auditoría](docs/EXPERT_RELEASE_PUBLICATION_AUDIT.md#publicación-verificada--14-12-2026) y [validación](docs/EXPERT_RELEASE_VALIDATION.md#verificación-posterior-al-merge-y-pública--14-12-2026). Las secciones siguientes son registros previos al merge.
+
+## Cierre visual Expert previo al merge — 14-12-2026
 
 Rama `feature/oracle-ai-database-academy`, PR [#16](https://github.com/Ptorresr/oracle-sql-engine-academy/pull/16) **Ready for Review** y `MERGEABLE`. A–I completos: 39 capítulos, 14 áreas, ocho Learning Paths, 17 módulos Expert y 88 variantes nuevas. El commit funcional/visual `18f2eb065f17807a9df1bfcaccb9b1707bfdbd45` pasó CI push/PR con 95/95 suites y cuatro checks visibles `COMPLETED/SUCCESS`. Main/Pages intactos. No hacer merge. El check PR histórico `151991443447` de `e17ac2e` mostró `IN_PROGRESS` y `SUCCESS` a la vez; consultar los checks del HEAD vigente tras el cierre documental.
 

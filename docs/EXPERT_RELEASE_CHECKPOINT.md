@@ -1,5 +1,9 @@
 # Oracle AI Database Academy — checkpoint de implementación
 
+## Publicación Expert A–I — 14-12-2026
+
+[PR #16](https://github.com/Ptorresr/oracle-sql-engine-academy/pull/16) `MERGED` por Squash and Merge en `9d88c57c9a5d7a4ee2a56f8e548862812f7f5b0d`; rama feature conservada. `main` local y remoto sincronizados, 95/95 suites locales posteriores al merge y [CI de main](https://github.com/Ptorresr/oracle-sql-engine-academy/actions/runs/49415235873) `SUCCESS`. [Pages](https://github.com/Ptorresr/oracle-sql-engine-academy/actions/runs/49415233043) desplegó el SHA integrado y 39/39 capítulos se abrieron en la aplicación pública mediante contexto aislado, con 14 áreas, ocho Learning Paths y recursos críticos idénticos al árbol Git. La [auditoría](EXPERT_RELEASE_PUBLICATION_AUDIT.md#publicación-verificada--14-12-2026) registra evidencias, progreso original preservado y límites aceptados. Las secciones inferiores corresponden a checkpoints anteriores.
+
 ## Cierre visual final — 14-12-2026
 
 A–I implementados, 39 capítulos, 14 áreas, ocho Learning Paths, 17 módulos Expert y 88 variantes nuevas. Progreso original restaurado: 15/39 explorados, cero completados; backup SHA-256 `ba7f141f6f59d6d884503b5de92acbd6b5b4a34b59fd72207d292833883f2719` intacto. QA adicional únicamente en Chrome aislado. La galería externa `/Users/pedrotor/Documents/CODEX/oracle-ai-database-academy-evidence/2026-12-14/expert-release-gallery.html` contiene 105 PNG reales/18 grupos: nueve formas, nueve casos y composiciones Expert pendientes. MP4 real de 16 s/80 fotogramas sin audio. HTML/PNG/MP4 verificados; la renderización `file://` de la galería no se pudo inspeccionar por restricción del navegador controlado.
