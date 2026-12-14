@@ -2,7 +2,7 @@
 
 ## Cierre visual Expert — 14-12-2026
 
-Rama `feature/oracle-ai-database-academy`, PR [#16](https://github.com/Ptorresr/oracle-sql-engine-academy/pull/16) Draft pendiente de CI del próximo commit y transición a Ready. A–I completos: 39 capítulos, 14 áreas, ocho Learning Paths, 17 módulos Expert y 88 variantes nuevas. El HEAD de referencia antes de este cierre es `e17ac2e`. Main/Pages intactos. No hacer merge. El check PR histórico `151991443447` del HEAD anterior mostró `IN_PROGRESS` y `SUCCESS` a la vez; consultar solo checks del SHA final tras push.
+Rama `feature/oracle-ai-database-academy`, PR [#16](https://github.com/Ptorresr/oracle-sql-engine-academy/pull/16) **Ready for Review** y `MERGEABLE`. A–I completos: 39 capítulos, 14 áreas, ocho Learning Paths, 17 módulos Expert y 88 variantes nuevas. El commit funcional/visual `18f2eb065f17807a9df1bfcaccb9b1707bfdbd45` pasó CI push/PR con 95/95 suites y cuatro checks visibles `COMPLETED/SUCCESS`. Main/Pages intactos. No hacer merge. El check PR histórico `151991443447` de `e17ac2e` mostró `IN_PROGRESS` y `SUCCESS` a la vez; consultar los checks del HEAD vigente tras el cierre documental.
 
 Progreso original de Chrome: 15/39 explorados, cero completados, backup privado y copia temporal de 983 bytes con SHA-256 `ba7f141f6f59d6d884503b5de92acbd6b5b4a34b59fd72207d292833883f2719`. El QA final usó Chrome headless con `--user-data-dir=/tmp/academy-expert-release/isolated-chrome` y CDP local 9223, sin tocar almacenamiento original. Cerrar esa instancia al terminar. No versionar respaldo o perfil.
 
@@ -10,7 +10,7 @@ Evidencia persistente fuera del repo en `/Users/pedrotor/Documents/CODEX/oracle-
 
 Comparison dual: 6.528 ms/350 rAF, mediana 16,7 ms, p95 16,8 ms, p99 33,35 ms, longtask 55 ms; Pause estable, Reset 1/18 y 1/16, tres ciclos sin crecimiento de DOM/temporizadores/listeners nuevos observados. Gráficos dashboard frío/caliente: FCP/LCP 152/152 frente a 140/140 ms, load 991,9/478,8 ms, cero fallos; siete PNG decodificados después de carga. Dos reglas CSS corrigen contraste de preguntas/veredictos de Normalization en tema claro, runtime cache v25. Chrome calculó `rgb(226,245,255)`; 95/95 suites Node después del cambio. Detalles y limitaciones en `docs/EXPERT_RELEASE_VALIDATION.md`; auditoría en `docs/EXPERT_RELEASE_PUBLICATION_AUDIT.md`.
 
-Siguiente acción concreta: regenerar inventario, hacer commit y push de este cierre, esperar CI del HEAD final, comprobar checks/mergeability y cambiar PR #16 a Ready si todos los checks visibles terminan en éxito. No pedir nueva aprobación intermedia; el usuario autorizó estos pasos. Límites históricos: móvil físico, WCAG exhaustiva, memoria prolongada y arranque frío offline.
+El cierre documental actualiza el dictamen de validación, auditoría, checkpoint e inventario. El cambio de Draft a Ready ya se completó; la CI del HEAD vigente se comprueba en el PR y los detalles del último commit se consignan en su descripción. La revisión humana y autorización explícita siguen siendo condiciones para el merge. Límites históricos: móvil físico, WCAG exhaustiva, memoria prolongada y arranque frío offline.
 
 ## Cierre Expert — 14-12-2026, progreso restaurado
 

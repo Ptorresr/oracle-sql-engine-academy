@@ -6,7 +6,7 @@ A–I implementados, 39 capítulos, 14 áreas, ocho Learning Paths, 17 módulos 
 
 Comparison dual: 350 rAF en 6.528 ms, mediana 16,7 ms, p95 16,8 ms, p99 33,35 ms, una longtask de 55 ms; Pause estable y tres Reset sin crecimiento de DOM, timers o callbacks pendientes observados. Carga gráfica fría/caliente: FCP/LCP 152/152 y 140/140 ms, cero solicitudes fallidas; siete PNG pasaron decode posterior a carga. Dos reglas CSS repararon el contraste de preguntas/veredictos de Normalization en tema claro; caché runtime v25. 95/95 suites Node correctas tras el cambio. No se alteraron motores o modelos.
 
-PR #16 sigue Draft hasta publicar el commit de cierre y comprobar CI/checks del SHA nuevo. El check PR histórico de `e17ac2e` está contradictoriamente `IN_PROGRESS` y `SUCCESS`, no se presenta como aprobado. Sin merge, cambio de main o Pages. Ver [validación](EXPERT_RELEASE_VALIDATION.md), [auditoría](EXPERT_RELEASE_PUBLICATION_AUDIT.md) y [inventario](EXPERT_RELEASE_INVENTORY.md). Las secciones inferiores son historia.
+PR #16 está **Ready for Review** y `MERGEABLE`; el commit funcional/visual `18f2eb0` pasó CI push/PR con 95/95 suites y cuatro checks visibles `COMPLETED/SUCCESS`. La anomalía del check histórico de `e17ac2e` permanece documentada, sin aplicarse al HEAD nuevo. La CI de cualquier HEAD posterior se confirma en el propio PR. Sin merge, cambio de main o Pages. Ver [validación](EXPERT_RELEASE_VALIDATION.md), [auditoría](EXPERT_RELEASE_PUBLICATION_AUDIT.md) y [inventario](EXPERT_RELEASE_INVENTORY.md). Las secciones inferiores son historia.
 
 ## Reconciliación visual — 14-12-2026
 

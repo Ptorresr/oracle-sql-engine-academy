@@ -36,7 +36,7 @@ A = añadido; M = modificado. Tamaños del árbol local al generar el inventario
 | M | `PROJECT_CONTEXT.md` | 33,811 |
 | M | `README.md` | 4,670 |
 | M | `ROADMAP.md` | 33,048 |
-| M | `SESSION_HANDOFF.md` | 198,659 |
+| M | `SESSION_HANDOFF.md` | 198,786 |
 | A | `assets/expert-release.css` | 4,143 |
 | A | `assets/learning-catalog.css` | 4,728 |
 | M | `assets/oracle-ai-internals.css` | 3,945 |
@@ -75,13 +75,13 @@ A = añadido; M = modificado. Tamaños del árbol local al generar el inventario
 | M | `content/premium-lab-catalog.js` | 2,352 |
 | M | `content/runbook-chapters.js` | 3,439 |
 | M | `docs/ARCHITECTURE.md` | 40,390 |
-| A | `docs/EXPERT_RELEASE_CHECKPOINT.md` | 46,089 |
+| A | `docs/EXPERT_RELEASE_CHECKPOINT.md` | 46,207 |
 | A | `docs/EXPERT_RELEASE_INVENTORY.md` | — |
 | A | `docs/EXPERT_RELEASE_MODELS.md` | 16,241 |
-| A | `docs/EXPERT_RELEASE_PUBLICATION_AUDIT.md` | 9,480 |
+| A | `docs/EXPERT_RELEASE_PUBLICATION_AUDIT.md` | 9,642 |
 | A | `docs/EXPERT_RELEASE_SCOPE.md` | 24,797 |
 | A | `docs/EXPERT_RELEASE_SOURCES.md` | 13,473 |
-| A | `docs/EXPERT_RELEASE_VALIDATION.md` | 21,911 |
+| A | `docs/EXPERT_RELEASE_VALIDATION.md` | 22,127 |
 | A | `docs/NORMALIZATION_FORMAL_CORE.md` | 5,297 |
 | M | `docs/PREMIUM_VISUAL_CONTRACT.md` | 20,390 |
 | A | `docs/academy-agent-presenter.html` | 4,321 |
