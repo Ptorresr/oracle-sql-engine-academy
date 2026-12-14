@@ -2,6 +2,8 @@
 
 ## Expert Release A–I — implementación autorizada vigente
 
+El [PR consolidado #16](https://github.com/Ptorresr/oracle-sql-engine-academy/pull/16) está en draft hacia `main`; la [CI 49383924953](https://github.com/Ptorresr/oracle-sql-engine-academy/actions/runs/49383924953) pasó en el head publicado `3b3dbb3`. No hay merge ni cambio de Pages. El paso pendiente es cerrar las evidencias visuales especificadas en la auditoría antes de convertirlo en Ready.
+
 Fuente completa: [EXPERT_RELEASE_SCOPE.md](docs/EXPERT_RELEASE_SCOPE.md). Rama `feature/oracle-ai-database-academy`, base publicada `2b8f0aa`. Preservar commits `b48872b` y `5cb8d05`. Publicar un PR consolidado al completar; merge requiere autorización final.
 
 | Bloque | Alcance aceptado | Estado |

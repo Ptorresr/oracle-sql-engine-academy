@@ -2,6 +2,8 @@
 
 ## Desarrollo vigente — Expert Release A–I
 
+El [PR consolidado #16](https://github.com/Ptorresr/oracle-sql-engine-academy/pull/16) está abierto como draft hacia `main`, sin merge ni despliegue. GitHub informó `MERGEABLE/CLEAN` y la [CI 49383924953](https://github.com/Ptorresr/oracle-sql-engine-academy/actions/runs/49383924953) del head `3b3dbb3` terminó SUCCESS en ambos jobs. La auditoría visual aún limita la recomendación de integración.
+
 Rama `feature/oracle-ai-database-academy`, base y origin/main verificados en `2b8f0aad2b6ce3c54424d2e9dcbc522a880d99eb`. Consultar el [alcance íntegro](docs/EXPERT_RELEASE_SCOPE.md) y el [checkpoint](docs/EXPERT_RELEASE_CHECKPOINT.md) antes de continuar. No volver a pedir especificación ni aprobaciones por bloque.
 
 A–I implementados localmente: 39 capítulos, 17 módulos Expert con 88 variantes, nueve formas/etapas y nueve casos de Normalization Visual Studio, catorce áreas y ocho Learning Paths. 95/95 archivos de pruebas Node correctos. Se preservan los 22 capítulos publicados, rutas, progreso, recursos y motores educativos anteriores. La integración se guarda en commits incrementales; `93d0985` añade el catálogo y `cb51465` mejora la legibilidad.

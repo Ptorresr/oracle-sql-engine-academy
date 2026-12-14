@@ -2,6 +2,8 @@
 
 Corte: 14-12-2026. Rama `feature/oracle-ai-database-academy`. **Dictamen: implementación A–I completa, publicación en espera de evidencia visual final. No hay merge autorizado.**
 
+El [PR consolidado #16](https://github.com/Ptorresr/oracle-sql-engine-academy/pull/16) está abierto como **draft** hacia `main`; GitHub informó `MERGEABLE/CLEAN`. La [CI 49383924953](https://github.com/Ptorresr/oracle-sql-engine-academy/actions/runs/49383924953) del head publicado `3b3dbb3` terminó SUCCESS en los jobs Node y `check`. Este resultado corresponde solo a ese SHA; consultar los checks del head vigente del PR. El PR no equivale a dictamen READY ni a despliegue.
+
 ## Alcance implementado
 
 A–I están implementados localmente: 39 capítulos, 17 módulos Expert, 88 variantes nuevas, nueve formas/etapas y nueve casos, cinco etapas de Normalization Visual Studio, catorce áreas y ocho Learning Paths. Se preservan Master/S9, rutas, progreso, modelos y recursos aprobados. No hay dependencias runtime, backend, SQL, LLM o MCP reales.
