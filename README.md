@@ -1,32 +1,51 @@
-# Oracle SQL & AI Database Engine Academy
+# Oracle AI Database Academy
 
-> **Desarrollo Expert Release:** `feature/oracle-ai-database-academy`. [Alcance A–I](docs/EXPERT_RELEASE_SCOPE.md) · [Checkpoint](docs/EXPERT_RELEASE_CHECKPOINT.md). Normalization Visual Studio está integrado localmente; los bloques restantes siguen en implementación. La URL pública conserva Master Release hasta completar la validación y obtener aprobación final de merge.
+From Data Modeling to Intelligent Applications.
 
+Academia estática de SQL, modelado, optimización, componentes internos e inteligencia aplicada. HTML, CSS, JavaScript y SVG locales; sin dependencias runtime externas, backend, conexión Oracle, ejecución SQL o inferencia LLM. Las experiencias AI/MCP se identifican como modelos locales.
 
-Academia estática para aprender SQL, planes e internos de Oracle mediante modelos educativos deterministas y gráficos premium interactivos. HTML/CSS/JavaScript/SVG locales, sin dependencias de runtime externas, backend, conexión a Oracle ni ejecución real de SQL/LLM.
+**Expert Release A–I:** implementación completa en `feature/oracle-ai-database-academy`, pendiente de cierre de auditoría/CI y revisión de merge. Incluye **39 capítulos**, **17 módulos Expert**, **88 variantes Expert**, catorce áreas y ocho Learning Paths. Se comprobaron **205 destinos de navegación**, incluidos capítulos, variantes y alias, y **36 fuentes Presentation/Inspector**. Las **95 suites de archivos Node** pasan localmente.
 
-La [versión pública](https://ptorresr.github.io/oracle-sql-engine-academy/) incluye **Master Release A–H**, integrado por el [PR #14](https://github.com/Ptorresr/oracle-sql-engine-academy/pull/14), squash `652b36f178e24680c6b57ee4120d2f60847f9203`. Ofrece **22 capítulos**, 62 variantes nuevas, 69 rutas nuevas y 19 fuentes Presentation/Inspector. **65/65 suites Node** locales y en CI. Los 15 capítulos y laboratorios premium de Sprint 9 se conservan.
-
-Publicación comprobada directamente en Chrome: rutas, controles, Inspector, Presentation, challenges y cancelación por navegación. Los 150 archivos runtime públicos respondieron HTTP 200 y coinciden por SHA-256 con el commit integrado. Se mantienen las condiciones de cadencia/memoria y los límites de los modelos educativos; ver la auditoría.
+La [URL pública](https://ptorresr.github.io/oracle-sql-engine-academy/) conserva **Master Release**, integrada por [PR #14](https://github.com/Ptorresr/oracle-sql-engine-academy/pull/14), hasta que se apruebe e integre Expert. Repositorio, URL, rutas anteriores y claves de progreso se conservan. Publicar una rama o abrir un PR no despliega esta versión en Pages.
 
 ## Probar localmente
-
-Desde la raíz:
 
 ```sh
 python3 -m http.server 8765 --bind 127.0.0.1
 node --test tests/*.test.js
 ```
 
-Abrir [el catálogo local](http://127.0.0.1:8765/#dashboard). Play/Pause/Resume, pasos, Reset, velocidad y selección comparten el timeline de cada track. Reduced motion conserva controles manuales; las escenas permiten panorama/seguimiento y vista completa.
+Abrir [el catálogo](http://127.0.0.1:8765/#dashboard) o [Normalization Visual Studio](http://127.0.0.1:8765/#normalization-studio). Play/Pause/Resume, Previous/Next/Reset, selección y velocidad comparten el timeline del laboratorio. Reduced motion conserva navegación manual. Las escenas permiten seguimiento y vista completa; Presentation utiliza el mismo controlador.
 
-Los contadores y estrategias son educativos; no son métricas Oracle ni decisiones del CBO. Planes pegados se analizan localmente con origen no verificado y no se ejecutan ni transmiten. Anatomía física exacta, SQL arbitrario, WCAG exhaustivo, móvil físico y arranque frío offline no son garantías de esta versión.
+## Expert Release
+
+| Bloque | Experiencias |
+| --- | --- |
+| A | Diseñador ER, núcleo formal, nueve formas/etapas, nueve casos, cinco etapas de Normalization Visual Studio y SQL copiable/descargable. |
+| B | Embeddings sintéticos, exacta, HNSW, IVF y comparación con recall calculado. |
+| C | RAG con procedencia, Hybrid/RRF y Select AI catalogado con validación. |
+| D | Clasificación, regresión, clustering y anomalías con training/holdout separados. |
+| E | Property Graph, Spatial y JSON Relational Duality con actualización limitada. |
+| F | Cadena SHA-256 educativa, retención immutable y comparación de políticas. |
+| G | Plan de agente por reglas, herramientas, aprobación humana y mensajes MCP locales. |
+| H | Transacciones, REDO/recuperación, particiones, vistas materializadas, Data Guard, GoldenGate, RAC y Exadata. |
+| I | Catorce áreas, ocho Learning Paths, progreso existente e integración transversal. |
+
+Se mantienen los 22 capítulos de Master, los laboratorios premium de Sprint 9 y las seis tarjetas JOIN interactivas. Las composiciones nuevas representan estructuras específicas de cada tema: no aplican un mismo diagrama genérico a todos los modelos.
+
+## Alcance y límites
+
+Las demostraciones formales requieren sus premisas y límites explícitos. Datasets pequeños no prueban restricciones universales. No existe un certificador general de 5NF/6NF/DKNF, un intérprete SQL o un motor Oracle/AI real. El SQL de prácticas fue revisado contra documentación aplicable, sin ejecución en una instancia. Versiones, servicio, edición, licencia y privilegios deben comprobarse en el entorno real.
+
+Los conteos educativos no son medidas de CPU, I/O, latencia o velocidad Oracle. Persisten pausas ocasionales de cadencia e indicador Chrome de memoria alta en algunas sesiones. Mediciones limitadas al entorno evaluado; sin validación en móvil físico, certificación WCAG exhaustiva o garantía de arranque frío offline.
 
 ## Documentación
 
-- [Modelos y alcance](docs/MASTER_RELEASE_MODELS.md).
-- [Validación real](docs/MASTER_RELEASE_VALIDATION.md) y [auditoría de publicación](docs/MASTER_RELEASE_PUBLICATION_AUDIT.md).
-- [Arquitectura](docs/ARCHITECTURE.md),[contrato premium](docs/PREMIUM_VISUAL_CONTRACT.md),[inventario](docs/MASTER_RELEASE_INVENTORY.md).
-- [Roadmap](ROADMAP.md),[contexto](PROJECT_CONTEXT.md),[handoff](SESSION_HANDOFF.md).
+- [Alcance completo A–I](docs/EXPERT_RELEASE_SCOPE.md), [checkpoint](docs/EXPERT_RELEASE_CHECKPOINT.md) y [modelos/límites](docs/EXPERT_RELEASE_MODELS.md).
+- [Fuentes Oracle y técnicas](docs/EXPERT_RELEASE_SOURCES.md), [núcleo formal](docs/NORMALIZATION_FORMAL_CORE.md).
+- [Validación](docs/EXPERT_RELEASE_VALIDATION.md), [auditoría](docs/EXPERT_RELEASE_PUBLICATION_AUDIT.md) e [inventario](docs/EXPERT_RELEASE_INVENTORY.md).
+- [Arquitectura](docs/ARCHITECTURE.md), [contrato premium](docs/PREMIUM_VISUAL_CONTRACT.md).
+- [Roadmap](ROADMAP.md), [contexto](PROJECT_CONTEXT.md), [handoff](SESSION_HANDOFF.md).
+- Históricos: [Master Release](docs/MASTER_RELEASE_PUBLICATION_AUDIT.md), [Sprint 9](docs/SPRINT9_PUBLICATION_AUDIT.md).
 
-GitHub Pages sirve la raíz de main. No incorporar credenciales ni archivos multimedia de QA. La CI existente ejecuta sintaxis JavaScript y todas las pruebas `tests/*.test.js` en push y Pull Request.
+GitHub Pages sirve la raíz de main. La CI existente comprueba sintaxis y descubre todas las pruebas `tests/*.test.js` en push/PR, sin instalar dependencias. Capturas, MP4 y evidencia temporal permanecen fuera del repositorio. El merge Expert requiere aprobación final del usuario.

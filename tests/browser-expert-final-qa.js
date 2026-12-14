@@ -71,6 +71,45 @@
     const result={id,userAgent:navigator.userAgent,width:innerWidth,devicePixelRatio,elapsedMs:performance.now()-start,rafCallbacks:stamps.length,medianGap:gaps[Math.floor(gaps.length*.5)],p95Gap:gaps[Math.floor(gaps.length*.95)],maxGap:gaps.at(-1),over50ms:gaps.filter(n=>n>50).length,longTasks:long,before,after:{dom:document.getElementsByTagName('*').length,svg:document.querySelectorAll('svg').length,heap:performance.memory?.usedJSHeapSize}};a.reset();report.performance.push(result);return remember('performance',report.performance);
   }
   async function retention(rounds=4){const results=[];for(let i=0;i<rounds;i++){for(const id of ['data-modeling','vector-search-expert','exadata-expert'])await go(oracleExpertReleaseCatalog.active().find(m=>m.id===id).variants[0].route);await go('dashboard');await wait(100);results.push({round:i+1,dom:document.getElementsByTagName('*').length,svg:document.querySelectorAll('svg').length,heap:performance.memory?.usedJSHeapSize});}return remember('retention',results);}
+  async function chapterViewports(){
+    const results=[];
+    for(const width of [375,768,1440]){
+      const frame=document.createElement('iframe');frame.title='Temporary full academy viewport QA';frame.style.cssText=`position:fixed;inset:0;z-index:999999;width:${width}px;height:900px;border:0`;frame.src='./?chapter-qa='+Date.now()+'#dashboard';document.body.append(frame);
+      try{
+        await new Promise(resolve=>frame.onload=resolve);const w=frame.contentWindow,d=w.document;
+        await until(()=>w.OracleExpertRelease&&w.OracleBufferCacheLab&&w.OraclePremiumHashJoinLab,'Frame runtime ready');
+        for(const chapter of w.oracleAcademyRunbook.chapters){
+          w.location.hash=chapter.id;await w.OracleExpertRelease.route();const master=w.oracleMasterReleaseCatalog.find(chapter.id);if(master)await w.OracleMasterRelease.ensure(chapter.id);
+          await until(()=>d.documentElement.dataset.activeChapter===chapter.id,'Frame chapter '+chapter.id);
+          for(const theme of ['light','dark']){
+            const select=d.getElementById('themeSelect');select.value=theme;select.dispatchEvent(new w.Event('change',{bubbles:true}));await new Promise(r=>w.requestAnimationFrame(r));
+            const ids=[...d.querySelectorAll('[id]')].map(n=>n.id),overflow=d.documentElement.scrollWidth>w.innerWidth+1;
+            check(!overflow,'Chapter overflow '+chapter.id+'/'+width+'/'+theme);check(ids.length===new Set(ids).size,'Chapter duplicate IDs '+chapter.id+'/'+width+'/'+theme);
+            results.push({id:chapter.id,width,theme,overflow,duplicateIds:0});
+          }
+        }
+      }finally{frame.remove();}
+    }
+    return remember('all-chapter-viewports',results);
+  }
+  async function comparisonMeasure(ms=6000){
+    location.hash='comparison';await wait(150);const a=OracleJoinComparisonLab;a.pause();a.setScenario('retail');a.setAlgorithms('hash','merge');a.setSync(false);
+    for(const key of ['left','right']){a.setActive(key);const t=a.getTracks()[key].timeline;a.select(Math.max(0,t.events.findIndex(e=>e.type===(key==='left'?'HASH_BUILD':'SORT_INPUT'))));a.setVisualProgress(key,.1);}
+    a.setActive('left');a.setSync(true);a.setSpeed(1);await wait(150);
+    const long=[],observer=new PerformanceObserver(list=>long.push(...list.getEntries().map(e=>({start:e.startTime,duration:e.duration}))));observer.observe({type:'longtask'});
+    const before=Object.fromEntries(Object.entries(a.getTracks()).map(([key,t])=>[key,{index:t.index,progress:t.progress}])),start=performance.now(),stamps=[];
+    a.play();await new Promise(resolve=>{function frame(t){stamps.push(t);if(t-start>=ms)resolve();else requestAnimationFrame(frame);}requestAnimationFrame(frame);});a.pause();await wait(0);observer.disconnect();
+    const after=Object.fromEntries(Object.entries(a.getTracks()).map(([key,t])=>[key,{index:t.index,progress:t.progress}])),gaps=stamps.slice(1).map((t,i)=>t-stamps[i]).sort((a,b)=>a-b);
+    check(Object.keys(before).every(key=>before[key].index!==after[key].index||before[key].progress!==after[key].progress),'Both comparison tracks advance');
+    const result={environment:'Desktop Chrome, two synchronized tracks, retail HASH/MERGE, 1x; DevTools present, no CPU throttling',width:innerWidth,elapsedMs:performance.now()-start,frames:stamps.length,median:gaps[Math.floor(gaps.length*.5)],p95:gaps[Math.floor(gaps.length*.95)],max:gaps.at(-1),over50ms:gaps.filter(n=>n>50).length,longTasks:long,before,after};a.reset();return remember('comparison-two-track-performance',result);
+  }
+  async function graphicLoads(){
+    const results=[];
+    for(const name of ['sql-intelligence-tech','buffer-datafile-premium-v2','architecture-explorer-tech','sql-comparison-tech','hash-join-tech','nested-table-premium-v1','ai-internals-tech']){
+      const image=new Image(),start=performance.now();image.src='assets/illustrations/'+name+'.png';await image.decode();results.push({path:image.getAttribute('src'),width:image.naturalWidth,height:image.naturalHeight,loadAndDecodeMs:performance.now()-start});
+    }
+    return remember('graphic-loads',{environment:'Sequential load plus decode in this localhost Chrome session; cache state uncontrolled, not cold network or production performance',results});
+  }
   function download(){const data={...report,saved:Object.fromEntries(Object.keys(sessionStorage).filter(k=>/^expert-(qa-|final-)/.test(k)&&k!=='expert-qa-storage-backup').map(k=>[k,JSON.parse(sessionStorage.getItem(k))]))};const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'})),link=document.createElement('a');link.href=url;link.download='academy-expert-release-browser-validation.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
-  globalThis.OracleExpertFinalQA=Object.freeze({report,catalog,routes,expertLifecycle,reduced,measure,retention,remember,download,stop,go,fingerprint});
+  globalThis.OracleExpertFinalQA=Object.freeze({report,catalog,routes,expertLifecycle,reduced,measure,retention,chapterViewports,comparisonMeasure,graphicLoads,remember,download,stop,go,fingerprint});
 })();

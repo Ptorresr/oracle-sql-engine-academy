@@ -1,5 +1,22 @@
 # Oracle AI Database Academy — checkpoint de implementación
 
+## Checkpoint de cierre A–I — 14-12-2026
+
+Implementación A–I completa localmente en `feature/oracle-ai-database-academy`. Base `origin/main` verificada por fetch: `2b8f0aad2b6ce3c54424d2e9dcbc522a880d99eb`, también merge-base. Preservados los commits iniciales y todos los checkpoints. Últimos funcionales: `93d0985` (I, catálogo/rutas) y `cb51465` (legibilidad). 39 capítulos, 17 módulos Expert, 88 variantes nuevas, catorce áreas y ocho Learning Paths; no quedan bloques funcionales por implementar.
+
+95/95 archivos Node pasan. QA Chrome: 205 destinos, 36 fuentes Presentation, 17 Expert +7 Master +12 S9 con controles/ciclo de vida; seis JOIN; reduced motion nativo en las 36 fuentes. Expert por bloque: 63.025 checks/15.975 posiciones/error cero. Regresión Master actual: 8.093 posiciones/error cero. S9 repetido: 1.414+20=1.434/error cero, evidencia preservada. Se corrigieron tres supuestos de helpers manuales, sin tocar runtime para aprobar pruebas. Inspector actual y geometría compartida comprobados.
+
+Catálogo seis viewports/temas correcto; 102 vistas Expert por bloque correctas. Ocultación real de Exadata conserva índice/progreso y vuelve pausada. Sesión fresca: muestras de 3 s de Normalization/Vector/Exadata y Comparison de un track; datos exactos en EXPERT_RELEASE_VALIDATION.md. Cuatro rondas de navegación estabilizan DOM/SVG, sin certificar fugas. Muestra 375 px en escritorio, no móvil físico. Mantener cadencia, memoria alta, WCAG/offline y demás límites.
+
+Recursos: 228 HTTP 200/SHA coincidente en el corte local, doce gráficos/10.726.392 bytes sin duplicados ni activos huérfanos. Secretos por patrones completos sin indicadores; scope SHA intacto; sin medios QA/dependencias. Versiones de JS/CSS unificadas en v22 para evitar mezcla de cachés. Inventario completo: 145 archivos en este corte; regenerar al finalizar para reflejar tamaños/documentos finales.
+
+Pendiente de cierre: validación combinada de los 39 capítulos a 375/768/1440 × claro/oscuro; teclado nativo final; Comparison con dos tracks medido; cargas/decodificación gráficas; capturas completas pendientes y MP4 real; restaurar progreso; CI remota y PR consolidado. La auditoría todavía está en curso, sin dictamen final. Documentación principal/modelos ya consolidada; actualizar resultados y estado final al terminar.
+
+Chrome pasó a otra actividad del usuario durante captura de Exadata. Se dejó intacta; no hay grabación activa ni permisos de captura concedidos. Pregunta asíncrona pendiente sobre disponibilidad de la pestaña local. NO operar Chrome mientras no esté disponible; continuar Git/CI/documentación independientes. No se ha generado MP4. `/tmp/academy-expert-release/browser-validation-final.json` contiene 58 claves de evidencia; el backup de progreso original sigue en sessionStorage `expert-qa-storage-backup`, excluido de la exportación. Restaurar solo al acabar QA y conservar exploración manual observada de GoldenGate, sin marcar challenges de QA como del usuario.
+
+Próxima acción independiente: comprobar estático final, guardar checkpoint y publicar la rama para ejecutar CI; no abrir un PR parcial ni hacer merge. Cuando vuelva a estar disponible Chrome, cargar `tests/browser-expert-final-qa.js` no-store: nuevas funciones chapterViewports(), comparisonMeasure(), graphicLoads(). Capturas nativas desde DevTools, MP4 solo pestaña Academy/sin audio/externos; liberar tracks al terminar. Después auditoría final, commit de cierre y PR consolidado. Aplicación pública sigue Master, no Expert. Usuario autorizó commits incrementales, push y PR; merge requiere autorización final. Los apartados siguientes son históricos.
+
+
 ## A–I — integración local completa; validación final en curso (14-12-2026)
 
 Los bloques A–H están guardados en commits incrementales hasta `ac21c4f`. El bloque I añade catorce áreas que incluyen exactamente una vez los 39 capítulos y ocho Learning Paths con nivel, objetivos, prerrequisitos y progreso derivado del almacenamiento existente. Explorar no equivale a completar actividades. La búsqueda contempla «normalización» en español; todos los enlaces reutilizan rutas existentes.
