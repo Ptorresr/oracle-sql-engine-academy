@@ -1,5 +1,9 @@
 # Arquitectura técnica
 
+## Capa i18n en desarrollo
+
+`i18n/i18n.js` resuelve locale, fallback, mensajes, plurales y formatos `Intl`; `i18n/locales/` contiene diccionarios por ámbito; `i18n/dom.js` aplica traducciones a textos y atributos accesibles en nodos existentes y nuevos, con fuente original en `WeakMap`. El cambio de idioma no toca `simulation/` ni crea controladores de reproducción. SQL y código quedan fuera de la traducción DOM. El selector persiste `oracle-sql-academy.language.v1`, separado de progreso y tema. Esta base **no cubre aún todos los textos de Expert A–I**; ver [estado y procedimiento](MULTILINGUAL_EDITION_IMPLEMENTATION.md).
+
 **Versión publicada: Master Release, 22 capítulos.** PR #14/squash652b36f; Pages y runtime público verificados. Conserva los motores y recursos premium S9. La auditoría y los límites vigentes están en [MASTER_RELEASE_PUBLICATION_AUDIT.md](MASTER_RELEASE_PUBLICATION_AUDIT.md); las secciones de Sprint 9 siguientes describen la base publicada.
 
 ## Master Release — integración incremental

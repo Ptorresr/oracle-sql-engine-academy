@@ -2,6 +2,8 @@
 
 From Data Modeling to Intelligent Applications.
 
+**Edición multilingüe en desarrollo:** `feature/multilingual-academy` incorpora un selector local ES/EN/PT-BR y el núcleo i18n. El contenido de los 39 capítulos y laboratorios aún no está traducido por completo; esta rama no es una publicación. [Alcance](docs/MULTILINGUAL_EDITION_SCOPE.md) · [implementación y cobertura](docs/MULTILINGUAL_EDITION_IMPLEMENTATION.md). La versión pública Expert A–I sigue en `main` (`e9cc94be8900b2e96640dbd1a479a0699cbb5523`).
+
 Academia estática de SQL, modelado, optimización, componentes internos e inteligencia aplicada. HTML, CSS, JavaScript y SVG locales; sin dependencias runtime externas, backend, conexión Oracle, ejecución SQL o inferencia LLM. Las experiencias AI/MCP se identifican como modelos locales.
 
 **Expert Release A–I publicado:** integrado mediante [PR #16](https://github.com/Ptorresr/oracle-sql-engine-academy/pull/16) y squash commit `9d88c57c9a5d7a4ee2a56f8e548862812f7f5b0d`. Incluye **39 capítulos**, **17 módulos Expert**, **88 variantes Expert**, catorce áreas y ocho Learning Paths. Se comprobaron **205 destinos de navegación**, incluidas variantes y alias, y **36 fuentes Presentation/Inspector**. Las **95 suites Node** pasaron después del merge, localmente y en [CI de main](https://github.com/Ptorresr/oracle-sql-engine-academy/actions/runs/49415235873).
