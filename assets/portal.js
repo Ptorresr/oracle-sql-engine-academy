@@ -57,7 +57,8 @@
       const selector = document.getElementById("themeSelect");
       if (selector) {
         selector.value = mode;
-        selector.setAttribute("aria-label", `Tema visual: ${selector.selectedOptions[0]?.textContent || mode}`);
+        const themeName = globalThis.OracleI18n?.t(`common.${mode === 'dark' ? 'dark' : mode === 'light' ? 'light' : 'system'}`) || selector.selectedOptions[0]?.textContent || mode;
+        selector.setAttribute("aria-label", globalThis.OracleI18n?.t('common.themeVisual', { mode: themeName }) || `Tema visual: ${themeName}`);
       }
       if (persist) {
         try {
@@ -82,6 +83,7 @@
     picker.innerHTML = '<span>Tema</span><select id="themeSelect"><option value="light">Claro</option><option value="dark">Oscuro</option><option value="system">Sistema</option></select>';
     const selector = picker.querySelector("select");
     selector.addEventListener("change", () => applyTheme(selector.value, true));
+    globalThis.OracleI18n?.onChange(() => applyTheme(mode));
     top.insertBefore(picker, document.getElementById("resetProgress"));
     applyTheme(mode);
   }

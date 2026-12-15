@@ -1,5 +1,9 @@
 # Oracle SQL & AI Database Engine Academy — Agent Guide
 
+## Multilingual Edition
+
+En `feature/multilingual-academy`, consultar `docs/MULTILINGUAL_EDITION_SCOPE.md` y `docs/MULTILINGUAL_EDITION_IMPLEMENTATION.md`. Añadir mensajes con ID estable y variantes ES/EN/PT-BR; conservar términos de `i18n/glossary.js`, SQL, eventos e IDs del modelo. Ejecutar `node scripts/i18n-report.js` y no declarar completa la localización mientras haya texto visible pendiente. Cambiar idioma debe preservar progreso y timeline. La rama multilingüe permanece separada de `main` hasta revisión final.
+
 ## Objetivo y alcance
 
 Durante Expert Release, leer obligatoriamente `docs/EXPERT_RELEASE_SCOPE.md` y `docs/EXPERT_RELEASE_CHECKPOINT.md` antes de implementar o solicitar información de alcance. La especificación A–I y los nueve casos están preservados íntegramente allí; continuar desde el checkpoint sin volver a pedirlos.

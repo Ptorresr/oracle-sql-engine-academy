@@ -1,5 +1,9 @@
 # Roadmap — Oracle SQL & AI Database Engine Academy
 
+## Multilingual Edition — en desarrollo
+
+La rama `feature/multilingual-academy` parte de `e9cc94b` y añade la base i18n, selector ES/EN/PT-BR y primeras traducciones de shell, catálogo, capítulos y Normalization Visual Studio. El [reporte automático](scripts/i18n-report.js) confirma cadenas pendientes; la publicación requiere traducir y revisar todo el contenido dinámico, completar la matriz 702, medir rendimiento y validar la descarga SQL. [Especificación](docs/MULTILINGUAL_EDITION_SCOPE.md) · [estado técnico](docs/MULTILINGUAL_EDITION_IMPLEMENTATION.md).
+
 ## Expert Release A–I — publicado el 14-12-2026
 
 Los bloques **A–I están terminados y publicados** mediante [PR #16](https://github.com/Ptorresr/oracle-sql-engine-academy/pull/16), squash `9d88c57c9a5d7a4ee2a56f8e548862812f7f5b0d`. `main` pasó 95/95 suites locales y [CI](https://github.com/Ptorresr/oracle-sql-engine-academy/actions/runs/49415235873); [GitHub Pages](https://github.com/Ptorresr/oracle-sql-engine-academy/actions/runs/49415233043) desplegó ese SHA. Se verificaron 39/39 rutas en la [aplicación pública](https://ptorresr.github.io/oracle-sql-engine-academy/#dashboard), 14 áreas y ocho Learning Paths. La rama feature se conserva.

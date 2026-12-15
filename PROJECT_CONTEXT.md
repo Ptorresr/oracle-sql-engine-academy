@@ -1,5 +1,9 @@
 # Project Context — Oracle SQL & AI Database Engine Academy
 
+## Desarrollo actual — Multilingual Edition
+
+La rama `feature/multilingual-academy` añade una capa i18n estática sobre Expert A–I. El selector ES/EN/PT-BR usa una clave independiente, diccionarios locales con IDs estables y traducción de DOM/SVG sin reconstruir los motores. `document.documentElement.lang` y el tema son independientes. El alcance completo todavía no está traducido ni publicado; consultar [implementación y cobertura](docs/MULTILINGUAL_EDITION_IMPLEMENTATION.md) y [especificación](docs/MULTILINGUAL_EDITION_SCOPE.md). `main` definitivo de Expert A–I: `e9cc94be8900b2e96640dbd1a479a0699cbb5523`.
+
 ## Estado publicado — Expert Release A–I, 14-12-2026
 
 La [academia pública](https://ptorresr.github.io/oracle-sql-engine-academy/#dashboard) sirve el [PR #16 MERGED](https://github.com/Ptorresr/oracle-sql-engine-academy/pull/16), squash `9d88c57c9a5d7a4ee2a56f8e548862812f7f5b0d`. Incluye 39 capítulos, 14 áreas, ocho Learning Paths, 17 módulos Expert y 88 variantes nuevas. `main` y `origin/main` se sincronizaron por fast-forward; 95/95 suites pasaron después del merge localmente y en [CI de main](https://github.com/Ptorresr/oracle-sql-engine-academy/actions/runs/49415235873). [Pages](https://github.com/Ptorresr/oracle-sql-engine-academy/actions/runs/49415233043) desplegó el squash commit; la comprobación pública abrió 39/39 rutas y comparó cuatro recursos servidos byte a byte con `main`.

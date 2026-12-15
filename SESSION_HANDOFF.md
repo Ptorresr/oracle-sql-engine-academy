@@ -1,5 +1,13 @@
 # Session Handoff — Oracle SQL & AI Database Engine Academy
 
+## Multilingual Edition — avance parcial, 14-12-2026
+
+Se verificó `main=origin/main=e9cc94be8900b2e96640dbd1a479a0699cbb5523` y se creó `feature/multilingual-academy`, sin modificar la aplicación pública. La solicitud íntegra está en `docs/MULTILINGUAL_EDITION_SCOPE.md`. Se añadieron núcleo i18n, diccionarios locales de shell/catálogo/capítulos/primeros controles de normalización, glosario técnico, selector ES/EN/PT-BR y reporte `node scripts/i18n-report.js`. Se actualizaron README, roadmap, contexto, arquitectura y guía de agentes; detalles en `docs/MULTILINGUAL_EDITION_IMPLEMENTATION.md`.
+
+La QA local aislada en `http://127.0.0.1:8766/` comprobó cambio inmediato ES/EN/PT-BR, `lang`, tema conservado y selector en ancho móvil. En Normalization Visual Studio se avanzó el timeline, se ejecutó Play/Pause y se cambió a PT-BR: escenario `commercial`, velocidad 1×, índice avanzado y estado pausado permanecieron. El selector portugués se amplió tras detectar recorte en 338 px; falta volver a verificar esa corrección. El progreso original de Chrome no se utilizó.
+
+**No está listo para publicar:** el reporte de metadatos encontró 538 cadenas candidatas y 440 sin mapeo; además faltan textos dinámicos, narrativas de formas y casos, laboratorios, SVG y QA visual 702. Pasaron 97/97 pruebas Node locales (95 existentes y dos nuevas de i18n); `git diff --check` y los checks estáticos del entrypoint también pasaron. La cobertura i18n aún no satisface la especificación. No convertir un PR de esta rama en Ready ni pedir merge hasta completar y validar el alcance. Siguiente actividad: traducir las cadenas pendientes con revisión técnica, cerrar el reporte, validar los 39 capítulos/temas/anchos y descarga SQL, medir rendimiento, ejecutar CI y preparar la auditoría final.
+
 ## Publicación definitiva Expert A–I — 14-12-2026
 
 El [PR #16](https://github.com/Ptorresr/oracle-sql-engine-academy/pull/16) está `MERGED` por Squash and Merge en `9d88c57c9a5d7a4ee2a56f8e548862812f7f5b0d`; `feature/oracle-ai-database-academy` se conservó. Antes del merge, el HEAD aprobado `77ebeebd61e2802b5fd1143ade8377238ebfea83` tenía cuatro checks `SUCCESS`, sin conflictos ni revisiones obligatorias. `main` local se sincronizó con origin por fast-forward, 95/95 Node pasó después del merge y la [CI de main](https://github.com/Ptorresr/oracle-sql-engine-academy/actions/runs/49415235873) concluyó `SUCCESS`. [Pages](https://github.com/Ptorresr/oracle-sql-engine-academy/actions/runs/49415233043) desplegó el squash commit.
